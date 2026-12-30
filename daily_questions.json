@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-30",
+  "day": 2,
+  "theme": "きのうタイムマシン ＆ さいしょの1ご キャッチ！",
+  "generatedAt": "2026-12-30T04:14:23.660Z",
+  "listen": [
+    {
+      "id": "2026-12-30-l1",
+      "audio": "When do you go to bed?",
+      "firstWord": "When（いつ）",
+      "prompt": "さいしょの 1ご を キャッチ！なにを きいてるかな？",
+      "choices": [
+        "いつ ねるの？",
+        "どこで ねるの？",
+        "だれと ねるの？"
+      ],
+      "correct": 0,
+      "tip": "「When（ウェン）＝ いつ！」さいしょに ウェン が きこえたら、じかんや じかんたいを きいてるよ！"
+    },
+    {
+      "id": "2026-12-30-l2",
+      "audio": "Who is that girl?",
+      "firstWord": "Who（だれ）",
+      "prompt": "さいしょの 1ご を キャッチ！なにを きいてるかな？",
+      "choices": [
+        "あの おんのこのは どこに いるの？",
+        "あの おんのこのは だれ？",
+        "あの おんのこのは なにを してるの？"
+      ],
+      "correct": 1,
+      "tip": "「Who（フー）＝ だれ！」さいしょに フー が きこえたら、ひとを きいてるよ！"
+    },
+    {
+      "id": "2026-12-30-l3",
+      "audio": "How do you come to school?",
+      "firstWord": "How（どうやって）",
+      "prompt": "さいしょの 1ご を キャッチ！なにを きいてるかな？",
+      "choices": [
+        "なんじに がっこうに くるの？",
+        "なんで がっこうに くるの？",
+        "どうやって がっこうに くるの？"
+      ],
+      "correct": 2,
+      "tip": "「How（ハウ）＝ どうやって！」さいしょに ハウ が きこえたら、やりかたや のりものを きいてるよ！"
+    },
+    {
+      "id": "2026-12-30-l4",
+      "audio": "What did you eat for breakfast?",
+      "firstWord": "What（なに）",
+      "prompt": "さいしょの 1ご を キャッチ！なにを きいてるかな？",
+      "choices": [
+        "あさごはんに なにを たべたの？",
+        "あさごはんを いつ たべたの？",
+        "どこで あさごはんを たべたの？"
+      ],
+      "correct": 0,
+      "tip": "「What（ワット）＝ なに！」さいしょに ワット が きこえたら、ものや こうどうを きいてるよ！"
+    },
+    {
+      "id": "2026-12-30-l5",
+      "audio": "Where is the blue ball?",
+      "firstWord": "Where（どこ）",
+      "prompt": "さいしょの 1ご を キャッチ！なにを きいてるかな？",
+      "choices": [
+        "あおい ボールは だれの？",
+        "あおい ボールは どこ？",
+        "あおい ボールは いくら？"
+      ],
+      "correct": 1,
+      "tip": "「Where（ウェア）＝ どこ！」さいしょに ウェア が きこえたら、ばしょを きいてるよ！"
+    },
+    {
+      "id": "2026-12-30-l6",
+      "audio": "When is your birthday?",
+      "firstWord": "When（いつ）",
+      "prompt": "さいしょの 1ご を キャッチ！なにを きいてるかな？",
+      "choices": [
+        "たんじょうびは どこで するの？",
+        "たんじょうびの プレゼントは なに？",
+        "たんじょうびは いつ？"
+      ],
+      "correct": 2,
+      "tip": "「When（ウェン）＝ いつ！」さいしょに ウェン が きこえたら、ひにちや ときを きいてるよ！"
+    }
+  ],
+  "magic": [
+    {
+      "id": "2026-12-30-m1",
+      "tag": "⏰ きのうタイムマシン",
+      "audio": "Ken went to the park yesterday.",
+      "prompt": "ケンは きのう こうえんに 「いった」よ！<br>Ken (  ) to the park yesterday.",
+      "choices": [
+        "go",
+        "went"
+      ],
+      "correct": 1,
+      "tip": "「きのう（yesterday）」が あったら きのうタイムマシン！go は went（いった）に へんしん！"
+    },
+    {
+      "id": "2026-12-30-m2",
+      "tag": "⏰ きのうタイムマシン",
+      "audio": "Emi ate an apple this morning.",
+      "prompt": "エミは けさ りんごを 「たべた」よ！<br>Emi (  ) an apple this morning.",
+      "choices": [
+        "eat",
+        "ate"
+      ],
+      "correct": 1,
+      "tip": "「けさ（this morning）」も きのうタイムマシン！eat は ate（たべた）に へんしん！"
+    },
+    {
+      "id": "2026-12-30-m3",
+      "tag": "⏰ きのうタイムマシン",
+      "audio": "I saw a cute cat on Sunday.",
+      "prompt": "わたしは にちようびに かわいい ねこを 「みた」よ！<br>I (  ) a cute cat on Sunday.",
+      "choices": [
+        "saw",
+        "see"
+      ],
+      "correct": 0,
+      "tip": "「にちようび（まえの ひ）」の ことだから、きのうタイムマシン！see は saw（みた）に へんしん！"
+    },
+    {
+      "id": "2026-12-30-m4",
+      "tag": "⏰ きのうタイムマシン",
+      "audio": "We had a big cake yesterday.",
+      "prompt": "わたしたちは きのう おおきい ケーキを 「たべた（もった）」よ！<br>We (  ) a big cake yesterday.",
+      "choices": [
+        "have",
+        "had"
+      ],
+      "correct": 1,
+      "tip": "「きのう（yesterday）」が あるね！have は had（もった・たべた）に へんしん！"
+    },
+    {
+      "id": "2026-12-30-m5",
+      "tag": "⏰ きのうタイムマシン",
+      "audio": "My mom bought a new bag.",
+      "prompt": "おかあさんは あたらしい かばんを 「かった」よ！<br>My mom (  ) a new bag.",
+      "choices": [
+        "bought",
+        "buy"
+      ],
+      "correct": 0,
+      "tip": "「かった（むかしのこと）」だから きのうタイムマシン！buy は bought（かった）に へんしん！"
+    },
+    {
+      "id": "2026-12-30-m6",
+      "tag": "⏰ きのうタイムマシン",
+      "audio": "Taku came to my house yesterday.",
+      "prompt": "タクは きのう わたしのおうちに 「きた」よ！<br>Taku (  ) to my house yesterday.",
+      "choices": [
+        "come",
+        "came"
+      ],
+      "correct": 1,
+      "tip": "「きのう（yesterday）」が あるから きのうタイムマシン！come は came（きた）に へんしん！"
+    }
+  ],
+  "treasure": [
+    {
+      "id": "2026-12-30-t1",
+      "question": "When does Mei go to the library?（メイが としょかんに いくのは いつ？）",
+      "keyword": "library / Saturday",
+      "passage": "Mei likes reading storybooks. She goes to the library on Saturday. She reads books about animals there.",
+      "highlightWords": [
+        "library",
+        "Saturday"
+      ],
+      "choices": [
+        "On Monday（げつようび）",
+        "On Thursday（もくようび）",
+        "On Saturday（どようび）"
+      ],
+      "correct": 2,
+      "tip": "「library」を たからさがし！とおもったら、うしろに「on Saturday」って かいてあるね！"
+    },
+    {
+      "id": "2026-12-30-t2",
+      "question": "What did Sora buy at the shop?（ソラは お店で なにを かった？）",
+      "keyword": "bought / blue notebook",
+      "passage": "Sora walked to the stationery shop after school. He bought a blue notebook there. He will use it for science class.",
+      "highlightWords": [
+        "bought",
+        "blue notebook"
+      ],
+      "choices": [
+        "A blue notebook（あおい ノート）",
+        "A red pen（あかい ペン）",
+        "A yellow bag（きいいろい かばん）"
+      ],
+      "correct": 0,
+      "tip": "「bought（かった）」の あとを たからさがし！「a blue notebook」が おなじばしょに あるよ！"
+    },
+    {
+      "id": "2026-12-30-t3",
+      "question": "Where did Yuto see the pandas?（ユウトは どこで パンダを みた？）",
+      "keyword": "zoo / pandas",
+      "passage": "Yuto visited the city zoo yesterday. He saw two small pandas there. They were very cute and slept all day.",
+      "highlightWords": [
+        "zoo",
+        "pandas"
+      ],
+      "choices": [
+        "At the park（こうえん）",
+        "At the zoo（どうぶつえん）",
+        "At school（がっこう）"
+      ],
+      "correct": 1,
+      "tip": "「pandas」と「saw（みた）」の ちかくを たからさがし！「zoo（どうぶつえん）」に いったんだね！"
+    }
+  ]
+}
