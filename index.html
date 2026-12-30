@@ -1129,8 +1129,9 @@
       try {
         const res = await fetch(`./drill_data.json?v=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) return;
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
+        const raw = await res.json();
+        const data = Array.isArray(raw) ? raw : (Array.isArray(raw.value) ? raw.value : []);
+     if (data.length > 0) {
           DRILL_DATA = data;
           currentDrillId = DRILL_DATA[0].id;
           currentDrillRotate = DRILL_DATA[0].defaultRotate || 0;
