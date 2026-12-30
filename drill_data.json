@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>いちかの えいけん4きゅう 26にち ミッション</title>
+
+  <!-- Android Home Screen / PWA Meta Tags -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#38BDF8" />
+  <meta name="description" content="いちか専用・英検4級26日間短期合格ミッションアプリ" />
+
+  <!-- App Icon & Favicon -->
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Kid-friendly Rounded Japanese Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-main: 'M PLUS Rounded 1c', 'Inter', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: #F0F9FF;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    ruby rt {
+      font-size: 0.58em;
+      font-weight: 700;
+      color: #64748B;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-pop {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+    }
+
+    .btn-pop:active {
+      transform: scale(0.95) translateY(2px);
+    }
+
+    .card-soft {
+      background: #FFFFFF;
+      border-radius: 1.5rem;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-active {
+      color: #0284C7;
+      background-color: #E0F2FE;
+      transform: translateY(-2px);
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-160px) scale(1.35);
+        opacity: 0;
+      }
+    }
+
+    .heart-float {
+      animation: floatHeart 1.8s ease-out forwards;
+    }
+
+    @keyframes popIn {
+      0% {
+        transform: scale(0.85);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .highlight-treasure {
+      background-color: #FEF08A;
+      border-bottom: 3px solid #F59E0B;
+      padding: 0 4px;
+      border-radius: 6px;
+      font-weight: 800;
+      color: #92400E;
+    }
+
+    /* マークシート楕円スタイル */
+    .mark-oval {
+      width: 56px;
+      height: 36px;
+      border-radius: 9999px;
+      border: 2.5px solid #94A3B8;
+      background-color: #FFFFFF;
+      color: #475569;
+      font-weight: 900;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .mark-oval.filled {
+      background-color: #1E293B;
+      border-color: #0F172A;
+      color: #FFFFFF;
+      box-shadow: inset 0 0 0 3px #334155;
+      transform: scale(1.06);
+    }
+
+    .mark-oval.correct-ans {
+      background-color: #10B981;
+      border-color: #059669;
+      color: #FFFFFF;
+    }
+
+    .mark-oval.wrong-ans {
+      background-color: #F43F5E;
+      border-color: #E11D48;
+      color: #FFFFFF;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col pb-24 select-none">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast"
+    class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-slate-800 text-white font-bold text-sm shadow-xl animate-pop whitespace-nowrap">
+  </div>
+
+  <!-- ALWAYS VISIBLE HEADER -->
+  <header
+    class="sticky top-0 z-30 bg-gradient-to-r from-sky-400 via-sky-500 to-cyan-500 text-white shadow-md rounded-b-3xl px-4 pt-3 pb-3.5">
+    <div class="max-w-xl mx-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h1 class="text-base sm:text-lg font-black tracking-tight flex items-center gap-1.5">
+            <span>🌟</span> いちかの えいけん4きゅう ミッション
+          </h1>
+          <div id="countdown-badge"
+            class="inline-flex items-center gap-1 mt-1 px-2.5 py-0.5 rounded-full bg-yellow-300 text-amber-950 text-xs font-black shadow-sm">
+            📅 ほんばんまで あと -- にち！
+          </div>
+        </div>
+        <button id="sound-toggle-btn" onclick="toggleSound()" aria-label="おとの オンオフ"
+          class="btn-pop w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-xl border border-white/30">
+          🔊
+        </button>
+      </div>
+
+      <!-- Quick Counters -->
+      <div class="grid grid-cols-2 gap-2.5 mt-3">
+        <button onclick="switchTab('revenge')"
+          class="btn-pop flex items-center justify-between bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl px-3.5 py-2 text-left">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🏅</span>
+            <span class="text-xs font-bold leading-tight">ゲットした<br>バッジ</span>
+          </div>
+          <span id="header-badge-count" class="text-xl font-black">0</span>
+        </button>
+
+        <button onclick="openMomHugModal()"
+          class="btn-pop flex items-center justify-between bg-gradient-to-r from-rose-400 to-pink-500 border-2 border-pink-200 rounded-2xl px-3.5 py-2 text-left shadow-md">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">💖</span>
+            <span class="text-xs font-extrabold leading-tight">ママハグ<br>けん</span>
+          </div>
+          <span id="header-hug-count" class="text-xl font-black">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="main-container" class="flex-1 w-full max-w-xl mx-auto px-3.5 pt-4 space-y-4 transition-all">
+
+    <!-- ================= TAB 1: きょうのミッション ================= -->
+    <section id="tab-mission" class="space-y-4">
+      <!-- Mode Selector Card -->
+      <div class="card-soft p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-base font-black text-sky-900 flex items-center gap-1.5">
+            <span>🎒</span> きょうは どの ならいごとの ひ？
+          </h2>
+          <span id="today-date-label" class="text-xs font-bold text-sky-600 bg-sky-50 px-2.5 py-1 rounded-full"></span>
+        </div>
+        <p class="text-xs text-slate-500 font-bold mb-3">
+          つかれに あわせて モードを えらんでね！（じどうで おすすめに なってるよ）
+        </p>
+
+        <div id="mode-buttons" class="grid grid-cols-2 gap-2.5">
+          <!-- Mode buttons rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Today's Scheduled Calendar Card -->
+      <div id="today-schedule-card" class="card-soft p-4 border-2 border-sky-100">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Interactive Mission Checklist -->
+      <div class="card-soft p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-black text-slate-800 flex items-center gap-1.5">
+            <span>✅</span> きょうの クリアじょうけん
+          </h3>
+          <span id="mission-progress-pill"
+            class="text-xs font-black px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">0 / 3</span>
+        </div>
+
+        <div id="mission-checklist" class="space-y-2.5">
+          <!-- Checklist items rendered by JS -->
+        </div>
+
+        <!-- Reward Claim Area -->
+        <div id="mission-complete-banner"
+          class="hidden mt-4 p-4 rounded-2xl bg-gradient-to-r from-amber-100 via-yellow-100 to-pink-100 border-2 border-amber-300 text-center animate-pop">
+          <div class="text-3xl mb-1">🎉🏅💖</div>
+          <div class="text-base font-black text-amber-900">きょうの ミッション ぜんぶクリア！</div>
+          <p class="text-xs font-bold text-amber-800 mt-1">
+            バッジ と「ママハグけん」を ゲットしたよ！きょうは これで 100てんまんてん！
+          </p>
+          <button onclick="openMomHugModal()"
+            class="btn-pop mt-3 w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-black text-sm shadow-md">
+            💖 ママハグけんを みる！
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 1.5: 📘 ドリル・マークシート ================= -->
+    <section id="tab-drill" class="hidden space-y-4">
+      <!-- Lesson Selector Header -->
+      <div class="card-soft p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📘</span>
+          <div>
+            <h2 class="text-base font-black text-sky-900">ドリル・マークシート</h2>
+            <p class="text-[11px] font-bold text-slate-500">しゃしんを みながら まるを ぬりつぶそう！</p>
+          </div>
+        </div>
+        <select id="drill-lesson-select" onchange="selectDrillLesson(this.value)"
+          class="px-3.5 py-2 rounded-xl border-2 border-sky-200 bg-sky-50 text-sky-900 font-black text-sm outline-none focus:border-sky-400">
+          <!-- Options rendered by JS -->
+        </select>
+      </div>
+
+      <!-- 2-Column Stage on Tablet Landscape / Stacked on Portrait -->
+      <div id="drill-stage" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+        <!-- Left: Photo Viewer -->
+        <div class="card-soft p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-slate-700">📸 ドリルの ページ</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="rotateDrillImage()"
+                class="btn-pop px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black">
+                🔄 かいてん
+              </button>
+              <button onclick="openDrillZoomModal()"
+                class="btn-pop px-3 py-1.5 rounded-xl bg-sky-500 text-white text-xs font-black shadow-sm">
+                🔍 おおきくみる
+              </button>
+            </div>
+          </div>
+
+          <div onclick="openDrillZoomModal()"
+            class="relative w-full h-[380px] sm:h-[460px] bg-slate-100 rounded-2xl overflow-hidden flex items-center justify-center cursor-zoom-in border-2 border-slate-200">
+            <img id="drill-page-img" src="" alt="ドリルのページ"
+              class="max-w-full max-h-full object-contain transition-transform duration-200" />
+          </div>
+          <p class="text-[11px] font-bold text-slate-400 text-center">
+            ※しゃしんを タップすると がめんいっぱいに かくだい できるよ
+          </p>
+        </div>
+
+        <!-- Right: Marksheet Answer Area -->
+        <div class="card-soft p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-slate-800">✏️ ほんばん マークシート</h3>
+            <span id="drill-score-badge"
+              class="hidden text-xs font-black px-3 py-1 rounded-full bg-emerald-100 text-emerald-800"></span>
+          </div>
+
+          <div id="drill-questions-list" class="space-y-3.5">
+            <!-- Marksheet rows rendered by JS -->
+          </div>
+
+          <div class="pt-2 flex gap-2.5">
+            <button id="drill-grade-btn" onclick="gradeDrillAnswers()"
+              class="btn-pop flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-black text-base shadow-md">
+              ✨ こたえあわせ！
+            </button>
+            <button onclick="resetDrillAnswers()"
+              class="btn-pop px-4 py-3.5 rounded-2xl bg-slate-100 text-slate-600 font-black text-xs">
+              やりなおす
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: みみトレ＆クイズ ================= -->
+    <section id="tab-quiz" class="hidden space-y-4">
+      <!-- TTS Speed Control & Streak -->
+      <div class="card-soft p-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs font-black text-slate-600">おとの はやさ：</span>
+          <button id="speed-slow-btn" onclick="setSpeechRate(0.75)"
+            class="btn-pop px-3 py-1.5 rounded-xl text-xs font-black border-2 transition">
+            🐢 ゆっくり
+          </button>
+          <button id="speed-normal-btn" onclick="setSpeechRate(0.95)"
+            class="btn-pop px-3 py-1.5 rounded-xl text-xs font-black border-2 transition">
+            🐇 ふつう
+          </button>
+        </div>
+        <div class="text-xs font-black bg-amber-100 text-amber-800 px-3 py-1.5 rounded-full">
+          🔥 れんぞく <span id="quiz-streak-count">0</span> せいかい！
+        </div>
+      </div>
+
+      <!-- Daily Syllabus Banner -->
+      <div id="daily-syllabus-badge"
+        class="hidden px-3.5 py-2 rounded-2xl bg-sky-100 border border-sky-200 text-xs font-black text-sky-900 flex items-center justify-between gap-2">
+        <span id="daily-syllabus-theme">📚 きょうの シラバスもんだい こうしんずみ！</span>
+      </div>
+
+      <!-- 3 Mini-Game Selector -->
+      <div class="grid grid-cols-3 gap-2">
+        <button id="game-tab-listen" onclick="selectQuizGame('listen')"
+          class="btn-pop p-2.5 rounded-2xl border-2 text-center font-black text-xs leading-snug">
+          <div class="text-2xl mb-1">👂</div>
+          さいしょの1ご<br>キャッチ
+        </button>
+        <button id="game-tab-magic" onclick="selectQuizGame('magic')"
+          class="btn-pop p-2.5 rounded-2xl border-2 text-center font-black text-xs leading-snug">
+          <div class="text-2xl mb-1">🧩</div>
+          まほうルール<br>2たくクイズ
+        </button>
+        <button id="game-tab-treasure" onclick="selectQuizGame('treasure')"
+          class="btn-pop p-2.5 rounded-2xl border-2 text-center font-black text-xs leading-snug">
+          <div class="text-2xl mb-1">🗺️</div>
+          3ステップ<br>たからさがし
+        </button>
+      </div>
+
+      <!-- Quiz Stage -->
+      <div id="quiz-stage" class="card-soft p-4 space-y-4">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: 26にちカレンダー ================= -->
+    <section id="tab-calendar" class="hidden space-y-4">
+      <!-- Progress Summary -->
+      <div class="card-soft p-4 bg-gradient-to-br from-sky-50 to-emerald-50 border-2 border-sky-100">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-black text-sky-900">🗓️ 26にち <ruby>合格<rt>ごうかく</rt></ruby>ロードマップ</h2>
+            <p class="text-xs font-bold text-slate-600 mt-0.5">できた ひ を タップして はなまる💮 を つけよう！</p>
+          </div>
+          <div class="text-right">
+            <div class="text-2xl font-black text-emerald-600"><span id="cal-done-count">0</span><span
+                class="text-sm text-slate-400">/27</span></div>
+            <div class="text-[11px] font-bold text-slate-500">はなまる</div>
+          </div>
+        </div>
+        <div class="w-full h-3 bg-white rounded-full overflow-hidden mt-3 border border-sky-200">
+          <div id="cal-progress-bar"
+            class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full transition-all duration-300"
+            style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Obunsha Drill Lesson Star Checker -->
+      <div class="card-soft p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-black text-slate-800">📘 <ruby>合格<rt>ごうかく</rt></ruby>ドリル ★しるしチェッカー</h3>
+          <span class="text-[11px] font-bold text-slate-500">タップで きりかえ</span>
+        </div>
+        <p class="text-[11px] font-bold text-slate-500 mb-3">
+          『<ruby>小学生<rt>しょうがくせい</rt></ruby>のためのよくわかる<ruby>英検<rt>えいけん</rt></ruby>4<ruby>級合格<rt>きゅうごうかく</rt></ruby>ドリル
+          4<ruby>訂版<rt>ていばん</rt></ruby>』：<br>
+          ⬜ まだ → ✅ 1しゅうめOK → ⭐ あとでリベンジ
+        </p>
+        <div id="drill-lesson-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- 3 Phases Calendar List -->
+      <div id="calendar-phases" class="space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: リベンジ＆ほごしゃ ================= -->
+    <section id="tab-revenge" class="hidden space-y-4">
+      <!-- Revenge List Card -->
+      <div class="card-soft p-4 border-2 border-orange-100">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-base font-black text-orange-700 flex items-center gap-1.5">
+            <span>🔥</span> いちかの リベンジリスト
+          </h2>
+          <span id="revenge-count-pill"
+            class="text-xs font-black px-2.5 py-1 rounded-full bg-orange-100 text-orange-700">0 こ</span>
+        </div>
+        <p class="text-xs font-bold text-slate-500 mb-3">
+          まちがえた もんだいは ここに たまるよ。リベンジで せいかいしたら きえるよ！
+        </p>
+
+        <button id="start-revenge-btn" onclick="startRevengeQuiz()"
+          class="btn-pop w-full py-3 rounded-2xl bg-gradient-to-r from-orange-400 to-amber-500 text-white font-black text-sm shadow-md mb-3 flex items-center justify-center gap-2">
+          ⚔️ リベンジに <ruby>挑戦<rt>ちょうせん</rt></ruby>！
+        </button>
+
+        <!-- Revenge Quiz Inline Area -->
+        <div id="revenge-quiz-box"
+          class="hidden mb-4 p-3.5 rounded-2xl bg-orange-50 border-2 border-orange-200 space-y-3"></div>
+
+        <!-- Revenge Items List -->
+        <div id="revenge-list-container" class="space-y-2 mb-4">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Manual Add Form -->
+        <div class="pt-3 border-t border-slate-100">
+          <p class="text-xs font-black text-slate-600 mb-2">✏️ ドリルで まちがえた ことばを ついか</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="manual-revenge-word" type="text" placeholder="えいご（れい：went）"
+              class="flex-1 px-3 py-2 rounded-xl border-2 border-slate-200 text-sm font-bold focus:border-sky-400 outline-none" />
+            <input id="manual-revenge-meaning" type="text" placeholder="いみ（れい：いった）"
+              class="flex-1 px-3 py-2 rounded-xl border-2 border-slate-200 text-sm font-bold focus:border-sky-400 outline-none" />
+            <button onclick="addManualRevenge()"
+              class="btn-pop px-4 py-2 rounded-xl bg-sky-500 text-white font-black text-sm">
+              ついか
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Badges & Mom-Hug Shelf -->
+      <div class="card-soft p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-black text-slate-800">🏅 バッジ＆ママハグけん</h2>
+          <button onclick="openMomHugModal()"
+            class="btn-pop px-3 py-1.5 rounded-xl bg-pink-500 text-white font-black text-xs shadow-sm">
+            💖 チケットを ひらく
+          </button>
+        </div>
+        <div id="badge-shelf" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Parent Hybrid Hub (Collapsible) -->
+      <div class="card-soft overflow-hidden border-2 border-indigo-100">
+        <button onclick="toggleParentHub()"
+          class="w-full p-4 flex items-center justify-between bg-indigo-50/70 text-left">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">👨‍👩‍👧</span>
+            <div>
+              <div class="text-sm font-black text-indigo-950">保護者メモ＆Geminiアプリ連携ハブ</div>
+              <div class="text-[11px] font-bold text-indigo-600">Android版Gemini・Gemini Live用ワンタップコピー</div>
+            </div>
+          </div>
+          <span id="parent-hub-arrow" class="text-indigo-500 font-black text-lg transition-transform">▼</span>
+        </button>
+
+        <div id="parent-hub-body" class="hidden p-4 space-y-4 bg-white">
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+            <div class="text-xs font-black text-emerald-900">🛑 今日のストップサイン＆魔法の褒め言葉</div>
+            <p id="parent-stop-sign" class="text-xs font-bold text-emerald-800 leading-relaxed"></p>
+            <div class="p-2.5 rounded-xl bg-white border border-emerald-100 text-xs font-bold text-slate-700">
+              💬 <span id="parent-magic-praise"></span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-black text-indigo-900">📱 Android版Geminiアプリへ送るプロンプト（タップでコピー）</div>
+            <button onclick="copyGeminiPrompt('swim')"
+              class="btn-pop w-full p-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-left flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-sky-900">🏊 水泳の日「5分防衛モード」を始めて</span>
+              <span class="text-xs font-black text-sky-600 shrink-0">📋 コピー</span>
+            </button>
+            <button onclick="copyGeminiPrompt('kumon')"
+              class="btn-pop w-full p-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-left flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-amber-900">✏️ 公文の日「10分ゲームモード2択クイズ」をして</span>
+              <span class="text-xs font-black text-amber-600 shrink-0">📋 コピー</span>
+            </button>
+            <button onclick="copyGeminiPrompt('revenge')"
+              class="btn-pop w-full p-3 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-left flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-orange-900">🔥 リベンジリストの単語を楽しく復習して（自動挿入！）</span>
+              <span class="text-xs font-black text-orange-600 shrink-0">📋 コピー</span>
+            </button>
+            <button onclick="copyGeminiPrompt('reading')"
+              class="btn-pop w-full p-3 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-left flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-purple-900">🗺️ 大問4のそっくり予想問題を1問出して</span>
+              <span class="text-xs font-black text-purple-600 shrink-0">📋 コピー</span>
+            </button>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex justify-end">
+            <button onclick="openResetModal()"
+              class="btn-pop px-3.5 py-2 rounded-xl bg-slate-100 text-slate-500 font-bold text-xs">
+              🗑️ データをリセット（テスト用）
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR (5 TABS) -->
+  <nav
+    class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-sky-100 shadow-[0_-4px_20px_rgba(14,165,233,0.08)] px-1.5 py-1.5">
+    <div class="max-w-xl mx-auto grid grid-cols-5 gap-1">
+      <button id="nav-mission" onclick="switchTab('mission')"
+        class="btn-pop flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 transition">
+        <span class="text-xl leading-none">🎯</span>
+        <span class="text-[10px] font-black mt-1">ミッション</span>
+      </button>
+      <button id="nav-drill" onclick="switchTab('drill')"
+        class="btn-pop flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 transition">
+        <span class="text-xl leading-none">📘</span>
+        <span class="text-[10px] font-black mt-1">ドリル</span>
+      </button>
+      <button id="nav-quiz" onclick="switchTab('quiz')"
+        class="btn-pop flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 transition">
+        <span class="text-xl leading-none">🎧</span>
+        <span class="text-[10px] font-black mt-1">クイズ</span>
+      </button>
+      <button id="nav-calendar" onclick="switchTab('calendar')"
+        class="btn-pop flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 transition">
+        <span class="text-xl leading-none">🗓️</span>
+        <span class="text-[10px] font-black mt-1">カレンダー</span>
+      </button>
+      <button id="nav-revenge" onclick="switchTab('revenge')"
+        class="btn-pop flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 transition">
+        <span class="text-xl leading-none">🔥</span>
+        <span class="text-[10px] font-black mt-1">リベンジ</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- DRILL PHOTO FULLSCREEN ZOOM MODAL -->
+  <div id="drill-zoom-modal"
+    class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-3">
+    <div class="w-full max-w-4xl flex items-center justify-between mb-2 px-2">
+      <button onclick="rotateDrillImage()"
+        class="btn-pop px-4 py-2 rounded-xl bg-white/20 text-white font-black text-sm border border-white/30">
+        🔄 90° かいてん
+      </button>
+      <button onclick="closeDrillZoomModal()"
+        class="btn-pop px-4 py-2 rounded-xl bg-rose-500 text-white font-black text-sm shadow-lg">
+        ✕ とじる
+      </button>
+    </div>
+    <div class="flex-1 w-full flex items-center justify-center overflow-auto">
+      <img id="drill-zoom-img" src="" alt="ドリルのページ拡大"
+        class="max-w-full max-h-[82vh] object-contain transition-transform duration-200 rounded-xl" />
+    </div>
+  </div>
+
+  <!-- MOM-HUG TICKET FULL-SCREEN MODAL -->
+  <div id="mom-hug-modal"
+    class="fixed inset-0 z-50 hidden bg-pink-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="hug-hearts-layer" class="fixed inset-0 pointer-events-none overflow-hidden"></div>
+    <div
+      class="relative w-full max-w-sm bg-gradient-to-b from-pink-50 via-white to-rose-50 rounded-3xl p-6 text-center shadow-2xl border-4 border-pink-300 animate-pop">
+      <button onclick="closeMomHugModal()"
+        class="absolute top-3 right-3 w-9 h-9 rounded-full bg-pink-100 text-pink-600 font-black text-lg">✕</button>
+      <div class="text-5xl mb-2">💖🤗💖</div>
+      <div class="inline-block px-3 py-1 rounded-full bg-pink-200 text-pink-800 text-xs font-black mb-2">
+        とくべつ ごほうび チケット
+      </div>
+      <h2 class="text-xl font-black text-rose-600 leading-snug">
+        ママ、ギューッと<br>ハグしてね！チケット
+      </h2>
+      <p class="text-xs font-bold text-slate-600 mt-2">
+        この がめんを ママに みせてね！<br>まいにち がんばる いちかへの プレゼントだよ。
+      </p>
+
+      <div class="my-4 p-4 rounded-2xl bg-white border-2 border-dashed border-pink-300">
+        <div class="text-xs font-bold text-slate-500">もっている チケット</div>
+        <div class="text-4xl font-black text-rose-500 mt-1"><span id="modal-hug-count">1</span> <span
+            class="text-base">まい</span></div>
+        <div class="text-[11px] font-bold text-pink-400 mt-1">これまで つかった かいすう：<span id="modal-hug-used">0</span> かい</div>
+      </div>
+
+      <button id="use-hug-btn" onclick="useMomHugTicket()"
+        class="btn-pop w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-black text-base shadow-lg">
+        💖 チケットを つかう！
+      </button>
+      <p id="hug-used-msg" class="hidden mt-3 text-sm font-black text-rose-600 animate-pop">
+        ギューーーッ！💖 ママと ニコニコ タイム！
+      </p>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRMATION MODAL -->
+  <div id="reset-modal"
+    class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xs bg-white rounded-3xl p-5 text-center shadow-2xl animate-pop">
+      <div class="text-3xl mb-2">⚠️</div>
+      <h3 class="text-base font-black text-slate-800">データを リセットしますか？</h3>
+      <p class="text-xs font-bold text-slate-500 mt-1.5">
+        はなまる・バッジ・リベンジリストが さいしょに もどります。
+      </p>
+      <div class="grid grid-cols-2 gap-2.5 mt-4">
+        <button onclick="closeResetModal()"
+          class="btn-pop py-2.5 rounded-xl bg-slate-100 text-slate-700 font-black text-sm">やめる</button>
+        <button onclick="confirmResetData()"
+          class="btn-pop py-2.5 rounded-xl bg-rose-500 text-white font-black text-sm">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 👹 サボりお仕置き：鬼フルスクリーンオーバーレイ -->
+  <div id="oni-overlay"
+    class="hidden fixed inset-0 z-[9999] w-screen h-[100dvh] bg-black flex flex-col items-center justify-center overflow-hidden select-none">
+
+    <!-- ① タップさせるための警告画面（Android音声再生ロック解除用） -->
+    <div id="oni-trigger-screen"
+      class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-red-950 via-black to-black text-white p-8 text-center cursor-pointer">
+      <div class="text-7xl mb-6 animate-bounce">⚠️</div>
+      <p class="text-3xl md:text-5xl font-black text-yellow-400 tracking-wider mb-4">
+        大切な連絡
+      </p>
+      <p class="text-xl md:text-2xl font-bold text-gray-200 mb-10">
+        あたらしい おしらせが とどいています
+      </p>
+      <button id="oni-start-btn"
+        class="px-10 py-5 bg-red-600 hover:bg-red-700 active:scale-95 text-white text-2xl md:text-3xl font-black rounded-full shadow-[0_0_30px_rgba(220,38,38,0.8)] animate-pulse transition">
+        かくにんする
+      </button>
+    </div>
+
+    <!-- ② 鬼の映像（画面いっぱいに拡大表示） -->
+    <video id="oni-video" src="./oni.mp4" playsinline preload="auto" class="hidden w-full h-full object-cover"></video>
+
+    <!-- ③ 動画が終わったら出てくる反省ボタン（見終わるまで閉じられない） -->
+    <div id="oni-after-bar" class="hidden absolute bottom-8 inset-x-0 flex justify-center px-6 z-10">
+      <button id="oni-close-btn"
+        class="px-8 py-4 bg-white/95 text-red-700 text-2xl md:text-3xl font-black rounded-2xl shadow-2xl border-4 border-red-600 active:scale-95 transition">
+        ごめんなさい！きょうは がんばります！
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. ONI (SABORI CHECK) OVERLAY LOGIC
+    // =========================================================================
+    (() => {
+      function getTodayStr() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getYesterdayStr() {
+        const d = new Date();
+        d.setDate(d.getDate() - 1);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      const ONI_STORAGE_KEYS = {
+        FIRST_OPEN: 'ichika_first_open_date',
+        LAST_CLEARED: 'ichika_last_cleared_date',
+        LAST_ONI_SHOWN: 'ichika_last_oni_shown_date'
+      };
+
+      window.markTodayMissionCleared = function () {
+        localStorage.setItem(ONI_STORAGE_KEYS.LAST_CLEARED, getTodayStr());
+      };
+
+      function shouldShowOni() {
+        if (new URLSearchParams(location.search).get('test_oni') === '1') {
+          return true;
+        }
+
+        const today = getTodayStr();
+        const yesterday = getYesterdayStr();
+
+        let firstOpen = localStorage.getItem(ONI_STORAGE_KEYS.FIRST_OPEN);
+        if (!firstOpen) {
+          localStorage.setItem(ONI_STORAGE_KEYS.FIRST_OPEN, today);
+          return false;
+        }
+        if (firstOpen === today) return false;
+
+        const lastOniShown = localStorage.getItem(ONI_STORAGE_KEYS.LAST_ONI_SHOWN);
+        if (lastOniShown === today) return false;
+
+        const lastCleared = localStorage.getItem(ONI_STORAGE_KEYS.LAST_CLEARED);
+        if (lastCleared !== yesterday && lastCleared !== today) {
+          return true;
+        }
+
+        return false;
+      }
+
+      function initOniCheck() {
+        if (!shouldShowOni()) return;
+
+        const overlay = document.getElementById('oni-overlay');
+        const triggerScreen = document.getElementById('oni-trigger-screen');
+        const video = document.getElementById('oni-video');
+        const afterBar = document.getElementById('oni-after-bar');
+        const closeBtn = document.getElementById('oni-close-btn');
+
+        overlay.classList.remove('hidden');
+
+        triggerScreen.addEventListener('click', async () => {
+          triggerScreen.classList.add('hidden');
+          video.classList.remove('hidden');
+
+          try {
+            if (overlay.requestFullscreen) {
+              await overlay.requestFullscreen();
+            } else if (overlay.webkitRequestFullscreen) {
+              await overlay.webkitRequestFullscreen();
+            }
+          } catch (e) { }
+
+          video.muted = false;
+          video.volume = 1.0;
+          video.currentTime = 0;
+          video.play().catch(err => console.error('再生エラー:', err));
+        }, { once: true });
+
+        video.addEventListener('ended', () => {
+          afterBar.classList.remove('hidden');
+        });
+
+        closeBtn.addEventListener('click', () => {
+          localStorage.setItem(ONI_STORAGE_KEYS.LAST_ONI_SHOWN, getTodayStr());
+          if (document.fullscreenElement) {
+            document.exitFullscreen().catch(() => { });
+          }
+          overlay.classList.add('hidden');
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', initOniCheck);
+    })();
+
+    // =========================================================================
+    // 1. STATE & PERSISTENCE (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'ichika_eiken4_sprint_v1';
+
+    const DEFAULT_STATE = {
+      completedDays: [],
+      lessonStatus: {},
+      badges: ['start_hero'],
+      hugTickets: 1,
+      hugUsedCount: 0,
+      revengeList: [],
+      streak: 0,
+      muted: false,
+      speechRate: 0.75,
+      dailyChecks: {},
+      claimedRewardDays: [],
+      selectedMode: null
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { }
+    }
+
+    // =========================================================================
+    // 2. JST DATE HELPERS & COUNTDOWN TO 2027-01-24
+    // =========================================================================
+    function getJSTDateParts() {
+      const now = new Date();
+      const jstMs = now.getTime() + (now.getTimezoneOffset() + 540) * 60000;
+      const jst = new Date(jstMs);
+      const y = jst.getFullYear();
+      const m = String(jst.getMonth() + 1).padStart(2, '0');
+      const d = String(jst.getDate()).padStart(2, '0');
+      return {
+        dateStr: `${y}-${m}-${d}`,
+        month: jst.getMonth() + 1,
+        day: jst.getDate(),
+        dow: jst.getDay(),
+        jstDateObj: new Date(y, jst.getMonth(), jst.getDate())
+      };
+    }
+
+    function getDaysUntilExam() {
+      const { jstDateObj } = getJSTDateParts();
+      const examDate = new Date(2027, 0, 24);
+      const diffMs = examDate.getTime() - jstDateObj.getTime();
+      return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    }
+
+    function getRecommendedMode() {
+      const { dateStr, dow } = getJSTDateParts();
+      if (dateStr === '2026-12-31' || dateStr === '2027-01-01' || dateStr === '2027-01-02') {
+        return 'holiday';
+      }
+      if (dow === 3) return 'swim';
+      if (dow === 1 || dow === 5) return 'kumon';
+      if (dow === 6) return 'piano';
+      return 'battle';
+    }
+
+    // =========================================================================
+    // 3. DATA: MODES, 26-DAY CALENDAR, DRILL LESSONS, BADGES, QUIZZES
+    // =========================================================================
+    const MODES = {
+      swim: {
+        id: 'swim',
+        icon: '🏊',
+        label: '<ruby>水泳<rt>すいえい</rt></ruby>のひ',
+        sub: '5ふん <ruby>防衛<rt>ぼうえい</rt></ruby>モード',
+        color: 'from-sky-400 to-blue-500',
+        border: 'border-sky-400 bg-sky-50 text-sky-900',
+        desc: 'つくえ きんし！みみだけ 3もん、または おはなし 3もん だけで すぐ ママハグ＆はやね！',
+        stopSign: '水泳の日は体力消耗MAXです。机には向かわせず5分で強制終了して100点満点です！',
+        praise: '「すいえい がんばったあとに みみトレまで できたの！？スーパーヒーローだね！」',
+        checklist: [
+          '👂 「みみトレ」で さいしょの1ご キャッチを 3もん きく',
+          '🗣️ 1つだけ えいごを まねして いってみる',
+          '💖 きょうは これで ストップ！ママと ギューッして はやく ねる'
+        ]
+      },
+      kumon: {
+        id: 'kumon',
+        icon: '✏️',
+        label: '<ruby>公文<rt>くもん</rt></ruby>のひ',
+        sub: '5〜10ふん ゲームモード',
+        color: 'from-amber-400 to-orange-500',
+        border: 'border-amber-400 bg-amber-50 text-amber-900',
+        desc: 'かく・よむ なし！テンポよく 2たくスピードクイズと みみキャッチで きぶんてんかん！',
+        stopSign: '公文で机の集中力を使っています。書かせず「2択ゲーム」を10分以内で切り上げましょう。',
+        praise: '「くもんも やって えいごクイズも クリア！あたまが どんどん レベルアップしてるよ！」',
+        checklist: [
+          '🧩 「まほうルール 2たくクイズ」を 5もん チャレンジ',
+          '👂 「さいしょの1ご キャッチ」を 3もん きく',
+          '🔥 まちがえた もんだいがあったら リベンジリストを 1かい みる'
+        ]
+      },
+      piano: {
+        id: 'piano',
+        icon: '🎹',
+        label: 'ピアノのひ',
+        sub: '10ふん おんかんモード',
+        color: 'from-purple-400 to-fuchsia-500',
+        border: 'border-purple-400 bg-purple-50 text-purple-900',
+        desc: 'ピアノの いいみみを いかして、えいごの リズムおんどく＆まねっこ しよう！',
+        stopSign: 'ピアノの日は音感が冴えています。ドリルの付属音声やアプリの読み上げを真似るだけでOK！',
+        praise: '「ピアノの おんかんが すごいから、えいごの リズムも そっくりに まねできたね！」',
+        checklist: [
+          '🎵 ゆっくり・ふつう の おとで 5もん まねっこして よむ',
+          '👂 「さいしょの1ご キャッチ」を 3もん クリア',
+          '📘 ドリルの おんせいを 1トラックだけ リズムよく きく'
+        ]
+      },
+      battle: {
+        id: 'battle',
+        icon: '🔥',
+        label: 'おやすみのひ',
+        sub: '20〜25ふん しょうぶ日',
+        color: 'from-emerald-400 to-teal-500',
+        border: 'border-emerald-400 bg-emerald-50 text-emerald-900',
+        desc: '<ruby>合格<rt>ごうかく</rt></ruby>ドリルの あたらしいレッスン、★しるしリベンジ、たからさがしを ここで がっつり！',
+        stopSign: '週3日の勝負日です。迷った問題は深入りせず★印だけ付けて先に進むのが短期合格のコツです。',
+        praise: '「しょうぶ日に しっかり やりきったね！ほんばんの ごうかくが ぐっと ちかづいたよ！」',
+        checklist: [
+          '📘 「ドリル」タブで マークシートに ちょうせんする',
+          '🗺️ 「3ステップ たからさがし」または「まほうルール」を 3もん チャレンジ',
+          '👂 さいごに 「さいしょの1ご キャッチ」を 3もん きいて しあげ！'
+        ]
+      },
+      holiday: {
+        id: 'holiday',
+        icon: '🎍',
+        label: 'おしょうがつ',
+        sub: 'かんぜん おやすみ',
+        color: 'from-rose-400 to-pink-500',
+        border: 'border-rose-400 bg-rose-50 text-rose-900',
+        desc: '12/31〜1/2は おでかけ＆ママと たっぷり あそぶ ひ！えいごは おやすみで 100てん！',
+        stopSign: '年末年始はしっかり休ませて脳をリフレッシュ！1/3からの冬休みブーストに備えます。',
+        praise: '「きょうは いっぱい あそんで パワーチャージ！たのしい おしょうがつに しようね！」',
+        checklist: [
+          '🎍 おでかけや おしょうがつを おもいきり たのしむ！',
+          '💖 ママと いっぱい あそんで ギューッと ハグする！'
+        ]
+      }
+    };
+
+    const DRILL_LESSONS = [
+      '5きゅうおさらい', 'LESSON 1', 'LESSON 2', 'LESSON 3',
+      'LESSON 4', 'LESSON 5', 'LESSON 6', 'LESSON 7',
+      'LESSON 8', 'LESSON 9', 'LESSON 10', 'LESSON 11',
+      'LESSON 12', 'よそうもんだい'
+    ];
+
+    const CALENDAR_DATA = [
+      { date: '2026-12-29', label: '12/29(火)', phase: 1, mode: 'battle', time: '15ふん', mission: '【ドリルとうちゃくまち】みみトレ「さいしょの1ご キャッチ」＆くもんちょきんチェック' },
+      { date: '2026-12-30', label: '12/30(水)', phase: 1, mode: 'swim', time: '5ふん', mission: 'AI・アプリで おはなしクイズ 3もんだけ！（すいえいがおやすみなら10ふんOK）' },
+      { date: '2026-12-31', label: '12/31(木)', phase: 1, mode: 'holiday', time: '0ふん', mission: '🎍 かんぜん おやすみ！おでかけ＆ママと たっぷり あそぼう' },
+      { date: '2027-01-01', label: '1/1(金)', phase: 1, mode: 'holiday', time: '0ふん', mission: '🎍 おしょうがつ チャージ日！えいごは おやすみで 100てん！' },
+      { date: '2027-01-02', label: '1/2(土)', phase: 1, mode: 'holiday', time: '0ふん', mission: '🎍 おでかけ＆さいしゅうチャージ（合格ドリル 4訂版を てのもとに じゅんび）' },
+      { date: '2027-01-03', label: '1/3(日)', phase: 1, mode: 'battle', time: '25ふん', mission: 'ドリルしどう！「5きゅうのおさらい」＋LESSON 1・2（まよったら★しるしで すいすい！）' },
+      { date: '2027-01-04', label: '1/4(月)', phase: 1, mode: 'kumon', time: '10ふん', mission: 'LESSON 3のおんせいを きいて 2たくスピードクイズ' },
+      { date: '2027-01-05', label: '1/5(火)', phase: 1, mode: 'battle', time: '25ふん', mission: 'LESSON 4・5・6＋ふぞくおんせい（★しるしで こうそくつうか！）' },
+      { date: '2027-01-06', label: '1/6(水)', phase: 1, mode: 'swim', time: '5ふん', mission: 'つくえきんし！LESSON 1〜6の おんせいを みみだけ 3もん きいて おわり' },
+      { date: '2027-01-07', label: '1/7(木)', phase: 1, mode: 'battle', time: '25ふん', mission: 'LESSON 7・8・9＋ふぞくおんせい（さいしょの1ご チェック）' },
+      { date: '2027-01-08', label: '1/8(金)', phase: 1, mode: 'kumon', time: '10ふん', mission: 'LESSON 10・11のポイントを 2たくクイズ＆キャッチボールで さきどり' },
+      { date: '2027-01-09', label: '1/9(土)', phase: 1, mode: 'piano', time: '10ふん', mission: 'LESSON 12＋リズムおんどく → 🎉 これで ドリル1しゅうめ かんそう！' },
+      { date: '2027-01-10', label: '1/10(日)', phase: 2, mode: 'battle', time: '25ふん', mission: '★しるしリベンジ（L1〜6）＋「だれが＋どうする がったいパズル」とっくん' },
+      { date: '2027-01-11', label: '1/11(月)', phase: 2, mode: 'kumon', time: '10ふん', mission: 'リベンジリスト 2たくクイズ＋ふぞくおんせい 5もん' },
+      { date: '2027-01-12', label: '1/12(火)', phase: 2, mode: 'battle', time: '25ふん', mission: '★しるしリベンジ（L7〜12）＋「3ステップ たからさがし」とっくん' },
+      { date: '2027-01-13', label: '1/13(水)', phase: 2, mode: 'swim', time: '5ふん', mission: 'つくえきんし！みみだけ リスニング 3もん → ママハグで はやね' },
+      { date: '2027-01-14', label: '1/14(木)', phase: 2, mode: 'battle', time: '25ふん', mission: 'みみトレ しゅうちゅうこうりゃく＋だいもん1・2 スピードれんしゅう' },
+      { date: '2027-01-15', label: '1/15(金)', phase: 2, mode: 'kumon', time: '10ふん', mission: 'よくでる へんじキャッチボール＆リベンジクイズ' },
+      { date: '2027-01-16', label: '1/16(土)', phase: 2, mode: 'piano', time: '10ふん', mission: 'えいごの リズムおんどく＆ふぞくおんせい まねっこ 10ふん' },
+      { date: '2027-01-17', label: '1/17(日)', phase: 2, mode: 'battle', time: '30ふん', mission: '📝 かんまつ<ruby>予想<rt>よそう</rt></ruby>もんだい（1かいめ）に はつちょうせん！マークシートれんしゅう' },
+      { date: '2027-01-18', label: '1/18(月)', phase: 3, mode: 'kumon', time: '10ふん', mission: '<ruby>予想<rt>よそう</rt></ruby>もんだいで まちがえた もんだいだけ 2たくリベンジクイズ' },
+      { date: '2027-01-19', label: '1/19(火)', phase: 3, mode: 'battle', time: '25ふん', mission: '<ruby>予想<rt>よそう</rt></ruby>もんだいの ときなおし（パズル・たからさがし・みみトレ かくにん）' },
+      { date: '2027-01-20', label: '1/20(水)', phase: 3, mode: 'swim', time: '5ふん', mission: 'つくえきんし！「もう ききとれる おんせい」を 3もんだけ きいて にっこり！' },
+      { date: '2027-01-21', label: '1/21(木)', phase: 3, mode: 'battle', time: '30ふん', mission: 'AIさくせい そっくり<ruby>予想<rt>よそう</rt></ruby>もんだいで ひっき35ふん ペースはいぶんチェック' },
+      { date: '2027-01-22', label: '1/22(金)', phase: 3, mode: 'kumon', time: '10ふん', mission: '「いちかの リベンジリスト」さいしゅうクリアまつり！' },
+      { date: '2027-01-23', label: '1/23(土)', phase: 3, mode: 'piano', time: '10ふん', mission: '🌟 あたらしいことは やらない！ぜったい とける おんせいと あいことばだけ かくにん' },
+      { date: '2027-01-24', label: '1/24(日)', phase: 3, mode: 'battle', time: '3ふん', mission: '🏆 えいけん4きゅう ほんばん！とくいな おんせいを 3もん きいて ニコニコで ごうかく！' }
+    ];
+
+    const BADGES_CATALOG = [
+      { id: 'start_hero', icon: '🌟', name: 'スタートきねん' },
+      { id: 'first_mission', icon: '🎯', name: 'はつミッション' },
+      { id: 'drill_hero', icon: '📘', name: 'ドリルマスター' },
+      { id: 'ear_master', icon: '👂', name: 'みみトレめいじん' },
+      { id: 'magic_master', icon: '🧩', name: 'まほうマスター' },
+      { id: 'treasure_hunter', icon: '🗺️', name: 'たからハンター' },
+      { id: 'revenge_slayer', icon: '🔥', name: 'リベンジせいは' },
+      { id: 'streak_5', icon: '⚡', name: '5れんぞくせいかい' },
+      { id: 'mom_hug_lover', icon: '💖', name: 'ママハグだいすき' }
+    ];
+
+    let LISTEN_QUESTIONS = [
+      {
+        id: 'l1',
+        audio: 'Where is the library?',
+        firstWord: 'Where（どこ）',
+        prompt: 'さいしょの 1ご を キャッチ！どんな いみかな？',
+        choices: ['としょかんは どこですか？', 'としょかんは いつ あきますか？', 'としょかんは だれの ものですか？'],
+        correct: 0,
+        tip: '「Where（ウェア）＝ どこ！」さいしょに ウェア が きこえたら、ばしょを きいてるよ！'
+      },
+      {
+        id: 'l2',
+        audio: 'When did you go to the park?',
+        firstWord: 'When（いつ）',
+        prompt: 'さいしょの 1ご を キャッチ！なにを きいてるかな？',
+        choices: ['だれと こうえんに いったの？', 'いつ こうえんに いったの？', 'どうやって こうえんに いったの？'],
+        correct: 1,
+        tip: '「When（ウェン）＝ いつ！」ウェン が きこえたら、ひにちや じかんを こたえるよ！'
+      },
+      {
+        id: 'l3',
+        audio: 'How many apples do you have?',
+        firstWord: 'How many（いくつ）',
+        prompt: 'さいしょの ことばを キャッチ！',
+        choices: ['りんごは すきですか？', 'りんごは どこに ありますか？', 'りんごを いくつ もっていますか？'],
+        correct: 2,
+        tip: '「How many（ハウメニー）＝ いくつ！」すうじ（3こ、5こ など）を こたえる あいずだよ！'
+      }
+    ];
+
+    let MAGIC_QUESTIONS = [
+      {
+        id: 'm1',
+        tag: '⏰ きのうタイムマシン',
+        audio: 'I went to the zoo yesterday.',
+        prompt: 'きのう どうぶつえんに「いった」よ！<br>I (  ) to the zoo yesterday.',
+        choices: ['go', 'went'],
+        correct: 1,
+        tip: '「きのう（yesterday）」が あったら きのうタイムマシン！go は went（いった）に へんしん！'
+      },
+      {
+        id: 'm2',
+        tag: '✨ 〜したいへんしん',
+        audio: 'I want to play the piano.',
+        prompt: 'ピアノを「ひきたい」な！<br>I want (  ) play the piano.',
+        choices: ['to', 'in'],
+        correct: 0,
+        tip: '「want to（ウォント トゥ）＝ 〜したいへんしん！」want の つぎは かならず to だよ！'
+      }
+    ];
+
+    let TREASURE_QUESTIONS = [
+      {
+        id: 't1',
+        question: 'When does Mika have piano lessons?（ミカの ピアノは いつ？）',
+        keyword: 'piano / Saturday',
+        passage: 'Mika is nine years old. She likes music very much. She has piano lessons on Saturday. Her teacher is very kind.',
+        highlightWords: ['piano', 'Saturday'],
+        choices: ['On Sunday（にちようび）', 'On Saturday（どようび）', 'On Monday（げつようび）'],
+        correct: 1,
+        tip: 'たからさがし せいこう！「piano」の すぐ うしろに「on Saturday」が あったね！'
+      }
+    ];
+
+    // =========================================================================
+    // 3.5 DAILY SYLLABUS JSON & DRILL JSON LOADERS
+    // =========================================================================
+    async function loadDailySyllabusQuestions() {
+      const { dateStr } = getJSTDateParts();
+      try {
+        const res = await fetch(`./daily_questions.json?v=${dateStr}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+
+        let updated = false;
+        if (Array.isArray(data.listen) && data.listen.length > 0) {
+          LISTEN_QUESTIONS = data.listen;
+          quizIndex.listen = 0;
+          updated = true;
+        }
+        if (Array.isArray(data.magic) && data.magic.length > 0) {
+          MAGIC_QUESTIONS = data.magic;
+          quizIndex.magic = 0;
+          updated = true;
+        }
+        if (Array.isArray(data.treasure) && data.treasure.length > 0) {
+          TREASURE_QUESTIONS = data.treasure;
+          quizIndex.treasure = 0;
+          updated = true;
+        }
+
+        if (updated) {
+          const badge = document.getElementById('daily-syllabus-badge');
+          const themeEl = document.getElementById('daily-syllabus-theme');
+          if (badge && themeEl) {
+            themeEl.textContent = `📚 ${data.theme || 'きょうの シラバスもんだい'}（${data.date || dateStr} こうしん）`;
+            badge.classList.remove('hidden');
+          }
+          if (currentTab === 'quiz') {
+            quizAnswered = false;
+            treasureHintShown = false;
+            renderQuizTab();
+          }
+        }
+      } catch (e) {
+        console.warn('日替わり問題の読み込みをスキップ:', e);
+      }
+    }
+
+    // Drill Marksheet Data
+    let DRILL_DATA = [];
+    let currentDrillId = null;
+    let currentDrillRotate = 0;
+    let drillSelections = {}; // { questionId: 1..4 }
+    let drillGraded = false;
+
+    async function loadDrillData() {
+      try {
+        const res = await fetch(`./drill_data.json?v=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          DRILL_DATA = data;
+          currentDrillId = DRILL_DATA[0].id;
+          currentDrillRotate = DRILL_DATA[0].defaultRotate || 0;
+          if (currentTab === 'drill') renderDrillTab();
+        }
+      } catch (e) {
+        console.warn('drill_data.json の読み込みをスキップ:', e);
+      }
+    }
+
+    function selectDrillLesson(lessonId) {
+      sfxClick();
+      const found = DRILL_DATA.find(d => d.id === lessonId);
+      if (!found) return;
+      currentDrillId = found.id;
+      currentDrillRotate = found.defaultRotate || 0;
+      drillSelections = {};
+      drillGraded = false;
+      renderDrillTab();
+    }
+
+    function rotateDrillImage() {
+      sfxClick();
+      currentDrillRotate = (currentDrillRotate + 90) % 360;
+      applyDrillImageTransform();
+    }
+
+    function applyDrillImageTransform() {
+      const img = document.getElementById('drill-page-img');
+      const zoomImg = document.getElementById('drill-zoom-img');
+      const tf = `rotate(${currentDrillRotate}deg)`;
+      if (img) img.style.transform = tf;
+      if (zoomImg) zoomImg.style.transform = tf;
+    }
+
+    function openDrillZoomModal() {
+      const lesson = DRILL_DATA.find(d => d.id === currentDrillId);
+      if (!lesson) return;
+      sfxClick();
+      const zoomImg = document.getElementById('drill-zoom-img');
+      zoomImg.src = lesson.image;
+      applyDrillImageTransform();
+      document.getElementById('drill-zoom-modal').classList.remove('hidden');
+    }
+
+    function closeDrillZoomModal() {
+      sfxClick();
+      document.getElementById('drill-zoom-modal').classList.add('hidden');
+    }
+
+    function renderDrillTab() {
+      const selectEl = document.getElementById('drill-lesson-select');
+      const listEl = document.getElementById('drill-questions-list');
+      const scoreBadge = document.getElementById('drill-score-badge');
+
+      if (!DRILL_DATA || DRILL_DATA.length === 0) {
+        selectEl.innerHTML = '<option>データなし</option>';
+        listEl.innerHTML = '<p class="text-xs font-bold text-slate-500">drill_data.json を よみこめませんでした。</p>';
+        return;
+      }
+
+      selectEl.innerHTML = DRILL_DATA.map(d =>
+        `<option value="${d.id}" ${d.id === currentDrillId ? 'selected' : ''}>${d.title}</option>`
+      ).join('');
+
+      const lesson = DRILL_DATA.find(d => d.id === currentDrillId) || DRILL_DATA[0];
+      const img = document.getElementById('drill-page-img');
+      img.src = lesson.image;
+      applyDrillImageTransform();
+
+      if (!drillGraded) {
+        scoreBadge.classList.add('hidden');
+      }
+
+      listEl.innerHTML = lesson.questions.map((q) => {
+        const picked = drillSelections[q.id];
+        const isCorrect = drillGraded && picked === q.answer;
+        const isWrong = drillGraded && picked !== q.answer;
+
+        const ovals = [1, 2, 3, 4].map(num => {
+          let cls = 'mark-oval btn-pop';
+          if (drillGraded) {
+            if (num === q.answer) cls += ' correct-ans';
+            else if (num === picked && picked !== q.answer) cls += ' wrong-ans';
+          } else if (picked === num) {
+            cls += ' filled';
+          }
+          return `<button type="button" onclick="pickDrillMark('${q.id}', ${num})" class="${cls}">${num}</button>`;
+        }).join('');
+
+        return `
+          <div class="p-3.5 rounded-2xl border-2 transition ${isCorrect ? 'bg-emerald-50/70 border-emerald-300' : isWrong ? 'bg-orange-50/70 border-orange-300' : 'bg-slate-50/70 border-slate-200'}">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="text-xs font-black text-slate-800">${q.label}</span>
+              ${drillGraded ? `<span class="text-sm font-black ${isCorrect ? 'text-emerald-600' : 'text-rose-500'}">${isCorrect ? '⭕ せいかい！' : `❌ せいかいは ${q.answer}`}</span>` : ''}
+            </div>
+
+            <div class="flex items-center justify-around gap-2 py-1">
+              ${ovals}
+            </div>
+
+            ${drillGraded ? `
+              <div class="mt-3 pt-2.5 border-t border-slate-200/80 space-y-1.5 animate-pop">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-black text-sky-900">${q.audio}</span>
+                  <button type="button" onclick="speakEnglish('${q.audio.replace(/'/g, "\\'")}')"
+                    class="btn-pop px-2.5 py-1 rounded-full bg-sky-500 text-white text-[11px] font-black shadow-sm">
+                    🔊 おとを きく
+                  </button>
+                </div>
+                <p class="text-xs font-bold text-slate-600">やく：${q.translation}</p>
+                <p class="text-xs font-bold text-slate-800 bg-white/90 p-2 rounded-xl border border-slate-200 leading-relaxed">
+                  💡 ${q.tip}
+                </p>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pickDrillMark(qId, num) {
+      if (drillGraded) return;
+      sfxClick();
+      drillSelections[qId] = num;
+      renderDrillTab();
+    }
+
+    function gradeDrillAnswers() {
+      const lesson = DRILL_DATA.find(d => d.id === currentDrillId);
+      if (!lesson) return;
+
+      const answeredCount = lesson.questions.filter(q => drillSelections[q.id]).length;
+      if (answeredCount < lesson.questions.length) {
+        showToast('ぜんぶの もんだいの まるを ぬりつぶしてね！');
+        return;
+      }
+
+      drillGraded = true;
+      let correctCount = 0;
+
+      lesson.questions.forEach(q => {
+        if (drillSelections[q.id] === q.answer) {
+          correctCount++;
+        } else {
+          addRevengeItem({
+            id: q.id,
+            word: `${q.label}：${q.audio}`,
+            meaning: q.translation,
+            magicRule: q.tip
+          });
+        }
+      });
+
+      const scoreBadge = document.getElementById('drill-score-badge');
+      scoreBadge.textContent = `${correctCount} / ${lesson.questions.length} もん せいかい！`;
+      scoreBadge.classList.remove('hidden');
+
+      if (correctCount === lesson.questions.length) {
+        sfxFanfare();
+        launchConfetti();
+        unlockBadge('drill_hero');
+        showToast('🎉 ぜんもん せいかい！すごいよ いちか！');
+      } else {
+        sfxCorrect();
+        showToast('🔥 まちがえた もんだいは リベンジリストに いれたよ！');
+      }
+
+      renderDrillTab();
+    }
+
+    function resetDrillAnswers() {
+      sfxClick();
+      drillSelections = {};
+      drillGraded = false;
+      renderDrillTab();
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO API SOUND EFFECTS & CONFETTI
+    // =========================================================================
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', delay = 0, vol = 0.14) {
+      if (state.muted) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) { }
+    }
+
+    function sfxClick() { playTone(580, 0.06, 'sine', 0, 0.09); }
+    function sfxCorrect() {
+      playTone(523.25, 0.12, 'triangle', 0, 0.16);
+      playTone(659.25, 0.12, 'triangle', 0.09, 0.16);
+      playTone(783.99, 0.22, 'triangle', 0.18, 0.18);
+    }
+    function sfxWrong() {
+      playTone(300, 0.14, 'sine', 0, 0.12);
+      playTone(250, 0.2, 'sine', 0.12, 0.12);
+    }
+    function sfxFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, i) => playTone(n, 0.22, 'triangle', i * 0.1, 0.18));
+    }
+
+    function toggleSound() {
+      state.muted = !state.muted;
+      saveState();
+      updateHeaderUI();
+      if (!state.muted) sfxClick();
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#38BDF8', '#FACC15', '#F472B6', '#34D399', '#A78BFA', '#FB923C'];
+      const pieces = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -10 - Math.random() * 120,
+        r: 5 + Math.random() * 6,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 5,
+        vy: 3 + Math.random() * 4,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 12
+      }));
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.65);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 95) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    // =========================================================================
+    // 5. ENGLISH TTS (speechSynthesis)
+    // =========================================================================
+    function speakEnglish(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('このブラウザは おんせいよみあげに たいおうしていません');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = state.speechRate || 0.75;
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      } catch (e) { }
+    }
+
+    function setSpeechRate(rate) {
+      sfxClick();
+      state.speechRate = rate;
+      saveState();
+      updateSpeedButtons();
+    }
+
+    function updateSpeedButtons() {
+      const slow = document.getElementById('speed-slow-btn');
+      const normal = document.getElementById('speed-normal-btn');
+      if (!slow || !normal) return;
+      const isSlow = state.speechRate <= 0.8;
+      slow.className = `btn-pop px-3 py-1.5 rounded-xl text-xs font-black border-2 transition ${isSlow ? 'bg-sky-500 text-white border-sky-500 shadow-sm' : 'bg-white text-slate-600 border-slate-200'}`;
+      normal.className = `btn-pop px-3 py-1.5 rounded-xl text-xs font-black border-2 transition ${!isSlow ? 'bg-sky-500 text-white border-sky-500 shadow-sm' : 'bg-white text-slate-600 border-slate-200'}`;
+    }
+
+    // =========================================================================
+    // 6. BADGE & HEADER LOGIC
+    // =========================================================================
+    function unlockBadge(badgeId) {
+      if (!state.badges.includes(badgeId)) {
+        state.badges.push(badgeId);
+        saveState();
+        const info = BADGES_CATALOG.find(b => b.id === badgeId);
+        if (info) {
+          showToast(`🏅 あたらしいバッジ「${info.name}」ゲット！`);
+        }
+        updateHeaderUI();
+      }
+    }
+
+    function updateHeaderUI() {
+      const daysLeft = getDaysUntilExam();
+      const cdEl = document.getElementById('countdown-badge');
+      if (daysLeft > 0) {
+        cdEl.innerHTML = `📅 ほんばん（1/24）まで あと <span class="text-sm font-black underline">${daysLeft}</span> にち！`;
+      } else if (daysLeft === 0) {
+        cdEl.innerHTML = '🏆 きょうは えいけん4きゅう ほんばん！';
+      } else {
+        cdEl.innerHTML = '🎉 えいけん4きゅう チャレンジ かんりょう！';
+      }
+
+      document.getElementById('header-badge-count').textContent = state.badges.length;
+      document.getElementById('header-hug-count').textContent = state.hugTickets;
+      document.getElementById('sound-toggle-btn').textContent = state.muted ? '🔇' : '🔊';
+    }
+
+    // =========================================================================
+    // 7. TAB NAVIGATION (5 TABS)
+    // =========================================================================
+    let currentTab = 'mission';
+
+    function switchTab(tabName) {
+      sfxClick();
+      currentTab = tabName;
+
+      // ドリルタブだけタブレット横画面で広く使う
+      const mainEl = document.getElementById('main-container');
+      if (tabName === 'drill') {
+        mainEl.classList.remove('max-w-xl');
+        mainEl.classList.add('max-w-5xl');
+      } else {
+        mainEl.classList.remove('max-w-5xl');
+        mainEl.classList.add('max-w-xl');
+      }
+
+      ['mission', 'drill', 'quiz', 'calendar', 'revenge'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          navBtn.classList.add('tab-active');
+          navBtn.classList.remove('text-slate-500');
+        } else {
+          navBtn.classList.remove('tab-active');
+          navBtn.classList.add('text-slate-500');
+        }
+      });
+
+      if (tabName === 'mission') renderMissionTab();
+      if (tabName === 'drill') renderDrillTab();
+      if (tabName === 'quiz') renderQuizTab();
+      if (tabName === 'calendar') renderCalendarTab();
+      if (tabName === 'revenge') renderRevengeTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 8. TAB 1: TODAY'S ADAPTIVE MISSION
+    // =========================================================================
+    function renderMissionTab() {
+      const { dateStr, month, day, dow } = getJSTDateParts();
+      const dowNames = ['日', '月', '火', '水', '木', '金', '土'];
+      document.getElementById('today-date-label').textContent = `${month}/${day}(${dowNames[dow]})`;
+
+      const recMode = getRecommendedMode();
+      if (!state.selectedMode) state.selectedMode = recMode;
+      const activeMode = MODES[state.selectedMode] || MODES.battle;
+
+      const modeContainer = document.getElementById('mode-buttons');
+      const modeOrder = ['swim', 'kumon', 'piano', 'battle', 'holiday'];
+      modeContainer.innerHTML = modeOrder.map(key => {
+        const m = MODES[key];
+        const isSelected = state.selectedMode === key;
+        const isRec = recMode === key;
+        return `
+          <button onclick="selectMode('${key}')" class="btn-pop relative p-3 rounded-2xl border-2 text-left transition ${isSelected ? m.border + ' shadow-md ring-2 ring-offset-1 ring-sky-300' : 'border-slate-100 bg-slate-50/70 text-slate-600'} ${key === 'holiday' ? 'col-span-2' : ''}">
+            ${isRec ? '<span class="absolute -top-2 right-2 px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black shadow-sm">きょうのおすすめ</span>' : ''}
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">${m.icon}</span>
+              <div>
+                <div class="text-sm font-black leading-tight">${m.label}</div>
+                <div class="text-[11px] font-bold opacity-80">${m.sub}</div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const todayCal = CALENDAR_DATA.find(c => c.date === dateStr) || CALENDAR_DATA[0];
+      document.getElementById('today-schedule-card').innerHTML = `
+        <div class="flex items-start gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${activeMode.color} text-white flex items-center justify-center text-2xl shrink-0 shadow-md">
+            ${activeMode.icon}
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs font-black px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">${activeMode.sub}</span>
+              <span class="text-xs font-bold text-slate-400">めやす：${todayCal.time}</span>
+            </div>
+            <p class="text-xs font-bold text-slate-600 mt-1.5 leading-relaxed">${activeMode.desc}</p>
+            <div class="mt-2.5 p-2.5 rounded-xl bg-sky-50 border border-sky-100">
+              <div class="text-[11px] font-black text-sky-700">📅 きょうの カレンダーよてい（${todayCal.label}）</div>
+              <div class="text-xs font-bold text-slate-800 mt-0.5 leading-relaxed">${todayCal.mission}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const checkKey = `${dateStr}_${activeMode.id}`;
+      if (!state.dailyChecks[checkKey] || state.dailyChecks[checkKey].length !== activeMode.checklist.length) {
+        state.dailyChecks[checkKey] = activeMode.checklist.map(() => false);
+      }
+      const checks = state.dailyChecks[checkKey];
+      const doneCount = checks.filter(Boolean).length;
+      document.getElementById('mission-progress-pill').textContent = `${doneCount} / ${checks.length}`;
+
+      document.getElementById('mission-checklist').innerHTML = activeMode.checklist.map((item, idx) => {
+        const checked = checks[idx];
+        return `
+          <button onclick="toggleMissionCheck('${checkKey}', ${idx})" class="btn-pop w-full p-3.5 rounded-2xl border-2 text-left flex items-center gap-3 transition ${checked ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-white border-slate-200 text-slate-700'}">
+            <div class="w-7 h-7 rounded-xl flex items-center justify-center text-base font-black shrink-0 ${checked ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-300'}">
+              ${checked ? '✓' : ''}
+            </div>
+            <span class="text-sm font-bold leading-snug ${checked ? 'line-through opacity-75' : ''}">${item}</span>
+          </button>
+        `;
+      }).join('');
+
+      const allDone = doneCount === checks.length && checks.length > 0;
+      document.getElementById('mission-complete-banner').classList.toggle('hidden', !allDone);
+    }
+
+    function selectMode(modeId) {
+      sfxClick();
+      state.selectedMode = modeId;
+      saveState();
+      renderMissionTab();
+    }
+
+    function toggleMissionCheck(checkKey, idx) {
+      const checks = state.dailyChecks[checkKey];
+      checks[idx] = !checks[idx];
+      if (checks[idx]) sfxCorrect(); else sfxClick();
+
+      const { dateStr } = getJSTDateParts();
+      const allDone = checks.every(Boolean);
+      if (allDone && !state.claimedRewardDays.includes(dateStr)) {
+        state.claimedRewardDays.push(dateStr);
+        if (!state.completedDays.includes(dateStr)) {
+          state.completedDays.push(dateStr);
+        }
+        if (typeof window.markTodayMissionCleared === 'function') {
+          window.markTodayMissionCleared();
+        }
+        state.hugTickets += 1;
+        unlockBadge('first_mission');
+        sfxFanfare();
+        launchConfetti();
+        showToast('🎉 きょうのミッションクリア！ママハグけん +1！');
+      }
+      saveState();
+      updateHeaderUI();
+      renderMissionTab();
+    }
+
+    // =========================================================================
+    // 9. TAB 2: LISTENING & MAGIC RULE QUIZ
+    // =========================================================================
+    let activeQuizGame = 'listen';
+    let quizIndex = { listen: 0, magic: 0, treasure: 0 };
+    let quizAnswered = false;
+    let treasureHintShown = false;
+
+    function selectQuizGame(game) {
+      sfxClick();
+      activeQuizGame = game;
+      quizAnswered = false;
+      treasureHintShown = false;
+      renderQuizTab();
+    }
+
+    function renderQuizTab() {
+      updateSpeedButtons();
+      document.getElementById('quiz-streak-count').textContent = state.streak;
+
+      ['listen', 'magic', 'treasure'].forEach(g => {
+        const btn = document.getElementById(`game-tab-${g}`);
+        if (g === activeQuizGame) {
+          btn.className = 'btn-pop p-2.5 rounded-2xl border-2 text-center font-black text-xs leading-snug bg-sky-500 text-white border-sky-500 shadow-md';
+        } else {
+          btn.className = 'btn-pop p-2.5 rounded-2xl border-2 text-center font-black text-xs leading-snug bg-white text-slate-600 border-slate-200';
+        }
+      });
+
+      const stage = document.getElementById('quiz-stage');
+      if (activeQuizGame === 'listen') renderListenQuiz(stage);
+      if (activeQuizGame === 'magic') renderMagicQuiz(stage);
+      if (activeQuizGame === 'treasure') renderTreasureQuiz(stage);
+    }
+
+    function renderListenQuiz(stage) {
+      const idx = quizIndex.listen % LISTEN_QUESTIONS.length;
+      const q = LISTEN_QUESTIONS[idx];
+      stage.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">👂 さいしょの1ご キャッチ</span>
+          <span class="text-xs font-bold text-slate-400">もんだい ${idx + 1} / ${LISTEN_QUESTIONS.length}</span>
+        </div>
+
+        <div class="text-center py-2">
+          <button onclick="speakEnglish('${q.audio.replace(/'/g, "\\'")}')" class="btn-pop w-full py-4 rounded-2xl bg-gradient-to-r from-sky-400 to-blue-500 text-white font-black text-lg shadow-lg flex items-center justify-center gap-2">
+            🔊 おとを きく！（もういちど）
+          </button>
+          <p class="text-xs font-bold text-slate-600 mt-3">${q.prompt}</p>
+        </div>
+
+        <div class="space-y-2.5">
+          ${q.choices.map((c, i) => `
+            <button id="q-choice-${i}" onclick="answerQuiz('listen', ${idx}, ${i})" class="btn-pop w-full p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-left font-black text-sm text-slate-800 hover:border-sky-300">
+              ${i + 1}. ${c}
+            </button>
+          `).join('')}
+        </div>
+
+        <div id="quiz-feedback" class="hidden p-4 rounded-2xl space-y-2 animate-pop"></div>
+      `;
+    }
+
+    function renderMagicQuiz(stage) {
+      const idx = quizIndex.magic % MAGIC_QUESTIONS.length;
+      const q = MAGIC_QUESTIONS[idx];
+      stage.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">${q.tag}</span>
+          <span class="text-xs font-bold text-slate-400">もんだい ${idx + 1} / ${MAGIC_QUESTIONS.length}</span>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-center space-y-2">
+          <p class="text-base font-black text-slate-800 leading-relaxed">${q.prompt}</p>
+          <button onclick="speakEnglish('${q.audio.replace(/'/g, "\\'")}')" class="btn-pop inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-amber-300 text-amber-800 text-xs font-black shadow-sm">
+            🔊 せいかいの おとを きく
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5">
+          ${q.choices.map((c, i) => `
+            <button id="q-choice-${i}" onclick="answerQuiz('magic', ${idx}, ${i})" class="btn-pop w-full p-4 rounded-2xl border-2 border-slate-200 bg-white text-center font-black text-base text-slate-800 hover:border-amber-300">
+              ${c}
+            </button>
+          `).join('')}
+        </div>
+
+        <div id="quiz-feedback" class="hidden p-4 rounded-2xl space-y-2 animate-pop"></div>
+      `;
+    }
+
+    function renderTreasureQuiz(stage) {
+      const idx = quizIndex.treasure % TREASURE_QUESTIONS.length;
+      const q = TREASURE_QUESTIONS[idx];
+
+      let passageHtml = q.passage;
+      if (treasureHintShown && Array.isArray(q.highlightWords)) {
+        q.highlightWords.forEach(w => {
+          const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const regex = new RegExp(`(${escaped})`, 'gi');
+          passageHtml = passageHtml.replace(regex, '<span class="highlight-treasure">$1</span>');
+        });
+      }
+
+      stage.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">🗺️ 3ステップ たからさがし</span>
+          <span class="text-xs font-bold text-slate-400">もんだい ${idx + 1} / ${TREASURE_QUESTIONS.length}</span>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200">
+          <div class="text-[11px] font-black text-sky-700">ステップ1：しつもんの なまえ・すうじ・ようび を チェック！</div>
+          <div class="text-sm font-black text-slate-900 mt-1">${q.question}</div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-black text-amber-800">ステップ2：おなじ ことばを たからさがし！</span>
+            <button onclick="showTreasureHint()" class="btn-pop px-3 py-1 rounded-full bg-amber-400 text-amber-950 text-[11px] font-black shadow-sm">
+              🔍 ヒントを みる
+            </button>
+          </div>
+          <p class="text-sm font-bold text-slate-800 leading-relaxed font-sans">${passageHtml}</p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-[11px] font-black text-emerald-700">ステップ3：その まわりだけ よんで こたえよう！</div>
+          ${q.choices.map((c, i) => `
+            <button id="q-choice-${i}" onclick="answerQuiz('treasure', ${idx}, ${i})" class="btn-pop w-full p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-left font-black text-sm text-slate-800">
+              ${i + 1}. ${c}
+            </button>
+          `).join('')}
+        </div>
+
+        <div id="quiz-feedback" class="hidden p-4 rounded-2xl space-y-2 animate-pop"></div>
+      `;
+    }
+
+    function showTreasureHint() {
+      sfxClick();
+      treasureHintShown = true;
+      renderQuizTab();
+    }
+
+    function answerQuiz(type, idx, choiceIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const list = type === 'listen' ? LISTEN_QUESTIONS : type === 'magic' ? MAGIC_QUESTIONS : TREASURE_QUESTIONS;
+      const q = list[idx];
+      const isCorrect = choiceIdx === q.correct;
+
+      q.choices.forEach((_, i) => {
+        const btn = document.getElementById(`q-choice-${i}`);
+        if (!btn) return;
+        if (i === q.correct) {
+          btn.className = 'w-full p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left font-black text-sm text-emerald-900';
+        } else if (i === choiceIdx && !isCorrect) {
+          btn.className = 'w-full p-3.5 rounded-2xl border-2 border-rose-400 bg-rose-50 text-left font-black text-sm text-rose-900';
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+
+      if (isCorrect) {
+        sfxCorrect();
+        state.streak += 1;
+        if (type === 'listen') unlockBadge('ear_master');
+        if (type === 'magic') unlockBadge('magic_master');
+        if (type === 'treasure') unlockBadge('treasure_hunter');
+        if (state.streak >= 5) unlockBadge('streak_5');
+
+        fb.className = 'p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 space-y-2 animate-pop';
+        fb.innerHTML = `
+          <div class="text-base font-black text-emerald-700">⭕ せいかい！すごいよ いちか！</div>
+          ${q.firstWord ? `<div class="inline-block px-2.5 py-1 rounded-lg bg-yellow-200 text-amber-950 text-xs font-black">✨ さいしょの1ご：${q.firstWord}</div>` : ''}
+          <p class="text-xs font-bold text-emerald-900 leading-relaxed">${q.tip}</p>
+          <button onclick="nextQuiz('${type}')" class="btn-pop w-full py-2.5 rounded-xl bg-emerald-500 text-white font-black text-sm shadow-sm">
+            つぎの もんだいへ ➔
+          </button>
+        `;
+      } else {
+        sfxWrong();
+        state.streak = 0;
+        addRevengeItem({
+          id: q.id,
+          word: q.firstWord || q.audio || q.keyword,
+          meaning: q.choices[q.correct],
+          magicRule: q.tip
+        });
+
+        fb.className = 'p-4 rounded-2xl bg-orange-50 border-2 border-orange-300 space-y-2 animate-pop';
+        fb.innerHTML = `
+          <div class="text-base font-black text-orange-700">💪 おしい！リベンジリストに いれたよ。つぎは たおせるよ！</div>
+          ${q.firstWord ? `<div class="inline-block px-2.5 py-1 rounded-lg bg-yellow-200 text-amber-950 text-xs font-black">✨ さいしょの1ご：${q.firstWord}</div>` : ''}
+          <p class="text-xs font-bold text-orange-900 leading-relaxed">${q.tip}</p>
+          <button onclick="nextQuiz('${type}')" class="btn-pop w-full py-2.5 rounded-xl bg-orange-500 text-white font-black text-sm shadow-sm">
+            つぎの もんだいへ ➔
+          </button>
+        `;
+      }
+
+      saveState();
+      document.getElementById('quiz-streak-count').textContent = state.streak;
+    }
+
+    function nextQuiz(type) {
+      sfxClick();
+      quizIndex[type] += 1;
+      quizAnswered = false;
+      treasureHintShown = false;
+      renderQuizTab();
+    }
+
+    // =========================================================================
+    // 10. TAB 3: 26-DAY CALENDAR & DRILL LESSON CHECKER
+    // =========================================================================
+    function renderCalendarTab() {
+      const done = state.completedDays.length;
+      const total = CALENDAR_DATA.length;
+      document.getElementById('cal-done-count').textContent = done;
+      document.getElementById('cal-progress-bar').style.width = `${Math.round((done / total) * 100)}%`;
+
+      document.getElementById('drill-lesson-grid').innerHTML = DRILL_LESSONS.map(name => {
+        const st = state.lessonStatus[name] || '';
+        let style = 'bg-slate-50 border-slate-200 text-slate-600';
+        let icon = '⬜';
+        if (st === 'ok') { style = 'bg-emerald-50 border-emerald-400 text-emerald-800'; icon = '✅'; }
+        if (st === 'star') { style = 'bg-amber-50 border-amber-400 text-amber-900'; icon = '⭐'; }
+        return `
+          <button onclick="cycleLessonStatus('${name}')" class="btn-pop p-2 rounded-xl border-2 text-center ${style}">
+            <div class="text-base leading-none">${icon}</div>
+            <div class="text-[10px] font-black mt-1 truncate">${name}</div>
+          </button>
+        `;
+      }).join('');
+
+      const phases = [
+        { id: 1, title: '【Phase 1】ふゆやすみ ブーストき（12/29〜1/9）', color: 'text-sky-800 bg-sky-100' },
+        { id: 2, title: '【Phase 2】しんがっき＆じゃくてんつぶしき（1/10〜1/17）', color: 'text-amber-800 bg-amber-100' },
+        { id: 3, title: '【Phase 3】ちょくぜん シミュレーションき（1/18〜1/24）', color: 'text-rose-800 bg-rose-100' }
+      ];
+
+      const { dateStr } = getJSTDateParts();
+      document.getElementById('calendar-phases').innerHTML = phases.map(p => {
+        const days = CALENDAR_DATA.filter(d => d.phase === p.id);
+        return `
+          <div class="space-y-2">
+            <div class="inline-block px-3 py-1 rounded-full text-xs font-black ${p.color}">${p.title}</div>
+            <div class="space-y-2">
+              ${days.map(d => {
+          const isDone = state.completedDays.includes(d.date);
+          const isToday = d.date === dateStr;
+          const m = MODES[d.mode];
+          return `
+                  <button onclick="toggleCalendarDay('${d.date}')" class="btn-pop w-full card-soft p-3.5 text-left flex items-center gap-3 border-2 transition ${isDone ? 'border-emerald-400 bg-emerald-50/40' : isToday ? 'border-sky-400 ring-2 ring-sky-200' : 'border-transparent'}">
+                    <div class="w-11 h-11 rounded-2xl flex flex-col items-center justify-center shrink-0 ${isDone ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-700'}">
+                      <span class="text-xl leading-none">${isDone ? '💮' : m.icon}</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-xs font-black text-slate-800">${d.label}</span>
+                        ${isToday ? '<span class="px-1.5 py-0.5 rounded bg-sky-500 text-white text-[10px] font-black">きょう</span>' : ''}
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${m.sub.replace(/<[^>]+>/g, '')}・${d.time}</span>
+                      </div>
+                      <p class="text-xs font-bold text-slate-600 mt-1 leading-snug">${d.mission}</p>
+                    </div>
+                  </button>
+                `;
+        }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleCalendarDay(dateStr) {
+      const idx = state.completedDays.indexOf(dateStr);
+      if (idx >= 0) {
+        state.completedDays.splice(idx, 1);
+        sfxClick();
+      } else {
+        state.completedDays.push(dateStr);
+        sfxCorrect();
+        showToast('💮 はなまる スタンプ ゲット！');
+      }
+      saveState();
+      renderCalendarTab();
+    }
+
+    function cycleLessonStatus(name) {
+      sfxClick();
+      const cur = state.lessonStatus[name] || '';
+      state.lessonStatus[name] = cur === '' ? 'ok' : cur === 'ok' ? 'star' : '';
+      saveState();
+      renderCalendarTab();
+    }
+
+    // =========================================================================
+    // 11. TAB 4: REVENGE LIST, BADGES & PARENT HYBRID HUB
+    // =========================================================================
+    function addRevengeItem(item) {
+      if (!state.revengeList.some(r => r.word === item.word)) {
+        state.revengeList.push(item);
+        saveState();
+      }
+    }
+
+    function addManualRevenge() {
+      const wInput = document.getElementById('manual-revenge-word');
+      const mInput = document.getElementById('manual-revenge-meaning');
+      const word = wInput.value.trim();
+      const meaning = mInput.value.trim();
+      if (!word || !meaning) {
+        showToast('えいごと いみを いれてね！');
+        return;
+      }
+      sfxClick();
+      addRevengeItem({
+        id: 'man_' + Date.now(),
+        word,
+        meaning,
+        magicRule: `${word} ＝ ${meaning} だよ！声にだして 3かい いってみよう！`
+      });
+      wInput.value = '';
+      mInput.value = '';
+      renderRevengeTab();
+      showToast('🔥 リベンジリストに ついかしたよ！');
+    }
+
+    function renderRevengeTab() {
+      const count = state.revengeList.length;
+      document.getElementById('revenge-count-pill').textContent = `${count} こ`;
+      document.getElementById('start-revenge-btn').classList.toggle('opacity-50', count === 0);
+
+      const listEl = document.getElementById('revenge-list-container');
+      if (count === 0) {
+        listEl.innerHTML = `
+          <div class="p-4 rounded-2xl bg-emerald-50 text-center text-xs font-black text-emerald-700">
+            ✨ いま リベンジリストは からっぽ！すごいね！
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = state.revengeList.map((r, i) => `
+          <div class="p-3 rounded-2xl bg-orange-50/70 border border-orange-200 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-black text-orange-900">${r.word}</div>
+              <div class="text-xs font-bold text-slate-600">${r.meaning}</div>
+            </div>
+            <button onclick="removeRevenge(${i})" class="btn-pop px-2.5 py-1.5 rounded-xl bg-white border border-orange-200 text-xs font-black text-emerald-600">
+              ✅ クリア
+            </button>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('badge-shelf').innerHTML = BADGES_CATALOG.map(b => {
+        const unlocked = state.badges.includes(b.id);
+        return `
+          <div class="p-2.5 rounded-2xl border-2 text-center ${unlocked ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-slate-100 opacity-45 grayscale'}">
+            <div class="text-2xl">${b.icon}</div>
+            <div class="text-[10px] font-black mt-1 text-slate-700 leading-tight">${b.name}</div>
+          </div>
+        `;
+      }).join('');
+
+      const activeMode = MODES[state.selectedMode || getRecommendedMode()] || MODES.battle;
+      document.getElementById('parent-stop-sign').textContent = activeMode.stopSign;
+      document.getElementById('parent-magic-praise').textContent = activeMode.praise;
+    }
+
+    function removeRevenge(idx) {
+      sfxCorrect();
+      state.revengeList.splice(idx, 1);
+      unlockBadge('revenge_slayer');
+      saveState();
+      renderRevengeTab();
+      showToast('🔥 リベンジ せいこう！やったね！');
+    }
+
+    function startRevengeQuiz() {
+      if (state.revengeList.length === 0) {
+        showToast('リベンジする もんだいは ないよ！');
+        return;
+      }
+      sfxClick();
+      const target = state.revengeList[0];
+      const box = document.getElementById('revenge-quiz-box');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="text-xs font-black text-orange-700">⚔️ リベンジ バトル！</div>
+        <div class="text-lg font-black text-slate-900">${target.word}</div>
+        <p class="text-xs font-bold text-slate-600">これの いみを こえに だして いってみよう！</p>
+        <div id="revenge-answer-reveal" class="hidden p-2.5 rounded-xl bg-white border border-orange-200 text-xs font-bold text-slate-800">
+          こたえ：<span class="text-orange-700 font-black">${target.meaning}</span><br>
+          ${target.magicRule || ''}
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="document.getElementById('revenge-answer-reveal').classList.remove('hidden'); sfxClick();" class="btn-pop py-2 rounded-xl bg-white border border-orange-300 text-orange-800 font-black text-xs">
+            👀 こたえを みる
+          </button>
+          <button onclick="clearCurrentRevenge()" class="btn-pop py-2 rounded-xl bg-emerald-500 text-white font-black text-xs">
+            ⭕ いえた！（クリア）
+          </button>
+        </div>
+      `;
+    }
+
+    function clearCurrentRevenge() {
+      state.revengeList.shift();
+      unlockBadge('revenge_slayer');
+      sfxFanfare();
+      launchConfetti();
+      saveState();
+      document.getElementById('revenge-quiz-box').classList.add('hidden');
+      renderRevengeTab();
+      showToast('🎉 リベンジ だいせいこう！');
+    }
+
+    function toggleParentHub() {
+      sfxClick();
+      const body = document.getElementById('parent-hub-body');
+      const arrow = document.getElementById('parent-hub-arrow');
+      body.classList.toggle('hidden');
+      arrow.style.transform = body.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    function copyGeminiPrompt(type) {
+      const revengeWords = state.revengeList.length > 0
+        ? state.revengeList.map(r => `${r.word}（${r.meaning}）`).join('、')
+        : 'went（いった）、want to（〜したい）、Where（どこ）';
+
+      const prompts = {
+        swim: '今日は水泳の日で疲れています。いちかの英検4級「5分防衛モード」を始めてください。机は使わず、耳だけ・口頭3問でお願いします。',
+        kumon: '今日は公文の日です。いちかの英検4級「10分ゲームモード」で、書く・読むなしの2択スピードクイズをテンポよく出してください。',
+        revenge: `いちかのリベンジリストにある次の単語・ルールを、小3向けの楽しいスキマ時間クイズで復習してください：【${revengeWords}】`,
+        reading: 'いちか向けに、旺文社『合格ドリル 4訂版』準拠の英検4級・大問4（長文読解）のそっくり予想問題を1問作って、3ステップ宝探しルールで教えてください。'
+      };
+
+      const text = prompts[type];
+      copyToClipboard(text);
+      sfxCorrect();
+      showToast('📋 コピーしました！Geminiアプリに貼り付けてね');
+    }
+
+    function copyToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) { }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 12. MOM-HUG TICKET MODAL & RESET MODAL
+    // =========================================================================
+    function openMomHugModal() {
+      sfxClick();
+      document.getElementById('modal-hug-count').textContent = state.hugTickets;
+      document.getElementById('modal-hug-used').textContent = state.hugUsedCount;
+      document.getElementById('hug-used-msg').classList.add('hidden');
+      document.getElementById('mom-hug-modal').classList.remove('hidden');
+    }
+
+    function closeMomHugModal() {
+      sfxClick();
+      document.getElementById('mom-hug-modal').classList.add('hidden');
+    }
+
+    function useMomHugTicket() {
+      if (state.hugTickets <= 0) {
+        showToast('ミッションを クリアして チケットを ゲットしよう！');
+        return;
+      }
+      state.hugTickets -= 1;
+      state.hugUsedCount += 1;
+      unlockBadge('mom_hug_lover');
+      saveState();
+      updateHeaderUI();
+
+      document.getElementById('modal-hug-count').textContent = state.hugTickets;
+      document.getElementById('modal-hug-used').textContent = state.hugUsedCount;
+      document.getElementById('hug-used-msg').classList.remove('hidden');
+      sfxFanfare();
+      spawnFloatingHearts();
+    }
+
+    function spawnFloatingHearts() {
+      const layer = document.getElementById('hug-hearts-layer');
+      const emojis = ['💖', '💕', '💗', '🤗', '✨'];
+      for (let i = 0; i < 18; i++) {
+        const span = document.createElement('span');
+        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        span.className = 'heart-float fixed text-3xl';
+        span.style.left = `${10 + Math.random() * 80}%`;
+        span.style.bottom = `${10 + Math.random() * 30}%`;
+        span.style.animationDelay = `${Math.random() * 0.4}s`;
+        layer.appendChild(span);
+        setTimeout(() => span.remove(), 2200);
+      }
+    }
+
+    function openResetModal() {
+      sfxClick();
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+    function closeResetModal() {
+      sfxClick();
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+    function confirmResetData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      closeResetModal();
+      updateHeaderUI();
+      switchTab('mission');
+      showToast('データを リセットしました');
+    }
+
+    // =========================================================================
+    // 13. INITIALIZE APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderUI();
+      switchTab('mission');
+      loadDailySyllabusQuestions();
+      loadDrillData();
+    });
+  </script>
+</body>
+
+</html>
