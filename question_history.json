@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "date": "2026-12-30",
+    "day": 2,
+    "type": "listen",
+    "keyText": "When do you go to bed?"
+  },
+  {
+    "date": "2026-12-30",
+    "day": 2,
+    "type": "listen",
+    "keyText": "Who is that girl?"
+  },
+  {
+    "date": "2026-12-30",
+    "day": 2,
+    "type": "listen",
+    "keyText": "How do you come to school?"
+  },
+  {
+    "date": "2026-12-30",
+    "day": 2,
+    "type": "listen",
+    "keyText": "What did you eat for breakfast?"
+  },
+  {
+    "date": "2026-12-30",
+    "day": 2,
+    "type": "listen",
+    "keyText": "Where is the blue ball?"
+  },
+  {
+    "date": "2026-12-30",
+    "day": 2,
+    "type": "listen",
+    "keyText": "When is your birthday?"
+  },
+  {
+    "date": "2026-12-30",
+    "day": 2,
+    "type": "magic",
+    "keyText": "Ken went to the park yesterday."
+  },
+  {
+    "date": "2026-12-30",
+    "day": 2,
+    "type": "magic",
+    "keyText": "Emi ate an apple this morning."
+  },
+  {
+    "date": "2026-12-30",
+    "day": 2,
+    "type": "magic",
+    "keyText": "I saw a cute cat on Sunday."
+  },
+  {
+    "date": "2026-12-30",
+    "day": 2,
+    "type": "magic",
+    "keyText": "We had a big cake yesterday."
+  },
+  {
+    "date": "2026-12-30",
+    "day": 2,
+    "type": "magic",
+    "keyText": "My mom bought a new bag."
+  },
+  {
+    "date": "2026-12-30",
+    "day": 2,
+    "type": "magic",
+    "keyText": "Taku came to my house yesterday."
+  },
+  {
+    "date": "2026-12-30",
+    "day": 2,
+    "type": "treasure",
+    "keyText": "Mei likes reading storybooks. She goes to the library on Saturday. She reads books about animals there."
+  },
+  {
+    "date": "2026-12-30",
+    "day": 2,
+    "type": "treasure",
+    "keyText": "Sora walked to the stationery shop after school. He bought a blue notebook there. He will use it for science class."
+  },
+  {
+    "date": "2026-12-30",
+    "day": 2,
+    "type": "treasure",
+    "keyText": "Yuto visited the city zoo yesterday. He saw two small pandas there. They were very cute and slept all day."
+  }
+]
