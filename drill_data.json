@@ -1,1267 +1,1670 @@
-[
-    {
-        "id":  "lesson1",
-        "title":  "P.18〜19 LESSON 1 「〜だった」という表現",
-        "image":  "./drill_images/lesson1.jpg",
-        "defaultRotate":  270,
-        "questions":  [
-                          {
-                              "id":  "lesson1_q1",
-                              "label":  "やってみよう！ 1",
-                              "audio":  "I was at Ken\u0027s house yesterday.",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: am",
-                                                  "2: were",
-                                                  "3: was",
-                                                  "4: is"
-                                              ],
-                              "translation":  "わたしは きのう、ケンのいえに いました。",
-                              "tip":  "「きのう」というむかしの お話だから、過去を表す was をえらぶよ。"
-                          },
-                          {
-                              "id":  "lesson1_q2",
-                              "label":  "やってみよう！ 2",
-                              "audio":  "My grandmother was a good tennis player.",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: (1)-(5)",
-                                                  "2: (3)-(2)",
-                                                  "3: (2)-(5)",
-                                                  "4: (4)-(1)"
-                                              ],
-                              "translation":  "わたしの おばあちゃんは テニスが 上手でした。",
-                              "tip":  "主語が My grandmother（おばあちゃん、ひとり）だから、be動詞は was を使うよ。"
-                          },
-                          {
-                              "id":  "lesson1_q3",
-                              "label":  "いざ本番 3",
-                              "audio":  "They were my classmates last year.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: were",
-                                                  "2: was",
-                                                  "3: are",
-                                                  "4: is"
-                                              ],
-                              "translation":  "彼らは 去年のわたしのクラスメートでした。",
-                              "tip":  "主語が They（彼ら、複数）だから、過去の複数形は were を使うよ。"
-                          },
-                          {
-                              "id":  "lesson1_q4",
-                              "label":  "いざ本番 4",
-                              "audio":  "You were very busy last week.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: (1)-(2)",
-                                                  "2: (2)-(4)",
-                                                  "3: (3)-(3)",
-                                                  "4: (5)-(1)"
-                                              ],
-                              "translation":  "あなたは 先週とてもいそがしかったです。",
-                              "tip":  "You の過去形は were を使うよ。順番に気をつけて並べよう。"
-                          }
-                      ]
-    },
-    {
-        "id":  "lesson1_p20",
-        "title":  "P.20〜21 LESSON 1 be動詞の過去形",
-        "image":  "./drill_images/lesson1_p20.jpg",
-        "defaultRotate":  270,
-        "questions":  [
-                          {
-                              "id":  "lesson1_p20_q1",
-                              "label":  "やってみよう！3 準備運動 1",
-                              "audio":  "Where are Kate and Jake?",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: Where are Kate and Jake?",
-                                                  "2: They are always late!",
-                                                  "3: It is in my room."
-                                              ],
-                              "translation":  "ケイトとジェイクは どこにいるの？",
-                              "tip":  "こたえのぶん「彼女たちは いつも おそいね！」に もっともぴったりの じもんを えらぼう！"
-                          },
-                          {
-                              "id":  "lesson1_p20_q2",
-                              "label":  "やってみよう！3 準備運動 2",
-                              "audio":  "They were late yesterday, too.",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: Where are Kate and Jake?",
-                                                  "2: They were late yesterday, too.",
-                                                  "3: That\u0027s a good idea."
-                                              ],
-                              "translation":  "かれらは きのうも おくれています。",
-                              "tip":  "「きのうも おくれていたよ」という、かこのお話を こたえるよ。"
-                          },
-                          {
-                              "id":  "lesson1_p20_q3",
-                              "label":  "やってみよう！3 準備運動 3",
-                              "audio":  "That\u0027s a good idea.",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: They are always late!",
-                                                  "2: They were late yesterday, too.",
-                                                  "3: That\u0027s a good idea."
-                                              ],
-                              "translation":  "それは いいかんがえですね。",
-                              "3":  "かんがえに さんせいするときの おへんじだよ。"
-                          },
-                          {
-                              "id":  "lesson1_p20_q4",
-                              "label":  "いざ本番 1",
-                              "audio":  "It is in my room.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: It is in my room.",
-                                                  "2: They were late yesterday, too.",
-                                                  "3: That\u0027s a good idea."
-                                              ],
-                              "translation":  "それは わたしの へやに あります。",
-                              "tip":  "「それはどこ？」という しつもんに こたえるよ。"
-                          },
-                          {
-                              "id":  "lesson1_p20_q5",
-                              "label":  "いざ本番 2",
-                              "audio":  "They were late yesterday, too.",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: It is in my room.",
-                                                  "2: They were late yesterday, too.",
-                                                  "3: That\u0027s a good idea."
-                                              ],
-                              "translation":  "かれらは きのうも おくれています。",
-                              "tip":  "「おくれていた理由」についての 会話だよ。"
-                          },
-                          {
-                              "id":  "lesson1_p20_q6",
-                              "label":  "いざ本番 3",
-                              "audio":  "That\u0027s a good idea.",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: It is in my room.",
-                                                  "2: They were late yesterday, too.",
-                                                  "3: That\u0027s a good idea."
-                                              ],
-                              "translation":  "それは いいかんがえですね。",
-                              "tip":  "あいてのていあんに「いいね！」と こたえるよ。"
-                          },
-                          {
-                              "id":  "lesson1_p21_q1",
-                              "label":  "おまけ問題 1",
-                              "audio":  "The baseball game was exciting.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: was",
-                                                  "2: were"
-                                              ],
-                              "translation":  "その野球の試合は わくわくしました。",
-                              "tip":  "主語が「The baseball game（ゲームひとつ）」だから『was』をえらぶよ！"
-                          },
-                          {
-                              "id":  "lesson1_p21_q2",
-                              "label":  "おまけ問題 2",
-                              "audio":  "The baseball players were tired.",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: was",
-                                                  "2: were"
-                                              ],
-                              "translation":  "その野球選手たちは つかれていました。",
-                              "tip":  "主語が「players（複数形）」だから『were』をえらぶよ！"
-                          },
-                          {
-                              "id":  "lesson1_p21_q3",
-                              "label":  "おまけ問題 3",
-                              "audio":  "Keiko and I were happy because our favorite team won.",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: was",
-                                                  "2: were"
-                                              ],
-                              "translation":  "ケイコと私は 私達のお気に入りのチームが勝ったのでうれしかったです。",
-                              "tip":  "「Keiko and I（ふたり以上）」だから『were』になるよ！"
-                          }
-                      ]
-    },
-    {
-        "id":  "p26_27",
-        "title":  "P.26〜27 LESSON 3 「した」という表現",
-        "image":  "./drill_images/p26_27.jpg",
-        "defaultRotate":  270,
-        "questions":  [
-                          {
-                              "id":  "p26_27_q1",
-                              "label":  "いざ本番 次の ( ) に入れるのに最も適切なものを 1, 2, 3, 4 の中から一つ選び、その番号のマーク欄をぬりつぶしましょう。",
-                              "audio":  "Carol finished her homework before dinner yesterday.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1 finished",
-                                                  "2 finishes",
-                                                  "3 played",
-                                                  "4 plays"
-                                              ],
-                              "translation":  "キャロルは きのう、夕食前に 宿題を終わらせました。",
-                              "tip":  "文のいちばんはじめに 「きのう」と あるから、過去の お話だよ。終わらせる（finish）の 過去形は finish に -edを つけて finished に するよ。"
-                          },
-                          {
-                              "id":  "p26_27_q2",
-                              "label":  "やってみよう！1 次の ( ) に入れるのに最も適切なものを 1, 2, 3, 4 の中から一つ選びましょう。",
-                              "audio":  "They visited this town three years ago.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1 visit",
-                                                  "2 do",
-                                                  "3 visited",
-                                                  "4 did"
-                                              ],
-                              "translation":  "彼らは 3年前に この町を 訪れました。",
-                              "tip":  "「3年前に」という 過去の ことだから、過去を表す動詞の形を 選ぼう。"
-                          },
-                          {
-                              "id":  "p26_27_q3",
-                              "label":  "準備運動 音声を聞いて、次の会話について、( ) に入れるのに最も適切なものを 1, 2, 3, 4 の中から一つ選びなさい。",
-                              "audio":  "Daughter: These cookies are for you, Dad. Father: Thank you. Did you make them? Daughter: No, I bought them.",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1 I\u0027ll go to school.",
-                                                  "2 on Sunday.",
-                                                  "3 I bought them.",
-                                                  "4 I like it."
-                                              ],
-                              "translation":  "娘：お父さん、このクッキーは お父さんのためよ。父：ありがとう。自分で作ったの？娘：ううん、買ったの。",
-                              "tip":  "「〜を買った」と 表現したいときは、元の形の buy を 大きく変えて boughtに します。この文に、-edを 付けるという決まりに 従わない動詞が たくさんあるのです。"
-                          },
-                          {
-                              "id":  "p26_27_q4",
-                              "label":  "いざ本番 次の会話について、( ) に入れるのに最も適切なものを 1, 2, 3, 4 の中から一つ選び、その番号のマーク欄をぬりつぶしましょう。",
-                              "audio":  "Boy: How nice! Did you swim in the sea? Girl: Yes, I swam many times.",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1 in Winter.",
-                                                  "2 swam many times.",
-                                                  "3 I\u0027m swimming.",
-                                                  "4 I don\u0027t know."
-                                              ],
-                              "translation":  "男：いいねえ！ 海で泳いだの？女：うん、何度も泳いだよ。",
-                              "tip":  "「泳いだ」と答えているよ。swim の 過去形は swam に なるんだよ。"
-                          }
-                      ]
-    },
-    {
-        "id":  "p28_29",
-        "title":  "P.28〜29 LESSON 3 楽しかったよ",
-        "image":  "./drill_images/p28_29.jpg",
-        "defaultRotate":  270,
-        "questions":  [
-                          {
-                              "id":  "p28_29_q1",
-                              "label":  "やってみよう！3 準備運動",
-                              "audio":  "I enjoyed it very much.",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: It is sunny.",
-                                                  "2: For homework.",
-                                                  "3: I enjoyed it very much."
-                                              ],
-                              "translation":  "わたしは それを とても たのしみました。",
-                              "tip":  "「きのうのたんじょうびパーティーはどうだった？」というしつもんには、「とても楽しかったよ！」とこたえるのがぴったりだね。"
-                          }
-                      ]
-    },
-    {
-        "id":  "p32_33",
-        "title":  "P.32〜33 LESSON 4 「〜した?」「〜しなかった」という表現",
-        "image":  "./drill_images/p32_33.jpg",
-        "defaultRotate":  270,
-        "questions":  [
-                          {
-                              "id":  "p32_33_q1",
-                              "label":  "やってみよう！1 準備運動",
-                              "audio":  "Did you buy your soccer ball at this store?",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: bought",
-                                                  "2: buy",
-                                                  "3: buying",
-                                                  "4: buys"
-                                              ],
-                              "translation":  "A:「あなたはこの おみせで サッカーボールを かいましたか？」 B:「はい、かいました。」",
-                              "tip":  "『Did』をつかうときは、うしろのうごきをあらわすことばは もとの かたちに もどすんだよ！"
-                          },
-                          {
-                              "id":  "p32_33_q2",
-                              "label":  "いざ本番 1",
-                              "audio":  "Did Mary come to school yesterday?",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: comes",
-                                                  "2: coming",
-                                                  "3: come",
-                                                  "4: came"
-                                              ],
-                              "translation":  "A:「メアリーは きのう がっこうに きましたか？」 B:「はい、きました。」",
-                              "tip":  "『Did』があるから、うしろのうごきをあらわすことばは もとの かたち『come』をえらぼう！"
-                          },
-                          {
-                              "id":  "p32_33_q3",
-                              "label":  "やってみよう！2 準備運動",
-                              "audio":  "Did you go to the movie with your family?",
-                              "answer":  4,
-                              "choicesText":  [
-                                                  "1: I don\u0027t go.",
-                                                  "2: No, I didn\u0027t.",
-                                                  "3: You don\u0027t go.",
-                                                  "4: You didn\u0027t go."
-                                              ],
-                              "translation":  "おとこのこ「きみは かぞくといっしょに えいがに 行ったの？」 おんなのこ「ううん、私は行かなかったわ。私は私のネコと遊んだの」",
-                              "tip":  "「いかなかった」と、きかれたときの こたえかたに ちゅういしよう！『did』で きかれたら『didn\u0027t』で こたえるよ。"
-                          },
-                          {
-                              "id":  "p32_33_q4",
-                              "label":  "いざ本番 2",
-                              "audio":  "Did you send a letter to Grandpa yesterday?",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: He doesn\u0027t send.",
-                                                  "2: I don\u0027t send.",
-                                                  "3: No, I didn\u0027t.",
-                                                  "4: He didn\u0027t send."
-                                              ],
-                              "translation":  "おかあさん「あなたときのう おじいちゃんに てがみを おくったの？」 こども「ううん、おくらなかったよ。」",
-                              "tip":  "『Did you 〜?』できかれたら、『No, I didn\u0027t.』で こたえるよ！"
-                          }
-                      ]
-    },
-    {
-        "id":  "p34_35",
-        "title":  "P.34〜35 LESSON 3 過去の否定形と疑問形",
-        "image":  "./drill_images/p34_35.jpg",
-        "defaultRotate":  270,
-        "questions":  [
-                          {
-                              "id":  "p34_q1",
-                              "label":  "やってみよう！ 3",
-                              "audio":  "Did you enjoy the zoo?",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: Yes, I did.",
-                                                  "2: I liked the lions.",
-                                                  "3: It was fun."
-                                              ],
-                              "translation":  "どうぶつえんを たのしんだ？ ー うん、たのしんだよ。",
-                              "tip":  "『Did you 〜?』できかれたら、『Yes, I did.』または『No, I didn\u0027t.』でこたえるんだよ！"
-                          },
-                          {
-                              "id":  "p35_omake_1",
-                              "label":  "おまけ問題 リコ",
-                              "audio":  "I cleaned my room.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: I cleaned my room.",
-                                                  "2: I didn\u0027t clean my room."
-                                              ],
-                              "translation":  "わたしは じぶんの へやを そうじしました。",
-                              "tip":  "えのなかで、女の子は おへやを きれいに おそうじしているから 1ばんの「そうじしたよ」をえらぶよ！"
-                          },
-                          {
-                              "id":  "p35_omake_2",
-                              "label":  "おまけ問題 ヒロ",
-                              "audio":  "I didn\u0027t break the pot.",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: I broke the pot.",
-                                                  "2: I didn\u0027t break the pot."
-                                              ],
-                              "translation":  "ぼくは つぼを こわしていません。",
-                              "tip":  "男の子は「ぼくじゃないよ！」って かおをしているから、してないほうの『didn\u0027t』を つかうよ！"
-                          }
-                      ]
-    },
-    {
-        "id":  "p36_37",
-        "title":  "P.36〜37 LESSON 5 「〜する予定」「〜するつもり」という表現",
-        "image":  "./drill_images/p36_37.jpg",
-        "defaultRotate":  90,
-        "questions":  [
-                          {
-                              "id":  "p36_37_q1",
-                              "label":  "やってみよう！1",
-                              "audio":  "I will help you!",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: I want a book.",
-                                                  "2: I will help you tomorrow.",
-                                                  "3: See you soon.",
-                                                  "4: Next weekend."
-                                              ],
-                              "translation":  "むすめ「お父さん、算数の宿題がわからないの。私を手伝ってくれる？」",
-                              "tip":  "「will you 〜？」は「〜してくれませんか」とおねがいするときの表現だよ。"
-                          },
-                          {
-                              "id":  "p36_37_q2",
-                              "label":  "いざ本番 1",
-                              "audio":  "Susan is going to leave Japan for China tomorrow.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: is going to",
-                                                  "2: am going to",
-                                                  "3: goes to",
-                                                  "4: go to"
-                                              ],
-                              "translation":  "スーザンは明日、中国に向けて日本を出発する予定です。",
-                              "tip":  "未来のことを言っているので、be動詞＋going to を入れます。"
-                          },
-                          {
-                              "id":  "p36_37_q3",
-                              "label":  "いざ本番 2",
-                              "audio":  "I clean my room next Saturday.",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: go to",
-                                                  "2: are going to",
-                                                  "3: went to",
-                                                  "4: am going to"
-                                              ],
-                              "translation":  "私は次の土曜日に自分の部屋を掃除する予定です。",
-                              "tip":  "next Saturday（次の土曜日）は未来のことなので、be動詞＋going to を使います。"
-                          },
-                          {
-                              "id":  "p36_37_q4",
-                              "label":  "やってみよう！2",
-                              "audio":  "Boy: I have to take a bus today. When will the next bus come? / Girl: Wait a minute! I will check.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: I will check.",
-                                                  "2: I hope so.",
-                                                  "3: It\u0027s a good idea.",
-                                                  "4: Sure."
-                                              ],
-                              "translation":  "男の子：今日、バスに乗らないといけないんだ。次のバスはいつ来るかな？ / 女の子：ちょっと待って！私が調べるよ。",
-                              "tip":  "女の子が「今から調べるね」とその場で決めたことなので、will を使います。"
-                          }
-                      ]
-    },
-    {
-        "id":  "p38_39",
-        "title":  "P.38〜39 LESSON 5 〜する予定だ",
-        "image":  "./drill_images/p38_39.jpg",
-        "defaultRotate":  90,
-        "questions":  [
-                          {
-                              "id":  "p38_39_q1",
-                              "label":  "やってみよう！3 準備運動",
-                              "audio":  "Do you want to play baseball tomorrow?",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: It\u0027s a nice day.",
-                                                  "2: Yeah, Let\u0027s meet at the park at 10:00.",
-                                                  "3: I will have ice cream."
-                                              ],
-                              "translation":  "あした、やきゅうをしない？",
-                              "tip":  "「いっしょにやろう！」とさそわれているから、「うん、10じにこうえんであおう！」とへんじしよう。"
-                          },
-                          {
-                              "id":  "p38_39_q2",
-                              "label":  "いざ本番",
-                              "audio":  "I will bring my ball.",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: あしたのいい日ね。",
-                                                  "2: 私はボールを持って行くわ。",
-                                                  "3: 私はアイスクリームを食べるわ。"
-                                              ],
-                              "translation":  "わたしは ボールを もって いくわ。",
-                              "tip":  "「ぼくはバットを持って行くよ。君は何を持って来られる？」と聞かれているよ！"
-                          },
-                          {
-                              "id":  "p38_39_q3",
-                              "label":  "おまけ問題 どっちを選ぶ？ 1",
-                              "audio":  "Are you going to play soccer?",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: Yes. / No.",
-                                                  "2: Yes, I am. / No, I\u0027m not."
-                                              ],
-                              "translation":  "あなたは サッカーをするよていですか。",
-                              "tip":  "「Are you 〜?」できかれたときは、「Yes, I am.」や「No, I\u0027m not.」でこたえるんだよ！"
-                          },
-                          {
-                              "id":  "p38_39_q4",
-                              "label":  "おまけ問題 どっちを選ぶ？ 2",
-                              "audio":  "Are you going to read books?",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: Yes. / No.",
-                                                  "2: Yes, I am. / No, I\u0027m not."
-                                              ],
-                              "translation":  "あなたは ほんをよむよていですか。",
-                              "tip":  "こちらも「Are you 〜?」できかれているから、「Yes, I am.」か「No, I\u0027m not.」をえらぼう！"
-                          },
-                          {
-                              "id":  "p38_39_q5",
-                              "label":  "おまけ問題 どっちを選ぶ？ 3",
-                              "audio":  "Are you going to sleep all day?",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: Yes. / No.",
-                                                  "2: Yes, I am. / No, I\u0027m not."
-                                              ],
-                              "translation":  "あなたは いちにちじゅうねるよていですか。",
-                              "tip":  "一日中ねるなんてびっくりだね！こたえ方はほかの問題といっしょだよ。"
-                          }
-                      ]
-    },
-    {
-        "id":  "p40_41",
-        "title":  "P.40〜41 LESSON 6 〜すること という表現",
-        "image":  "./drill_images/p40_41.jpg",
-        "defaultRotate":  270,
-        "questions":  [
-                          {
-                              "id":  "p40_q1",
-                              "label":  "やってみよう！1 準備運動",
-                              "audio":  "My hobby is playing the piano.",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: play",
-                                                  "2: playing",
-                                                  "3: played",
-                                                  "4: plays"
-                                              ],
-                              "translation":  "わたしのしゅみは ピアノを ひくことです。",
-                              "tip":  "「〜すること」と言いたいときは、うごきを表すことば（うごきのことば）のうしろに『-ing』をつけるよ！"
-                          },
-                          {
-                              "id":  "p40_q2",
-                              "label":  "いざ本番",
-                              "audio":  "Mike enjoys helping his mother on weekends.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: helping",
-                                                  "2: help",
-                                                  "3: helps",
-                                                  "4: helped"
-                                              ],
-                              "translation":  "マイクは まいしゅうしゅうまつに おかあさんをてつうことを たのしみます。",
-                              "tip":  "『enjoy』のうしろは、「〜すること」にするために『-ing』の形にするよ。"
-                          },
-                          {
-                              "id":  "p41_q1",
-                              "label":  "やってみよう！2 準備運動",
-                              "audio":  "I like to climb trees.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: ①-②",
-                                                  "2: ②-③",
-                                                  "3: ③-④",
-                                                  "4: ④-⑤"
-                                              ],
-                              "translation":  "ぼくは 木にのぼることが すきです。",
-                              "tip":  "「〜すること」は、うごきのことばのまえに『to』をおくことでもつくれるよ！"
-                          },
-                          {
-                              "id":  "p41_q2",
-                              "label":  "いざ本番",
-                              "audio":  "I want to see bears when I go to Hokkaido next year.",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: ①-⑤",
-                                                  "2: ②-①",
-                                                  "3: ③-④",
-                                                  "4: ④-③"
-                                              ],
-                              "translation":  "らいねん、北海道にいくとき、私はクマを見たいです。",
-                              "tip":  "「〜したい」と言いたいときは『want to』を使うよ！「〜を見る」は『see』だから『want to see』にしよう。"
-                          }
-                      ]
-    },
-    {
-        "id":  "p42_43",
-        "title":  "P.42〜43 LESSON 6",
-        "image":  "./drill_images/p42_43.jpg",
-        "defaultRotate":  270,
-        "questions":  [
-                          {
-                              "id":  "p42_43_q1",
-                              "label":  "やってみよう！3",
-                              "audio":  "When did you start learning it?",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: Two years ago.",
-                                                  "2: Twice a week.",
-                                                  "3: On Mondays."
-                                              ],
-                              "translation":  "いつ えいごを ならちはじめたの？ － 2ねんまえです。",
-                              "tip":  "「When（いつ）」できかれたら、じかんやきかんをこたえるよ！「Two years ago（2年前）」が正解だよ。"
-                          },
-                          {
-                              "id":  "p42_43_q2",
-                              "label":  "おまけ問題",
-                              "audio":  "I like to play basketball.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: I like to play basketball.",
-                                                  "2: I want to go to Canada.",
-                                                  "3: Enjoy dancing."
-                                              ],
-                              "translation":  "わたしは バスケットボールをすることが すきです。",
-                              "tip":  "じぶんのすきなことにまるをつけよう！どれを選んでも正解だよ！"
-                          }
-                      ]
-    },
-    {
-        "id":  "p42_43_2",
-        "title":  "P.42〜43 4級に出てくる熟語をよく知ろう",
-        "image":  "./drill_images/p42_43_2.jpg",
-        "defaultRotate":  90,
-        "questions":  [
-                          {
-                              "id":  "p42_43_q1",
-                              "label":  "クイズ どっちの熟語かな？ 1",
-                              "audio":  "look for",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: look for",
-                                                  "2: look at"
-                                              ],
-                              "translation":  "〜を さがす",
-                              "tip":  "「さがす」は『look for』だよ！『look at』は「〜を みる」だよ。"
-                          },
-                          {
-                              "id":  "p42_43_q2",
-                              "label":  "クイズ どっちの熟語かな？ 2",
-                              "audio":  "take a picture",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: take a bath",
-                                                  "2: take a picture"
-                                              ],
-                              "translation":  "しゃしんを とる",
-                              "tip":  "「しゃしんを とる」は『take a picture』だよ！『take a bath』はおふろに はいることだよ。"
-                          },
-                          {
-                              "id":  "p42_43_q3",
-                              "label":  "クイズ どっちの熟語かな？ 3",
-                              "audio":  "stay in",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: stay in",
-                                                  "2: stay with"
-                                              ],
-                              "translation":  "（いえのなかに）いる",
-                              "tip":  "おうちの中にいるときは『stay in』をつかうよ！"
-                          },
-                          {
-                              "id":  "p42_43_q4",
-                              "label":  "クイズ どっちの熟語かな？ 4",
-                              "audio":  "get up",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: get on",
-                                                  "2: get up"
-                                              ],
-                              "translation":  "おきる",
-                              "tip":  "朝におきるのは『get up』だよ！"
-                          },
-                          {
-                              "id":  "p42_43_q5",
-                              "label":  "クイズ どっちの熟語かな？ 5",
-                              "audio":  "for a long time",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: for a long time",
-                                                  "2: for a moment"
-                                              ],
-                              "translation":  "ながい あいだ",
-                              "tip":  "「ながい あいだ」は『for a long time』だよ！『a moment』は「少しのあいだ」だよ。"
-                          }
-                      ]
-    },
-    {
-        "id":  "p47_46",
-        "title":  "P.46〜47 LESSON 7 掲示板の情報を取り取る",
-        "image":  "./drill_images/p47_46.jpg",
-        "defaultRotate":  90,
-        "questions":  [
-                          {
-                              "id":  "p46_47_q1",
-                              "label":  "やってみよう！ 3 1",
-                              "audio":  "What time will the party start? 4 p.m.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: 4 p.m.",
-                                                  "2: 4 p.m.",
-                                                  "3: 5 p.m.",
-                                                  "4: 6 p.m."
-                                              ],
-                              "translation":  "パーティーは なんじに はじまりますか。ごご4じです。",
-                              "tip":  "ポスターの「Time: 4 p.m.」をさがそう！"
-                          },
-                          {
-                              "id":  "p47_q2",
-                              "label":  "やってみよう！ 3 2",
-                              "audio":  "When is the sandwich party? Next Tuesday.",
-                              "answer":  4,
-                              "choicesText":  [
-                                                  "1: Next Monday.",
-                                                  "2: Next Wednesday.",
-                                                  "3: Next Friday.",
-                                                  "4: Next Tuesday."
-                                              ],
-                              "translation":  "サンドイッチパーティーは いつですか。つぎの かようびです。",
-                              "tip":  "ポスターの「Date: Next Tuesday」をさがそう！"
-                          }
-                      ]
-    },
-    {
-        "id":  "p48_49",
-        "title":  "P.48〜49 LESSON 8 Eメールの文章を読む",
-        "image":  "./drill_images/p48_49.jpg",
-        "defaultRotate":  270,
-        "questions":  [
-                          {
-                              "id":  "p48_49_q3",
-                              "label":  "3",
-                              "audio":  "In the cooking room.",
-                              "answer":  4,
-                              "choicesText":  [
-                                                  "1: In the gym.",
-                                                  "2: In the music room.",
-                                                  "3: In the science room.",
-                                                  "4: In the cooking room."
-                                              ],
-                              "translation":  "ちょうりしつで。",
-                              "tip":  "「どこで」を きくときは「Where（ホエア）」で はじまるよ。ほんぶんから ばしょを さがそう。"
-                          },
-                          {
-                              "id":  "p48_49_q4",
-                              "label":  "4",
-                              "audio":  "Drinks.",
-                              "answer":  4,
-                              "choicesText":  [
-                                                  "1: Money.",
-                                                  "2: Dogs.",
-                                                  "3: Snacks.",
-                                                  "4: Drinks."
-                                              ],
-                              "translation":  "のみもの。",
-                              "tip":  "「なにを もっていく？」という しつもんだよ。ほんぶんの「のみものを もってきてください」を よく よもう。"
-                          },
-                          {
-                              "id":  "p48_49_q5",
-                              "label":  "5",
-                              "audio":  "Cook dinner.",
-                              "answer":  4,
-                              "choicesText":  [
-                                                  "1: Play table tennis.",
-                                                  "2: Play with dogs.",
-                                                  "3: Have some drinks.",
-                                                  "4: Cook dinner."
-                                              ],
-                              "translation":  "ゆうごはんを つくる。",
-                              "tip":  "「あとで なにする？」という しつもんだよ。パーティーのあとの ことは ほんぶんの どこに かいてあるかな？"
-                          }
-                      ]
-    },
-    {
-        "id":  "p50_51",
-        "title":  "P.50〜51 LESSON 7 やってみよう！3",
-        "image":  "./drill_images/p50_51.jpg",
-        "defaultRotate":  270,
-        "questions":  [
-                          {
-                              "id":  "p50_51_q1",
-                              "label":  "やってみよう！3 1",
-                              "audio":  "Who will go to the tennis camp?",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: Hiroshi.",
-                                                  "2: Mike\u0027s brother.",
-                                                  "3: Hiroshi\u0027s brother.",
-                                                  "4: Mike."
-                                              ],
-                              "translation":  "だれが テニスキャンプに いきますか？",
-                              "tip":  "メールのなかの「おとうと（brother）とテニスのしあいに行く」をよんでみよう！ヒロシがいくよ！"
-                          },
-                          {
-                              "id":  "p50_51_q2",
-                              "label":  "やってみよう！3 2",
-                              "audio":  "When is the tennis camp?",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: Tomorrow.",
-                                                  "2: This weekend.",
-                                                  "3: Next month.",
-                                                  "4: Next year."
-                                              ],
-                              "translation":  "テニスキャンプは いつですか？",
-                              "tip":  "「今週末（This weekend）」にテニス合宿に行くよ！というぶんをさがそう！"
-                          },
-                          {
-                              "id":  "p50_51_q3",
-                              "label":  "やってみよう！3 3",
-                              "audio":  "What sport does Hiroshi play every day?",
-                              "answer":  4,
-                              "choicesText":  [
-                                                  "1: Basketball.",
-                                                  "2: Baseball.",
-                                                  "3: Tennis.",
-                                                  "4: Table tennis."
-                                              ],
-                              "translation":  "ヒロシは まいにち なすスポーツを しますか？",
-                              "tip":  "ちかごろは「卓球（Table tennis）」をまいにちやっているよ！"
-                          },
-                          {
-                              "id":  "p50_51_q4",
-                              "label":  "やってみよう！3 4",
-                              "audio":  "How will Mike get Hiroshi\u0027s racket?",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: Mike will buy a new racket.",
-                                                  "2: Mike will go to Hiroshi\u0027s house.",
-                                                  "3: Hiroshi will send it to Mike\u0027s home.",
-                                                  "4: Hiroshi will bring it to school."
-                                              ],
-                              "translation":  "マイクは どうやって ヒロシのラケットを もらいますか？",
-                              "tip":  "「あした、学校にぼくのテニスラケットを持って行くね」ってヒロシが言っているよ！"
-                          }
-                      ]
-    },
-    {
-        "id":  "p52_53",
-        "title":  "P.52〜53 LESSON 9 ながめの文をよむ",
-        "image":  "./drill_images/p52_53.jpg",
-        "defaultRotate":  90,
-        "questions":  [
-                          {
-                              "id":  "p52_53_q1",
-                              "label":  "やってみよう！3",
-                              "audio":  "When did Christopher come to Nagano?",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: Two days ago.",
-                                                  "2: Three weeks ago.",
-                                                  "3: Two years ago.",
-                                                  "4: Three years ago."
-                                              ],
-                              "translation":  "クリストファーは いつ ながのへ きましたか？ / 1: 2にちまえ。 2: 3しゅうかんまえ。 3: 2ねんまえ。 4: 3ねんまえ。",
-                              "tip":  "しつもんの「When（いつ）」をみつけてね！ ぶんしょうの さいしょのほうを よむと「two years ago（2ねんまえ）」って かいてあるよ。"
-                          }
-                      ]
-    },
-    {
-        "id":  "p54_55",
-        "title":  "P.54〜55 LESSON 8 やってみよう！3",
-        "image":  "./drill_images/p54_55.jpg",
-        "defaultRotate":  270,
-        "questions":  [
-                          {
-                              "id":  "p54_55_q2",
-                              "label":  "やってみよう！3 2番",
-                              "audio":  "Christopher\u0027s mother and father work at a school.",
-                              "answer":  4,
-                              "choicesText":  [
-                                                  "1: a department store.",
-                                                  "2: a hospital.",
-                                                  "3: a station.",
-                                                  "4: a school."
-                                              ],
-                              "translation":  "クリストファーの おかあさんと おとうさんは、どこで はたらいていますか。――学校です。",
-                              "tip":  "本文のなかから「teachers（せんせい）」という ことばを さがそう！せんせいが はたらく ところは「school（がっこう）」だよ。"
-                          },
-                          {
-                              "id":  "p54_55_q3",
-                              "label":  "やってみよう！3 3番",
-                              "audio":  "Where does Christopher live?",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: Near the mountains.",
-                                                  "2: Near the river.",
-                                                  "3: Near the forest.",
-                                                  "4: Near the lake."
-                                              ],
-                              "translation":  "クリストファーは どこに すんでいますか。――森のちかくです。",
-                              "tip":  "「Where ...?（どこ？）」というしつもん！本文の「Near the forest.（もりのちかく）」を みつけよう。"
-                          },
-                          {
-                              "id":  "p54_55_q4",
-                              "label":  "やってみよう！3 4番",
-                              "audio":  "What did Ms. Sato give to Christopher?",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: Some oranges.",
-                                                  "2: Some bananas.",
-                                                  "3: Some peaches.",
-                                                  "4: Some apples."
-                                              ],
-                              "translation":  "サトウさんは クリストファーに なにを あげましたか。――いくつかの バナナです。",
-                              "tip":  "「What ...?（なに？）」というしつもん！サトウさんが クリストファーに あげたものは「bananas（バナナ）」だよ。"
-                          },
-                          {
-                              "id":  "p54_55_q5",
-                              "label":  "やってみよう！3 5番",
-                              "audio":  "What will Christopher\u0027s mother do with the apples?",
-                              "answer":  4,
-                              "choicesText":  [
-                                                  "1: She will go to the garden.",
-                                                  "2: She will pick fruit.",
-                                                  "3: She will drink apple juice.",
-                                                  "4: She will make an apple pie."
-                                              ],
-                              "translation":  "クリストファーの おかあさんは りんごで なにを しますか。――アップルパイを 作ります。",
-                              "tip":  "「What will ... do ...?（これからどうするの？）」というしつもん！お母さんは りんごを もらって「アップルパイを つくる」よ。"
-                          }
-                      ]
-    },
-    {
-        "id":  "p56_57",
-        "title":  "P.56〜57 LESSON 10 会話の返事を考える",
-        "image":  "./drill_images/p56_57.jpg",
-        "defaultRotate":  270,
-        "questions":  [
-                          {
-                              "id":  "p56_57_q1",
-                              "label":  "やってみよう！1 1番",
-                              "audio":  "Boy: We finished studying. I want to play sports. Girl: How about playing tennis? Boy: That\u0027s a good idea.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: A",
-                                                  "2: B",
-                                                  "3: C"
-                                              ],
-                              "translation":  "男の子：べんきょうがおわったよ。スポーツがしたいな。 女の子：テニスをするのはどう？ 男のこ：いいね！",
-                              "tip":  "「テニス（tennis）」をしようというおはなしだよ！テニスをしているえをえらぼう！"
-                          },
-                          {
-                              "id":  "p56_57_q2",
-                              "label":  "やってみよう！1 2番",
-                              "audio":  "Son: Mom, you look busy. Can I help you? Mother: Thanks. Will you go and buy some milk? Son: Sure.",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: A",
-                                                  "2: B",
-                                                  "3: C"
-                                              ],
-                              "translation":  "むすこ：おかあさん、いそがしそうだね。てつだいましょうか？ おかあさん：ありがとう。ぎゅうにゅうをかってきてくれる？ むすこ：いいよ。",
-                              "tip":  "「ぎゅうにゅう（milk）」をかいにいってほしいとおねがいされているよ！",
-                              "hintText":  "おつかいのおねがい"
-                          },
-                          {
-                              "id":  "p56_57_q3",
-                              "label":  "やってみよう！1 3番",
-                              "audio":  "Man: May I help you? Girl: Yes. How much is this T-shirt? Man: It\u0027s twenty dollars.",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: A",
-                                                  "2: B",
-                                                  "3: C"
-                                              ],
-                              "translation":  "てんいん：いらっしゃいませ。 おんなのこ：はい。このTシャツはいくらですか？ てんいん：20ドルです。",
-                              "tip":  "おみせでTシャツのおかいものをしているよ！"
-                          }
-                      ]
-    },
-    {
-        "id":  "p58_59",
-        "title":  "P.58〜59 LESSON 11 会話の内容を聞き取る",
-        "image":  "./drill_images/p58_59.jpg",
-        "defaultRotate":  270,
-        "questions":  [
-                          {
-                              "id":  "p58_59_q1",
-                              "label":  "やってみよう！1 1番",
-                              "audio":  "To a piano concert.",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: To a tennis school.",
-                                                  "2: To a swimming pool.",
-                                                  "3: To a piano concert.",
-                                                  "4: To a piano lesson."
-                                              ],
-                              "translation":  "ピアノのコンサートへ。",
-                              "tip":  "『piano concert』ってきこえたかな？コンサートへ行くところだよ。"
-                          },
-                          {
-                              "id":  "p58_59_q2",
-                              "label":  "やってみよう！1 2番",
-                              "audio":  "On Tuesdays.",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: Every day.",
-                                                  "2: On Mondays.",
-                                                  "3: On Tuesdays.",
-                                                  "4: On Sundays."
-                                              ],
-                              "translation":  "かようびに。",
-                              "tip":  "『Tuesday（かようび）』って言っていたね！よく聞いてみよう。"
-                          },
-                          {
-                              "id":  "p58_59_q3",
-                              "label":  "やってみよう！2 1番",
-                              "audio":  "To a piano concert.",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: To a tennis school.",
-                                                  "2: To a swimming pool.",
-                                                  "3: To a piano concert.",
-                                                  "4: To a piano lesson."
-                                              ],
-                              "translation":  "ピアノのコンサートへ。",
-                              "tip":  "どこに行くのかな？音声をよくきいてえらぼう！"
-                          },
-                          {
-                              "id":  "p58_59_q4",
-                              "label":  "やってみよう！2 2番",
-                              "audio":  "On Tuesdays.",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: Every day.",
-                                                  "2: On Mondays.",
-                                                  "3: On Tuesdays.",
-                                                  "4: On Sundays."
-                                              ],
-                              "translation":  "かようびに。",
-                              "tip":  "「いつ（When）」のおはなしだよ。曜日を聞き逃さないようにしよう！"
-                          }
-                      ]
-    },
-    {
-        "id":  "p60_61",
-        "title":  "P.60〜61 LESSON 11",
-        "image":  "./drill_images/p60_61.jpg",
-        "defaultRotate":  270,
-        "questions":  [
-                          {
-                              "id":  "p60_61_q1",
-                              "label":  "やってみよう！3",
-                              "audio":  "The girl.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: The girl.",
-                                                  "2: The boy.",
-                                                  "3: The boy\u0027s grandmother.",
-                                                  "4: The boy\u0027s father."
-                                              ],
-                              "translation":  "その おんなの こ。",
-                              "tip":  "「Who…？（だれ〜？）」と きいているよ。『made』は「つくった」といういみだよ。"
-                          },
-                          {
-                              "id":  "p60_61_q2",
-                              "label":  "やってみよう！4",
-                              "audio":  "In a post office.",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: In a bookstore.",
-                                                  "2: In a restaurant.",
-                                                  "3: In a post office.",
-                                                  "4: In a flower shop."
-                                              ],
-                              "translation":  "ゆうびんきょくに。",
-                              "tip":  "2人は なにを はなしているかな？ きょきょつと かんがえると わかりやすいよ！"
-                          }
-                      ]
-    },
-    {
-        "id":  "p62_63",
-        "title":  "P.62〜63 LESSON 12 まとまった英文の内容を聞き取る",
-        "image":  "./drill_images/p62_63.jpg",
-        "defaultRotate":  270,
-        "questions":  [
-                          {
-                              "id":  "p62_63_q1",
-                              "label":  "やってみよう！2",
-                              "audio":  "Some tennis balls and a towel.",
-                              "answer":  4,
-                              "choicesText":  [
-                                                  "1: Some tennis rackets and a towel.",
-                                                  "2: Some towels and tennis shoes.",
-                                                  "3: Some tennis balls and a tennis racket.",
-                                                  "4: Some tennis balls and a towel."
-                                              ],
-                              "translation":  "テニスボールと タオル。",
-                              "tip":  "「テニスボール」と「タオル」が きこえたね。ぜんぶ ききとれなくても、ポイントをしぼってきけば だいじょうぶ！"
-                          },
-                          {
-                              "id":  "p62_63_q2",
-                              "label":  "やってみよう！3",
-                              "audio":  "Go to a library.",
-                              "answer":  4,
-                              "choicesText":  [
-                                                  "1: Write a story.",
-                                                  "2: Go to a bookstore.",
-                                                  "3: Cook dinner.",
-                                                  "4: Go to a library."
-                                              ],
-                              "translation":  "としょかんへ いく。",
-                              "tip":  "もんだい文に ある this afternoon（きょうの ごご）と おなじ ひょうげんに ちゅうおうしよう。「としょかんへ いく」が 正解だよ。"
-                          }
-                      ]
-    },
-    {
-        "id":  "p64_65",
-        "title":  "P.64 LESSON 12 色々な会話表現を使ってみよう",
-        "image":  "./drill_images/p64_65.jpg",
-        "defaultRotate":  270,
-        "questions":  [
-                          {
-                              "id":  "p64_q1",
-                              "label":  "やってみよう！2",
-                              "audio":  "Brian didn\u0027t buy a tennis racket because he had one at home.",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: テニスラケットとタオル。",
-                                                  "2: タオルとテニスシューズ。",
-                                                  "3: テニスボールとタオル。",
-                                                  "4: テニスボールとテニスラケット。"
-                                              ],
-                              "translation":  "ブライアンは きょう、かいものに いきました。かれは テニスボールと タオルを かいました。かれは テニスラケットは かいませんでした。いえに あったからです。",
-                              "tip":  "『bought some tennis balls and a towel』のぶんを さがそう！"
-                          },
-                          {
-                              "id":  "p64_q2",
-                              "label":  "やってみよう！3",
-                              "labelShort":  "3",
-                              "audio":  "Nancy and Tom like reading books. This afternoon, they\u0027ll go to a library and read books together. After that, they will have dinner at Nancy\u0027s house.",
-                              "answer":  4,
-                              "choicesText":  [
-                                                  "1: 物語を書く。",
-                                                  "2: 書店へ行く。",
-                                                  "3: 夕食を作る。",
-                                                  "4: 図書館へ行く。"
-                                              ],
-                              "translation":  "ナンシーとトムは ほんを よむのが すきです。きょうの ごご、かれらは としょかんへ いき、いっしょに ほんを よみます。そのあと、かれらは ナンシーの いえで ゆうはんを たべます。",
-                              "tip":  "『they\u0027ll go to a library』のぶんを みつけよう！"
-                          }
-                      ]
-    },
-    {
-        "id":  "p68_69",
-        "title":  "P.68〜69 訳・正しい文・放送文と解説",
-        "image":  "./drill_images/p68_69.jpg",
-        "defaultRotate":  270,
-        "questions":  [
-                          {
-                              "id":  "p68_69_q1",
-                              "label":  "やってみよう！1 LESSON 1",
-                              "audio":  "They were very busy last week.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: were",
-                                                  "2: was",
-                                                  "3: are",
-                                                  "4: is"
-                                              ],
-                              "translation":  "かれらは きょ週（しゅう） とても いそがしかったです。",
-                              "tip":  "主語（しゅご）が「They（かれらは）」で、きょ週（しゅう）のことだから『were』をえらぶよ！"
-                          },
-                          {
-                              "id":  "p68_69_q2",
-                              "label":  "やってみよう！1 LESSON 2",
-                              "audio":  "Was your mother tired yesterday?",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: Was",
-                                                  "2: Were",
-                                                  "3: Is",
-                                                  "4: Are"
-                                              ],
-                              "translation":  "あなたの おかあさんは きのう つかれていましたか。",
-                              "tip":  "おおかあさん（ひとり）のきのうのことにちゅうもく！『Was』からはじめるよ！"
-                          },
-                          {
-                              "id":  "p68_69_q3",
-                              "label":  "やってみよう！2 LESSON 2",
-                              "audio":  "No, they weren\u0027t.",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: weren\u0027t",
-                                                  "2: wasn\u0027t",
-                                                  "3: weren\u0027t",
-                                                  "4: weren\u0027t"
-                                              ],
-                              "translation":  "いいえ、つかれていませんでした。",
-                              "tip":  "「They」できかれたら「they」でこたえるよ。wereの「ちがうよ」だから『weren\u0027t』！"
-                          },
-                          {
-                              "id":  "p68_69_q4",
-                              "label":  "やってみよう！1 LESSON 3",
-                              "audio":  "I didn\u0027t swim.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: swim",
-                                                  "2: swam",
-                                                  "3: swimming",
-                                                  "4: swims"
-                                              ],
-                              "translation":  "わたしは およぎませんでした。",
-                              "tip":  "『didn\u0027t』のあとには、もとの かたちのうごきことば（swim）をいれるよ！"
-                          },
-                          {
-                              "id":  "p68_69_q5",
-                              "label":  "やってみよう！1 LESSON 4",
-                              "audio":  "Did Mary come to school?",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: come",
-                                                  "2: came",
-                                                  "3: coming",
-                                                  "4: comes"
-                                              ],
-                              "translation":  "メアリーは がっこうに 来（き）ましたか。",
-                              "tip":  "『Did』からはじまるしつもんのときは、うごきことばをもとの かたち（come）にするよ！"
-                          }
-                      ]
-    },
-    {
-        "id":  "p70_71",
-        "title":  "P.70〜71 LESSON 5〜6",
-        "image":  "./drill_images/p70_71.jpg",
-        "defaultRotate":  90,
-        "questions":  [
-                          {
-                              "id":  "p70_71_q1",
-                              "label":  "やってみよう！1",
-                              "audio":  "I am going to clean my room next Saturday.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: am going to clean",
-                                                  "2: went",
-                                                  "3: go",
-                                                  "4: clean"
-                                              ],
-                              "translation":  "わたしは つぎの ど曜日に、自分の部屋をそうじする予定です。",
-                              "tip":  "「つぎの土曜日」だから、これからの予定を表す「am going to」の形をつかうよ！"
-                          },
-                          {
-                              "id":  "p70_71_q2",
-                              "label":  "やってみよう！2",
-                              "audio":  "Emma began to practice the drums last month.",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: practice",
-                                                  "2: to practice",
-                                                  "3: practicing",
-                                                  "4: practiced"
-                                              ],
-                              "translation":  "エマは 先月のせんでん…先月、ドラムのれんしゅうを始めました。",
-                              "tip":  "「〜し始めた」と言いたいときは、「begin」のあとに「to + 動きの言葉」をつかうよ！"
-                          },
-                          {
-                              "id":  "p70_71_q3",
-                              "label":  "やってみよう！3",
-                              "audio":  "Where does he enjoy playing the guitar now?",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: With my grandfather.",
-                                                  "2: At the park.",
-                                                  "3: At 7 o\u0027clock.",
-                                                  "4: Father."
-                                              ],
-                              "translation":  "☆：どうして君のお兄さん（弟さん）は家でギターをひかないの？\n★：ううん、おねは母さんの音が好きではないの？\n☆：彼はどこでギターをひくのを楽しんでいるの？\n★：公園で。",
-                              "tip":  "どこで楽しんでいるかをきいているので、場所をこたえるよ！"
-                          }
-                      ]
-    }
-]
+{
+    "value":  [
+                  {
+                      "id":  "lesson1",
+                      "title":  "P.18〜19 LESSON 1 「〜だった」という表現",
+                      "image":  "./drill_images/lesson1.jpg",
+                      "defaultRotate":  270,
+                      "questions":  [
+                                        {
+                                            "id":  "lesson1_q1",
+                                            "label":  "やってみよう！ 1",
+                                            "audio":  "I was at Ken\u0027s house yesterday.",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1: am",
+                                                                "2: were",
+                                                                "3: was",
+                                                                "4: is"
+                                                            ],
+                                            "translation":  "わたしは きのう、ケンのいえに いました。",
+                                            "tip":  "「きのう」というむかしの お話だから、過去を表す was をえらぶよ。"
+                                        },
+                                        {
+                                            "id":  "lesson1_q2",
+                                            "label":  "やってみよう！ 2",
+                                            "audio":  "My grandmother was a good tennis player.",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: (1)-(5)",
+                                                                "2: (3)-(2)",
+                                                                "3: (2)-(5)",
+                                                                "4: (4)-(1)"
+                                                            ],
+                                            "translation":  "わたしの おばあちゃんは テニスが 上手でした。",
+                                            "tip":  "主語が My grandmother（おばあちゃん、ひとり）だから、be動詞は was を使うよ。"
+                                        },
+                                        {
+                                            "id":  "lesson1_q3",
+                                            "label":  "いざ本番 3",
+                                            "audio":  "They were my classmates last year.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: were",
+                                                                "2: was",
+                                                                "3: are",
+                                                                "4: is"
+                                                            ],
+                                            "translation":  "彼らは 去年のわたしのクラスメートでした。",
+                                            "tip":  "主語が They（彼ら、複数）だから、過去の複数形は were を使うよ。"
+                                        },
+                                        {
+                                            "id":  "lesson1_q4",
+                                            "label":  "いざ本番 4",
+                                            "audio":  "You were very busy last week.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: (1)-(2)",
+                                                                "2: (2)-(4)",
+                                                                "3: (3)-(3)",
+                                                                "4: (5)-(1)"
+                                                            ],
+                                            "translation":  "あなたは 先週とてもいそがしかったです。",
+                                            "tip":  "You の過去形は were を使うよ。順番に気をつけて並べよう。"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック2（れいぶん）",
+                                             "file":  "./drill_audio/2_shougaku4q_lesson1_rei.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック3（やってみよう！）",
+                                             "file":  "./drill_audio/3_shougaku4q_lesson1_yattemiyou1_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック4（やってみよう！）",
+                                             "file":  "./drill_audio/4_shougaku4q_lesson1_yattemiyou2_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック5（やってみよう！）",
+                                             "file":  "./drill_audio/5_shougaku4q_lesson1_yattemiyou3_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック6（やってみよう！）",
+                                             "file":  "./drill_audio/6_shougaku4q_lesson1_yattemiyou3_iza.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック7（きいてみよう！）",
+                                             "file":  "./drill_audio/7_shougaku4q_lesson1_kiitemiyou.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "lesson1_p20",
+                      "title":  "P.20〜21 LESSON 1 be動詞の過去形",
+                      "image":  "./drill_images/lesson1_p20.jpg",
+                      "defaultRotate":  270,
+                      "questions":  [
+                                        {
+                                            "id":  "lesson1_p20_q1",
+                                            "label":  "やってみよう！3 準備運動 1",
+                                            "audio":  "Where are Kate and Jake?",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: Where are Kate and Jake?",
+                                                                "2: They are always late!",
+                                                                "3: It is in my room."
+                                                            ],
+                                            "translation":  "ケイトとジェイクは どこにいるの？",
+                                            "tip":  "こたえのぶん「彼女たちは いつも おそいね！」に もっともぴったりの じもんを えらぼう！"
+                                        },
+                                        {
+                                            "id":  "lesson1_p20_q2",
+                                            "label":  "やってみよう！3 準備運動 2",
+                                            "audio":  "They were late yesterday, too.",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: Where are Kate and Jake?",
+                                                                "2: They were late yesterday, too.",
+                                                                "3: That\u0027s a good idea."
+                                                            ],
+                                            "translation":  "かれらは きのうも おくれています。",
+                                            "tip":  "「きのうも おくれていたよ」という、かこのお話を こたえるよ。"
+                                        },
+                                        {
+                                            "id":  "lesson1_p20_q3",
+                                            "label":  "やってみよう！3 準備運動 3",
+                                            "audio":  "That\u0027s a good idea.",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1: They are always late!",
+                                                                "2: They were late yesterday, too.",
+                                                                "3: That\u0027s a good idea."
+                                                            ],
+                                            "translation":  "それは いいかんがえですね。",
+                                            "3":  "かんがえに さんせいするときの おへんじだよ。"
+                                        },
+                                        {
+                                            "id":  "lesson1_p20_q4",
+                                            "label":  "いざ本番 1",
+                                            "audio":  "It is in my room.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: It is in my room.",
+                                                                "2: They were late yesterday, too.",
+                                                                "3: That\u0027s a good idea."
+                                                            ],
+                                            "translation":  "それは わたしの へやに あります。",
+                                            "tip":  "「それはどこ？」という しつもんに こたえるよ。"
+                                        },
+                                        {
+                                            "id":  "lesson1_p20_q5",
+                                            "label":  "いざ本番 2",
+                                            "audio":  "They were late yesterday, too.",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: It is in my room.",
+                                                                "2: They were late yesterday, too.",
+                                                                "3: That\u0027s a good idea."
+                                                            ],
+                                            "translation":  "かれらは きのうも おくれています。",
+                                            "tip":  "「おくれていた理由」についての 会話だよ。"
+                                        },
+                                        {
+                                            "id":  "lesson1_p20_q6",
+                                            "label":  "いざ本番 3",
+                                            "audio":  "That\u0027s a good idea.",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1: It is in my room.",
+                                                                "2: They were late yesterday, too.",
+                                                                "3: That\u0027s a good idea."
+                                                            ],
+                                            "translation":  "それは いいかんがえですね。",
+                                            "tip":  "あいてのていあんに「いいね！」と こたえるよ。"
+                                        },
+                                        {
+                                            "id":  "lesson1_p21_q1",
+                                            "label":  "おまけ問題 1",
+                                            "audio":  "The baseball game was exciting.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: was",
+                                                                "2: were"
+                                                            ],
+                                            "translation":  "その野球の試合は わくわくしました。",
+                                            "tip":  "主語が「The baseball game（ゲームひとつ）」だから『was』をえらぶよ！"
+                                        },
+                                        {
+                                            "id":  "lesson1_p21_q2",
+                                            "label":  "おまけ問題 2",
+                                            "audio":  "The baseball players were tired.",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: was",
+                                                                "2: were"
+                                                            ],
+                                            "translation":  "その野球選手たちは つかれていました。",
+                                            "tip":  "主語が「players（複数形）」だから『were』をえらぶよ！"
+                                        },
+                                        {
+                                            "id":  "lesson1_p21_q3",
+                                            "label":  "おまけ問題 3",
+                                            "audio":  "Keiko and I were happy because our favorite team won.",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: was",
+                                                                "2: were"
+                                                            ],
+                                            "translation":  "ケイコと私は 私達のお気に入りのチームが勝ったのでうれしかったです。",
+                                            "tip":  "「Keiko and I（ふたり以上）」だから『were』になるよ！"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック2（れいぶん）",
+                                             "file":  "./drill_audio/2_shougaku4q_lesson1_rei.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック3（やってみよう！）",
+                                             "file":  "./drill_audio/3_shougaku4q_lesson1_yattemiyou1_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック4（やってみよう！）",
+                                             "file":  "./drill_audio/4_shougaku4q_lesson1_yattemiyou2_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック5（やってみよう！）",
+                                             "file":  "./drill_audio/5_shougaku4q_lesson1_yattemiyou3_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック6（やってみよう！）",
+                                             "file":  "./drill_audio/6_shougaku4q_lesson1_yattemiyou3_iza.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック7（きいてみよう！）",
+                                             "file":  "./drill_audio/7_shougaku4q_lesson1_kiitemiyou.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p26_27",
+                      "title":  "P.26〜27 LESSON 3 「した」という表現",
+                      "image":  "./drill_images/p26_27.jpg",
+                      "defaultRotate":  270,
+                      "questions":  [
+                                        {
+                                            "id":  "p26_27_q1",
+                                            "label":  "いざ本番 次の ( ) に入れるのに最も適切なものを 1, 2, 3, 4 の中から一つ選び、その番号のマーク欄をぬりつぶしましょう。",
+                                            "audio":  "Carol finished her homework before dinner yesterday.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1 finished",
+                                                                "2 finishes",
+                                                                "3 played",
+                                                                "4 plays"
+                                                            ],
+                                            "translation":  "キャロルは きのう、夕食前に 宿題を終わらせました。",
+                                            "tip":  "文のいちばんはじめに 「きのう」と あるから、過去の お話だよ。終わらせる（finish）の 過去形は finish に -edを つけて finished に するよ。"
+                                        },
+                                        {
+                                            "id":  "p26_27_q2",
+                                            "label":  "やってみよう！1 次の ( ) に入れるのに最も適切なものを 1, 2, 3, 4 の中から一つ選びましょう。",
+                                            "audio":  "They visited this town three years ago.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1 visit",
+                                                                "2 do",
+                                                                "3 visited",
+                                                                "4 did"
+                                                            ],
+                                            "translation":  "彼らは 3年前に この町を 訪れました。",
+                                            "tip":  "「3年前に」という 過去の ことだから、過去を表す動詞の形を 選ぼう。"
+                                        },
+                                        {
+                                            "id":  "p26_27_q3",
+                                            "label":  "準備運動 音声を聞いて、次の会話について、( ) に入れるのに最も適切なものを 1, 2, 3, 4 の中から一つ選びなさい。",
+                                            "audio":  "Daughter: These cookies are for you, Dad. Father: Thank you. Did you make them? Daughter: No, I bought them.",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1 I\u0027ll go to school.",
+                                                                "2 on Sunday.",
+                                                                "3 I bought them.",
+                                                                "4 I like it."
+                                                            ],
+                                            "translation":  "娘：お父さん、このクッキーは お父さんのためよ。父：ありがとう。自分で作ったの？娘：ううん、買ったの。",
+                                            "tip":  "「〜を買った」と 表現したいときは、元の形の buy を 大きく変えて boughtに します。この文に、-edを 付けるという決まりに 従わない動詞が たくさんあるのです。"
+                                        },
+                                        {
+                                            "id":  "p26_27_q4",
+                                            "label":  "いざ本番 次の会話について、( ) に入れるのに最も適切なものを 1, 2, 3, 4 の中から一つ選び、その番号のマーク欄をぬりつぶしましょう。",
+                                            "audio":  "Boy: How nice! Did you swim in the sea? Girl: Yes, I swam many times.",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1 in Winter.",
+                                                                "2 swam many times.",
+                                                                "3 I\u0027m swimming.",
+                                                                "4 I don\u0027t know."
+                                                            ],
+                                            "translation":  "男：いいねえ！ 海で泳いだの？女：うん、何度も泳いだよ。",
+                                            "tip":  "「泳いだ」と答えているよ。swim の 過去形は swam に なるんだよ。"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック14（れいぶん）",
+                                             "file":  "./drill_audio/14_shougaku4q_lesson3_rei.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック15（やってみよう！）",
+                                             "file":  "./drill_audio/15_shougaku4q_lesson3_yattemiyou1_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック16（やってみよう！）",
+                                             "file":  "./drill_audio/16_shougaku4q_lesson3_yattemiyou2_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック17（やってみよう！）",
+                                             "file":  "./drill_audio/17_shougaku4q_lesson3_yattemiyou3_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック18（やってみよう！）",
+                                             "file":  "./drill_audio/18_shougaku4q_lesson3_yattemiyou3_iza.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック19（きいてみよう！）",
+                                             "file":  "./drill_audio/19_shougaku4q_lesson3_kiitemiyou.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p28_29",
+                      "title":  "P.28〜29 LESSON 3 楽しかったよ",
+                      "image":  "./drill_images/p28_29.jpg",
+                      "defaultRotate":  270,
+                      "questions":  [
+                                        {
+                                            "id":  "p28_29_q1",
+                                            "label":  "やってみよう！3 準備運動",
+                                            "audio":  "I enjoyed it very much.",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1: It is sunny.",
+                                                                "2: For homework.",
+                                                                "3: I enjoyed it very much."
+                                                            ],
+                                            "translation":  "わたしは それを とても たのしみました。",
+                                            "tip":  "「きのうのたんじょうびパーティーはどうだった？」というしつもんには、「とても楽しかったよ！」とこたえるのがぴったりだね。"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック14（れいぶん）",
+                                             "file":  "./drill_audio/14_shougaku4q_lesson3_rei.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック15（やってみよう！）",
+                                             "file":  "./drill_audio/15_shougaku4q_lesson3_yattemiyou1_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック16（やってみよう！）",
+                                             "file":  "./drill_audio/16_shougaku4q_lesson3_yattemiyou2_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック17（やってみよう！）",
+                                             "file":  "./drill_audio/17_shougaku4q_lesson3_yattemiyou3_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック18（やってみよう！）",
+                                             "file":  "./drill_audio/18_shougaku4q_lesson3_yattemiyou3_iza.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック19（きいてみよう！）",
+                                             "file":  "./drill_audio/19_shougaku4q_lesson3_kiitemiyou.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p32_33",
+                      "title":  "P.32〜33 LESSON 4 「〜した?」「〜しなかった」という表現",
+                      "image":  "./drill_images/p32_33.jpg",
+                      "defaultRotate":  270,
+                      "questions":  [
+                                        {
+                                            "id":  "p32_33_q1",
+                                            "label":  "やってみよう！1 準備運動",
+                                            "audio":  "Did you buy your soccer ball at this store?",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: bought",
+                                                                "2: buy",
+                                                                "3: buying",
+                                                                "4: buys"
+                                                            ],
+                                            "translation":  "A:「あなたはこの おみせで サッカーボールを かいましたか？」 B:「はい、かいました。」",
+                                            "tip":  "『Did』をつかうときは、うしろのうごきをあらわすことばは もとの かたちに もどすんだよ！"
+                                        },
+                                        {
+                                            "id":  "p32_33_q2",
+                                            "label":  "いざ本番 1",
+                                            "audio":  "Did Mary come to school yesterday?",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1: comes",
+                                                                "2: coming",
+                                                                "3: come",
+                                                                "4: came"
+                                                            ],
+                                            "translation":  "A:「メアリーは きのう がっこうに きましたか？」 B:「はい、きました。」",
+                                            "tip":  "『Did』があるから、うしろのうごきをあらわすことばは もとの かたち『come』をえらぼう！"
+                                        },
+                                        {
+                                            "id":  "p32_33_q3",
+                                            "label":  "やってみよう！2 準備運動",
+                                            "audio":  "Did you go to the movie with your family?",
+                                            "answer":  4,
+                                            "choicesText":  [
+                                                                "1: I don\u0027t go.",
+                                                                "2: No, I didn\u0027t.",
+                                                                "3: You don\u0027t go.",
+                                                                "4: You didn\u0027t go."
+                                                            ],
+                                            "translation":  "おとこのこ「きみは かぞくといっしょに えいがに 行ったの？」 おんなのこ「ううん、私は行かなかったわ。私は私のネコと遊んだの」",
+                                            "tip":  "「いかなかった」と、きかれたときの こたえかたに ちゅういしよう！『did』で きかれたら『didn\u0027t』で こたえるよ。"
+                                        },
+                                        {
+                                            "id":  "p32_33_q4",
+                                            "label":  "いざ本番 2",
+                                            "audio":  "Did you send a letter to Grandpa yesterday?",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1: He doesn\u0027t send.",
+                                                                "2: I don\u0027t send.",
+                                                                "3: No, I didn\u0027t.",
+                                                                "4: He didn\u0027t send."
+                                                            ],
+                                            "translation":  "おかあさん「あなたときのう おじいちゃんに てがみを おくったの？」 こども「ううん、おくらなかったよ。」",
+                                            "tip":  "『Did you 〜?』できかれたら、『No, I didn\u0027t.』で こたえるよ！"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック24（れいぶん）",
+                                             "file":  "./drill_audio/24_shougaku4q_lesson4_rei.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック25（やってみよう！）",
+                                             "file":  "./drill_audio/25_shougaku4q_lesson4_yattemiyou1_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック26（やってみよう！）",
+                                             "file":  "./drill_audio/26_shougaku4q_lesson4_yattemiyou2_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック27（やってみよう！）",
+                                             "file":  "./drill_audio/27_shougaku4q_lesson4_yattemiyou3_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック28（やってみよう！）",
+                                             "file":  "./drill_audio/28_shougaku4q_lesson4_yattemiyou3_iza.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック29（きいてみよう！）",
+                                             "file":  "./drill_audio/29_shougaku4q_lesson4_kiitemiyou.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p34_35",
+                      "title":  "P.34〜35 LESSON 3 過去の否定形と疑問形",
+                      "image":  "./drill_images/p34_35.jpg",
+                      "defaultRotate":  270,
+                      "questions":  [
+                                        {
+                                            "id":  "p34_q1",
+                                            "label":  "やってみよう！ 3",
+                                            "audio":  "Did you enjoy the zoo?",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: Yes, I did.",
+                                                                "2: I liked the lions.",
+                                                                "3: It was fun."
+                                                            ],
+                                            "translation":  "どうぶつえんを たのしんだ？ ー うん、たのしんだよ。",
+                                            "tip":  "『Did you 〜?』できかれたら、『Yes, I did.』または『No, I didn\u0027t.』でこたえるんだよ！"
+                                        },
+                                        {
+                                            "id":  "p35_omake_1",
+                                            "label":  "おまけ問題 リコ",
+                                            "audio":  "I cleaned my room.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: I cleaned my room.",
+                                                                "2: I didn\u0027t clean my room."
+                                                            ],
+                                            "translation":  "わたしは じぶんの へやを そうじしました。",
+                                            "tip":  "えのなかで、女の子は おへやを きれいに おそうじしているから 1ばんの「そうじしたよ」をえらぶよ！"
+                                        },
+                                        {
+                                            "id":  "p35_omake_2",
+                                            "label":  "おまけ問題 ヒロ",
+                                            "audio":  "I didn\u0027t break the pot.",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: I broke the pot.",
+                                                                "2: I didn\u0027t break the pot."
+                                                            ],
+                                            "translation":  "ぼくは つぼを こわしていません。",
+                                            "tip":  "男の子は「ぼくじゃないよ！」って かおをしているから、してないほうの『didn\u0027t』を つかうよ！"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック14（れいぶん）",
+                                             "file":  "./drill_audio/14_shougaku4q_lesson3_rei.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック15（やってみよう！）",
+                                             "file":  "./drill_audio/15_shougaku4q_lesson3_yattemiyou1_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック16（やってみよう！）",
+                                             "file":  "./drill_audio/16_shougaku4q_lesson3_yattemiyou2_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック17（やってみよう！）",
+                                             "file":  "./drill_audio/17_shougaku4q_lesson3_yattemiyou3_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック18（やってみよう！）",
+                                             "file":  "./drill_audio/18_shougaku4q_lesson3_yattemiyou3_iza.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック19（きいてみよう！）",
+                                             "file":  "./drill_audio/19_shougaku4q_lesson3_kiitemiyou.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p36_37",
+                      "title":  "P.36〜37 LESSON 5 「〜する予定」「〜するつもり」という表現",
+                      "image":  "./drill_images/p36_37.jpg",
+                      "defaultRotate":  90,
+                      "questions":  [
+                                        {
+                                            "id":  "p36_37_q1",
+                                            "label":  "やってみよう！1",
+                                            "audio":  "I will help you!",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: I want a book.",
+                                                                "2: I will help you tomorrow.",
+                                                                "3: See you soon.",
+                                                                "4: Next weekend."
+                                                            ],
+                                            "translation":  "むすめ「お父さん、算数の宿題がわからないの。私を手伝ってくれる？」",
+                                            "tip":  "「will you 〜？」は「〜してくれませんか」とおねがいするときの表現だよ。"
+                                        },
+                                        {
+                                            "id":  "p36_37_q2",
+                                            "label":  "いざ本番 1",
+                                            "audio":  "Susan is going to leave Japan for China tomorrow.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: is going to",
+                                                                "2: am going to",
+                                                                "3: goes to",
+                                                                "4: go to"
+                                                            ],
+                                            "translation":  "スーザンは明日、中国に向けて日本を出発する予定です。",
+                                            "tip":  "未来のことを言っているので、be動詞＋going to を入れます。"
+                                        },
+                                        {
+                                            "id":  "p36_37_q3",
+                                            "label":  "いざ本番 2",
+                                            "audio":  "I clean my room next Saturday.",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: go to",
+                                                                "2: are going to",
+                                                                "3: went to",
+                                                                "4: am going to"
+                                                            ],
+                                            "translation":  "私は次の土曜日に自分の部屋を掃除する予定です。",
+                                            "tip":  "next Saturday（次の土曜日）は未来のことなので、be動詞＋going to を使います。"
+                                        },
+                                        {
+                                            "id":  "p36_37_q4",
+                                            "label":  "やってみよう！2",
+                                            "audio":  "Boy: I have to take a bus today. When will the next bus come? / Girl: Wait a minute! I will check.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: I will check.",
+                                                                "2: I hope so.",
+                                                                "3: It\u0027s a good idea.",
+                                                                "4: Sure."
+                                                            ],
+                                            "translation":  "男の子：今日、バスに乗らないといけないんだ。次のバスはいつ来るかな？ / 女の子：ちょっと待って！私が調べるよ。",
+                                            "tip":  "女の子が「今から調べるね」とその場で決めたことなので、will を使います。"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック30（れいぶん）",
+                                             "file":  "./drill_audio/30_shougaku4q_lesson5_rei.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック31（やってみよう！）",
+                                             "file":  "./drill_audio/31_shougaku4q_lesson5_yattemiyou1_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック32（やってみよう！）",
+                                             "file":  "./drill_audio/32_shougaku4q_lesson5_yattemiyou2_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック33（やってみよう！）",
+                                             "file":  "./drill_audio/33_shougaku4q_lesson5_yattemiyou3_jubbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック34（やってみよう！）",
+                                             "file":  "./drill_audio/34_shougaku4q_lesson5_yattemiyou3_iza.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック35（きいてみよう！）",
+                                             "file":  "./drill_audio/35_shougaku4q_lesson5_kiitemiyou.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p38_39",
+                      "title":  "P.38〜39 LESSON 5 〜する予定だ",
+                      "image":  "./drill_images/p38_39.jpg",
+                      "defaultRotate":  90,
+                      "questions":  [
+                                        {
+                                            "id":  "p38_39_q1",
+                                            "label":  "やってみよう！3 準備運動",
+                                            "audio":  "Do you want to play baseball tomorrow?",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: It\u0027s a nice day.",
+                                                                "2: Yeah, Let\u0027s meet at the park at 10:00.",
+                                                                "3: I will have ice cream."
+                                                            ],
+                                            "translation":  "あした、やきゅうをしない？",
+                                            "tip":  "「いっしょにやろう！」とさそわれているから、「うん、10じにこうえんであおう！」とへんじしよう。"
+                                        },
+                                        {
+                                            "id":  "p38_39_q2",
+                                            "label":  "いざ本番",
+                                            "audio":  "I will bring my ball.",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: あしたのいい日ね。",
+                                                                "2: 私はボールを持って行くわ。",
+                                                                "3: 私はアイスクリームを食べるわ。"
+                                                            ],
+                                            "translation":  "わたしは ボールを もって いくわ。",
+                                            "tip":  "「ぼくはバットを持って行くよ。君は何を持って来られる？」と聞かれているよ！"
+                                        },
+                                        {
+                                            "id":  "p38_39_q3",
+                                            "label":  "おまけ問題 どっちを選ぶ？ 1",
+                                            "audio":  "Are you going to play soccer?",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: Yes. / No.",
+                                                                "2: Yes, I am. / No, I\u0027m not."
+                                                            ],
+                                            "translation":  "あなたは サッカーをするよていですか。",
+                                            "tip":  "「Are you 〜?」できかれたときは、「Yes, I am.」や「No, I\u0027m not.」でこたえるんだよ！"
+                                        },
+                                        {
+                                            "id":  "p38_39_q4",
+                                            "label":  "おまけ問題 どっちを選ぶ？ 2",
+                                            "audio":  "Are you going to read books?",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: Yes. / No.",
+                                                                "2: Yes, I am. / No, I\u0027m not."
+                                                            ],
+                                            "translation":  "あなたは ほんをよむよていですか。",
+                                            "tip":  "こちらも「Are you 〜?」できかれているから、「Yes, I am.」か「No, I\u0027m not.」をえらぼう！"
+                                        },
+                                        {
+                                            "id":  "p38_39_q5",
+                                            "label":  "おまけ問題 どっちを選ぶ？ 3",
+                                            "audio":  "Are you going to sleep all day?",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: Yes. / No.",
+                                                                "2: Yes, I am. / No, I\u0027m not."
+                                                            ],
+                                            "translation":  "あなたは いちにちじゅうねるよていですか。",
+                                            "tip":  "一日中ねるなんてびっくりだね！こたえ方はほかの問題といっしょだよ。"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック30（れいぶん）",
+                                             "file":  "./drill_audio/30_shougaku4q_lesson5_rei.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック31（やってみよう！）",
+                                             "file":  "./drill_audio/31_shougaku4q_lesson5_yattemiyou1_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック32（やってみよう！）",
+                                             "file":  "./drill_audio/32_shougaku4q_lesson5_yattemiyou2_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック33（やってみよう！）",
+                                             "file":  "./drill_audio/33_shougaku4q_lesson5_yattemiyou3_jubbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック34（やってみよう！）",
+                                             "file":  "./drill_audio/34_shougaku4q_lesson5_yattemiyou3_iza.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック35（きいてみよう！）",
+                                             "file":  "./drill_audio/35_shougaku4q_lesson5_kiitemiyou.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p40_41",
+                      "title":  "P.40〜41 LESSON 6 〜すること という表現",
+                      "image":  "./drill_images/p40_41.jpg",
+                      "defaultRotate":  270,
+                      "questions":  [
+                                        {
+                                            "id":  "p40_q1",
+                                            "label":  "やってみよう！1 準備運動",
+                                            "audio":  "My hobby is playing the piano.",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: play",
+                                                                "2: playing",
+                                                                "3: played",
+                                                                "4: plays"
+                                                            ],
+                                            "translation":  "わたしのしゅみは ピアノを ひくことです。",
+                                            "tip":  "「〜すること」と言いたいときは、うごきを表すことば（うごきのことば）のうしろに『-ing』をつけるよ！"
+                                        },
+                                        {
+                                            "id":  "p40_q2",
+                                            "label":  "いざ本番",
+                                            "audio":  "Mike enjoys helping his mother on weekends.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: helping",
+                                                                "2: help",
+                                                                "3: helps",
+                                                                "4: helped"
+                                                            ],
+                                            "translation":  "マイクは まいしゅうしゅうまつに おかあさんをてつうことを たのしみます。",
+                                            "tip":  "『enjoy』のうしろは、「〜すること」にするために『-ing』の形にするよ。"
+                                        },
+                                        {
+                                            "id":  "p41_q1",
+                                            "label":  "やってみよう！2 準備運動",
+                                            "audio":  "I like to climb trees.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: ①-②",
+                                                                "2: ②-③",
+                                                                "3: ③-④",
+                                                                "4: ④-⑤"
+                                                            ],
+                                            "translation":  "ぼくは 木にのぼることが すきです。",
+                                            "tip":  "「〜すること」は、うごきのことばのまえに『to』をおくことでもつくれるよ！"
+                                        },
+                                        {
+                                            "id":  "p41_q2",
+                                            "label":  "いざ本番",
+                                            "audio":  "I want to see bears when I go to Hokkaido next year.",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1: ①-⑤",
+                                                                "2: ②-①",
+                                                                "3: ③-④",
+                                                                "4: ④-③"
+                                                            ],
+                                            "translation":  "らいねん、北海道にいくとき、私はクマを見たいです。",
+                                            "tip":  "「〜したい」と言いたいときは『want to』を使うよ！「〜を見る」は『see』だから『want to see』にしよう。"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック36（れいぶん）",
+                                             "file":  "./drill_audio/36_shougaku4q_lesson6_rei.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック37（やってみよう！）",
+                                             "file":  "./drill_audio/37_shougaku4q_lesson6_yattemiyou1_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック38（やってみよう！）",
+                                             "file":  "./drill_audio/38_shougaku4q_lesson6_yattemiyou2_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック39（やってみよう！）",
+                                             "file":  "./drill_audio/39_shougaku4q_lesson6_yattemiyou3_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック40（やってみよう！）",
+                                             "file":  "./drill_audio/40_shougaku4q_lesson6_yattemiyou3_iza.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック41（きいてみよう！）",
+                                             "file":  "./drill_audio/41_shougaku4q_lesson6_kiitemiyou.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p42_43",
+                      "title":  "P.42〜43 LESSON 6",
+                      "image":  "./drill_images/p42_43.jpg",
+                      "defaultRotate":  270,
+                      "questions":  [
+                                        {
+                                            "id":  "p42_43_q1",
+                                            "label":  "やってみよう！3",
+                                            "audio":  "When did you start learning it?",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: Two years ago.",
+                                                                "2: Twice a week.",
+                                                                "3: On Mondays."
+                                                            ],
+                                            "translation":  "いつ えいごを ならちはじめたの？ － 2ねんまえです。",
+                                            "tip":  "「When（いつ）」できかれたら、じかんやきかんをこたえるよ！「Two years ago（2年前）」が正解だよ。"
+                                        },
+                                        {
+                                            "id":  "p42_43_q2",
+                                            "label":  "おまけ問題",
+                                            "audio":  "I like to play basketball.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: I like to play basketball.",
+                                                                "2: I want to go to Canada.",
+                                                                "3: Enjoy dancing."
+                                                            ],
+                                            "translation":  "わたしは バスケットボールをすることが すきです。",
+                                            "tip":  "じぶんのすきなことにまるをつけよう！どれを選んでも正解だよ！"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック36（れいぶん）",
+                                             "file":  "./drill_audio/36_shougaku4q_lesson6_rei.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック37（やってみよう！）",
+                                             "file":  "./drill_audio/37_shougaku4q_lesson6_yattemiyou1_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック38（やってみよう！）",
+                                             "file":  "./drill_audio/38_shougaku4q_lesson6_yattemiyou2_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック39（やってみよう！）",
+                                             "file":  "./drill_audio/39_shougaku4q_lesson6_yattemiyou3_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック40（やってみよう！）",
+                                             "file":  "./drill_audio/40_shougaku4q_lesson6_yattemiyou3_iza.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック41（きいてみよう！）",
+                                             "file":  "./drill_audio/41_shougaku4q_lesson6_kiitemiyou.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p42_43_2",
+                      "title":  "P.42〜43 4級に出てくる熟語をよく知ろう",
+                      "image":  "./drill_images/p42_43_2.jpg",
+                      "defaultRotate":  90,
+                      "questions":  [
+                                        {
+                                            "id":  "p42_43_q1",
+                                            "label":  "クイズ どっちの熟語かな？ 1",
+                                            "audio":  "look for",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: look for",
+                                                                "2: look at"
+                                                            ],
+                                            "translation":  "〜を さがす",
+                                            "tip":  "「さがす」は『look for』だよ！『look at』は「〜を みる」だよ。"
+                                        },
+                                        {
+                                            "id":  "p42_43_q2",
+                                            "label":  "クイズ どっちの熟語かな？ 2",
+                                            "audio":  "take a picture",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: take a bath",
+                                                                "2: take a picture"
+                                                            ],
+                                            "translation":  "しゃしんを とる",
+                                            "tip":  "「しゃしんを とる」は『take a picture』だよ！『take a bath』はおふろに はいることだよ。"
+                                        },
+                                        {
+                                            "id":  "p42_43_q3",
+                                            "label":  "クイズ どっちの熟語かな？ 3",
+                                            "audio":  "stay in",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: stay in",
+                                                                "2: stay with"
+                                                            ],
+                                            "translation":  "（いえのなかに）いる",
+                                            "tip":  "おうちの中にいるときは『stay in』をつかうよ！"
+                                        },
+                                        {
+                                            "id":  "p42_43_q4",
+                                            "label":  "クイズ どっちの熟語かな？ 4",
+                                            "audio":  "get up",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: get on",
+                                                                "2: get up"
+                                                            ],
+                                            "translation":  "おきる",
+                                            "tip":  "朝におきるのは『get up』だよ！"
+                                        },
+                                        {
+                                            "id":  "p42_43_q5",
+                                            "label":  "クイズ どっちの熟語かな？ 5",
+                                            "audio":  "for a long time",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: for a long time",
+                                                                "2: for a moment"
+                                                            ],
+                                            "translation":  "ながい あいだ",
+                                            "tip":  "「ながい あいだ」は『for a long time』だよ！『a moment』は「少しのあいだ」だよ。"
+                                        }
+                                    ],
+                      "audioFiles":  [
+
+                                     ]
+                  },
+                  {
+                      "id":  "p47_46",
+                      "title":  "P.46〜47 LESSON 7 掲示板の情報を取り取る",
+                      "image":  "./drill_images/p47_46.jpg",
+                      "defaultRotate":  90,
+                      "questions":  [
+                                        {
+                                            "id":  "p46_47_q1",
+                                            "label":  "やってみよう！ 3 1",
+                                            "audio":  "What time will the party start? 4 p.m.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: 4 p.m.",
+                                                                "2: 4 p.m.",
+                                                                "3: 5 p.m.",
+                                                                "4: 6 p.m."
+                                                            ],
+                                            "translation":  "パーティーは なんじに はじまりますか。ごご4じです。",
+                                            "tip":  "ポスターの「Time: 4 p.m.」をさがそう！"
+                                        },
+                                        {
+                                            "id":  "p47_q2",
+                                            "label":  "やってみよう！ 3 2",
+                                            "audio":  "When is the sandwich party? Next Tuesday.",
+                                            "answer":  4,
+                                            "choicesText":  [
+                                                                "1: Next Monday.",
+                                                                "2: Next Wednesday.",
+                                                                "3: Next Friday.",
+                                                                "4: Next Tuesday."
+                                                            ],
+                                            "translation":  "サンドイッチパーティーは いつですか。つぎの かようびです。",
+                                            "tip":  "ポスターの「Date: Next Tuesday」をさがそう！"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック44（やってみよう！）",
+                                             "file":  "./drill_audio/44_shougaku4q_lesson7_yattemiyou1.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p48_49",
+                      "title":  "P.48〜49 LESSON 8 Eメールの文章を読む",
+                      "image":  "./drill_images/p48_49.jpg",
+                      "defaultRotate":  270,
+                      "questions":  [
+                                        {
+                                            "id":  "p48_49_q3",
+                                            "label":  "3",
+                                            "audio":  "In the cooking room.",
+                                            "answer":  4,
+                                            "choicesText":  [
+                                                                "1: In the gym.",
+                                                                "2: In the music room.",
+                                                                "3: In the science room.",
+                                                                "4: In the cooking room."
+                                                            ],
+                                            "translation":  "ちょうりしつで。",
+                                            "tip":  "「どこで」を きくときは「Where（ホエア）」で はじまるよ。ほんぶんから ばしょを さがそう。"
+                                        },
+                                        {
+                                            "id":  "p48_49_q4",
+                                            "label":  "4",
+                                            "audio":  "Drinks.",
+                                            "answer":  4,
+                                            "choicesText":  [
+                                                                "1: Money.",
+                                                                "2: Dogs.",
+                                                                "3: Snacks.",
+                                                                "4: Drinks."
+                                                            ],
+                                            "translation":  "のみもの。",
+                                            "tip":  "「なにを もっていく？」という しつもんだよ。ほんぶんの「のみものを もってきてください」を よく よもう。"
+                                        },
+                                        {
+                                            "id":  "p48_49_q5",
+                                            "label":  "5",
+                                            "audio":  "Cook dinner.",
+                                            "answer":  4,
+                                            "choicesText":  [
+                                                                "1: Play table tennis.",
+                                                                "2: Play with dogs.",
+                                                                "3: Have some drinks.",
+                                                                "4: Cook dinner."
+                                                            ],
+                                            "translation":  "ゆうごはんを つくる。",
+                                            "tip":  "「あとで なにする？」という しつもんだよ。パーティーのあとの ことは ほんぶんの どこに かいてあるかな？"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック45（やってみよう！）",
+                                             "file":  "./drill_audio/45_shougaku4q_lesson8_yattemiyou1.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p50_51",
+                      "title":  "P.50〜51 LESSON 7 やってみよう！3",
+                      "image":  "./drill_images/p50_51.jpg",
+                      "defaultRotate":  270,
+                      "questions":  [
+                                        {
+                                            "id":  "p50_51_q1",
+                                            "label":  "やってみよう！3 1",
+                                            "audio":  "Who will go to the tennis camp?",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: Hiroshi.",
+                                                                "2: Mike\u0027s brother.",
+                                                                "3: Hiroshi\u0027s brother.",
+                                                                "4: Mike."
+                                                            ],
+                                            "translation":  "だれが テニスキャンプに いきますか？",
+                                            "tip":  "メールのなかの「おとうと（brother）とテニスのしあいに行く」をよんでみよう！ヒロシがいくよ！"
+                                        },
+                                        {
+                                            "id":  "p50_51_q2",
+                                            "label":  "やってみよう！3 2",
+                                            "audio":  "When is the tennis camp?",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: Tomorrow.",
+                                                                "2: This weekend.",
+                                                                "3: Next month.",
+                                                                "4: Next year."
+                                                            ],
+                                            "translation":  "テニスキャンプは いつですか？",
+                                            "tip":  "「今週末（This weekend）」にテニス合宿に行くよ！というぶんをさがそう！"
+                                        },
+                                        {
+                                            "id":  "p50_51_q3",
+                                            "label":  "やってみよう！3 3",
+                                            "audio":  "What sport does Hiroshi play every day?",
+                                            "answer":  4,
+                                            "choicesText":  [
+                                                                "1: Basketball.",
+                                                                "2: Baseball.",
+                                                                "3: Tennis.",
+                                                                "4: Table tennis."
+                                                            ],
+                                            "translation":  "ヒロシは まいにち なすスポーツを しますか？",
+                                            "tip":  "ちかごろは「卓球（Table tennis）」をまいにちやっているよ！"
+                                        },
+                                        {
+                                            "id":  "p50_51_q4",
+                                            "label":  "やってみよう！3 4",
+                                            "audio":  "How will Mike get Hiroshi\u0027s racket?",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1: Mike will buy a new racket.",
+                                                                "2: Mike will go to Hiroshi\u0027s house.",
+                                                                "3: Hiroshi will send it to Mike\u0027s home.",
+                                                                "4: Hiroshi will bring it to school."
+                                                            ],
+                                            "translation":  "マイクは どうやって ヒロシのラケットを もらいますか？",
+                                            "tip":  "「あした、学校にぼくのテニスラケットを持って行くね」ってヒロシが言っているよ！"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック44（やってみよう！）",
+                                             "file":  "./drill_audio/44_shougaku4q_lesson7_yattemiyou1.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p52_53",
+                      "title":  "P.52〜53 LESSON 9 ながめの文をよむ",
+                      "image":  "./drill_images/p52_53.jpg",
+                      "defaultRotate":  90,
+                      "questions":  [
+                                        {
+                                            "id":  "p52_53_q1",
+                                            "label":  "やってみよう！3",
+                                            "audio":  "When did Christopher come to Nagano?",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: Two days ago.",
+                                                                "2: Three weeks ago.",
+                                                                "3: Two years ago.",
+                                                                "4: Three years ago."
+                                                            ],
+                                            "translation":  "クリストファーは いつ ながのへ きましたか？ / 1: 2にちまえ。 2: 3しゅうかんまえ。 3: 2ねんまえ。 4: 3ねんまえ。",
+                                            "tip":  "しつもんの「When（いつ）」をみつけてね！ ぶんしょうの さいしょのほうを よむと「two years ago（2ねんまえ）」って かいてあるよ。"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック46（やってみよう！）",
+                                             "file":  "./drill_audio/46_shougaku4q_lesson9_yattemiyou1.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック47（やってみよう！）",
+                                             "file":  "./drill_audio/47_shougaku4q_lesson9_yattemiyou2.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p54_55",
+                      "title":  "P.54〜55 LESSON 8 やってみよう！3",
+                      "image":  "./drill_images/p54_55.jpg",
+                      "defaultRotate":  270,
+                      "questions":  [
+                                        {
+                                            "id":  "p54_55_q2",
+                                            "label":  "やってみよう！3 2番",
+                                            "audio":  "Christopher\u0027s mother and father work at a school.",
+                                            "answer":  4,
+                                            "choicesText":  [
+                                                                "1: a department store.",
+                                                                "2: a hospital.",
+                                                                "3: a station.",
+                                                                "4: a school."
+                                                            ],
+                                            "translation":  "クリストファーの おかあさんと おとうさんは、どこで はたらいていますか。――学校です。",
+                                            "tip":  "本文のなかから「teachers（せんせい）」という ことばを さがそう！せんせいが はたらく ところは「school（がっこう）」だよ。"
+                                        },
+                                        {
+                                            "id":  "p54_55_q3",
+                                            "label":  "やってみよう！3 3番",
+                                            "audio":  "Where does Christopher live?",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1: Near the mountains.",
+                                                                "2: Near the river.",
+                                                                "3: Near the forest.",
+                                                                "4: Near the lake."
+                                                            ],
+                                            "translation":  "クリストファーは どこに すんでいますか。――森のちかくです。",
+                                            "tip":  "「Where ...?（どこ？）」というしつもん！本文の「Near the forest.（もりのちかく）」を みつけよう。"
+                                        },
+                                        {
+                                            "id":  "p54_55_q4",
+                                            "label":  "やってみよう！3 4番",
+                                            "audio":  "What did Ms. Sato give to Christopher?",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: Some oranges.",
+                                                                "2: Some bananas.",
+                                                                "3: Some peaches.",
+                                                                "4: Some apples."
+                                                            ],
+                                            "translation":  "サトウさんは クリストファーに なにを あげましたか。――いくつかの バナナです。",
+                                            "tip":  "「What ...?（なに？）」というしつもん！サトウさんが クリストファーに あげたものは「bananas（バナナ）」だよ。"
+                                        },
+                                        {
+                                            "id":  "p54_55_q5",
+                                            "label":  "やってみよう！3 5番",
+                                            "audio":  "What will Christopher\u0027s mother do with the apples?",
+                                            "answer":  4,
+                                            "choicesText":  [
+                                                                "1: She will go to the garden.",
+                                                                "2: She will pick fruit.",
+                                                                "3: She will drink apple juice.",
+                                                                "4: She will make an apple pie."
+                                                            ],
+                                            "translation":  "クリストファーの おかあさんは りんごで なにを しますか。――アップルパイを 作ります。",
+                                            "tip":  "「What will ... do ...?（これからどうするの？）」というしつもん！お母さんは りんごを もらって「アップルパイを つくる」よ。"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック45（やってみよう！）",
+                                             "file":  "./drill_audio/45_shougaku4q_lesson8_yattemiyou1.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p56_57",
+                      "title":  "P.56〜57 LESSON 10 会話の返事を考える",
+                      "image":  "./drill_images/p56_57.jpg",
+                      "defaultRotate":  270,
+                      "questions":  [
+                                        {
+                                            "id":  "p56_57_q1",
+                                            "label":  "やってみよう！1 1番",
+                                            "audio":  "Boy: We finished studying. I want to play sports. Girl: How about playing tennis? Boy: That\u0027s a good idea.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: A",
+                                                                "2: B",
+                                                                "3: C"
+                                                            ],
+                                            "translation":  "男の子：べんきょうがおわったよ。スポーツがしたいな。 女の子：テニスをするのはどう？ 男のこ：いいね！",
+                                            "tip":  "「テニス（tennis）」をしようというおはなしだよ！テニスをしているえをえらぼう！"
+                                        },
+                                        {
+                                            "id":  "p56_57_q2",
+                                            "label":  "やってみよう！1 2番",
+                                            "audio":  "Son: Mom, you look busy. Can I help you? Mother: Thanks. Will you go and buy some milk? Son: Sure.",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: A",
+                                                                "2: B",
+                                                                "3: C"
+                                                            ],
+                                            "translation":  "むすこ：おかあさん、いそがしそうだね。てつだいましょうか？ おかあさん：ありがとう。ぎゅうにゅうをかってきてくれる？ むすこ：いいよ。",
+                                            "tip":  "「ぎゅうにゅう（milk）」をかいにいってほしいとおねがいされているよ！",
+                                            "hintText":  "おつかいのおねがい"
+                                        },
+                                        {
+                                            "id":  "p56_57_q3",
+                                            "label":  "やってみよう！1 3番",
+                                            "audio":  "Man: May I help you? Girl: Yes. How much is this T-shirt? Man: It\u0027s twenty dollars.",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1: A",
+                                                                "2: B",
+                                                                "3: C"
+                                                            ],
+                                            "translation":  "てんいん：いらっしゃいませ。 おんなのこ：はい。このTシャツはいくらですか？ てんいん：20ドルです。",
+                                            "tip":  "おみせでTシャツのおかいものをしているよ！"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック48（やってみよう！）",
+                                             "file":  "./drill_audio/48_shougaku4q_lesson10_yattemiyou1.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック49（やってみよう！）",
+                                             "file":  "./drill_audio/49_shougaku4q_lesson10_yattemiyou2.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p58_59",
+                      "title":  "P.58〜59 LESSON 11 会話の内容を聞き取る",
+                      "image":  "./drill_images/p58_59.jpg",
+                      "defaultRotate":  270,
+                      "questions":  [
+                                        {
+                                            "id":  "p58_59_q1",
+                                            "label":  "やってみよう！1 1番",
+                                            "audio":  "To a piano concert.",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1: To a tennis school.",
+                                                                "2: To a swimming pool.",
+                                                                "3: To a piano concert.",
+                                                                "4: To a piano lesson."
+                                                            ],
+                                            "translation":  "ピアノのコンサートへ。",
+                                            "tip":  "『piano concert』ってきこえたかな？コンサートへ行くところだよ。"
+                                        },
+                                        {
+                                            "id":  "p58_59_q2",
+                                            "label":  "やってみよう！1 2番",
+                                            "audio":  "On Tuesdays.",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1: Every day.",
+                                                                "2: On Mondays.",
+                                                                "3: On Tuesdays.",
+                                                                "4: On Sundays."
+                                                            ],
+                                            "translation":  "かようびに。",
+                                            "tip":  "『Tuesday（かようび）』って言っていたね！よく聞いてみよう。"
+                                        },
+                                        {
+                                            "id":  "p58_59_q3",
+                                            "label":  "やってみよう！2 1番",
+                                            "audio":  "To a piano concert.",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1: To a tennis school.",
+                                                                "2: To a swimming pool.",
+                                                                "3: To a piano concert.",
+                                                                "4: To a piano lesson."
+                                                            ],
+                                            "translation":  "ピアノのコンサートへ。",
+                                            "tip":  "どこに行くのかな？音声をよくきいてえらぼう！"
+                                        },
+                                        {
+                                            "id":  "p58_59_q4",
+                                            "label":  "やってみよう！2 2番",
+                                            "audio":  "On Tuesdays.",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1: Every day.",
+                                                                "2: On Mondays.",
+                                                                "3: On Tuesdays.",
+                                                                "4: On Sundays."
+                                                            ],
+                                            "translation":  "かようびに。",
+                                            "tip":  "「いつ（When）」のおはなしだよ。曜日を聞き逃さないようにしよう！"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック50（やってみよう！）",
+                                             "file":  "./drill_audio/50_shougaku4q_lesson11_yattemiyou2.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック51（やってみよう！）",
+                                             "file":  "./drill_audio/51_shougaku4q_lesson11_yattemiyou3.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック52（やってみよう！）",
+                                             "file":  "./drill_audio/52_shougaku4q_lesson11_yattemiyou4.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p60_61",
+                      "title":  "P.60〜61 LESSON 11",
+                      "image":  "./drill_images/p60_61.jpg",
+                      "defaultRotate":  270,
+                      "questions":  [
+                                        {
+                                            "id":  "p60_61_q1",
+                                            "label":  "やってみよう！3",
+                                            "audio":  "The girl.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: The girl.",
+                                                                "2: The boy.",
+                                                                "3: The boy\u0027s grandmother.",
+                                                                "4: The boy\u0027s father."
+                                                            ],
+                                            "translation":  "その おんなの こ。",
+                                            "tip":  "「Who…？（だれ〜？）」と きいているよ。『made』は「つくった」といういみだよ。"
+                                        },
+                                        {
+                                            "id":  "p60_61_q2",
+                                            "label":  "やってみよう！4",
+                                            "audio":  "In a post office.",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1: In a bookstore.",
+                                                                "2: In a restaurant.",
+                                                                "3: In a post office.",
+                                                                "4: In a flower shop."
+                                                            ],
+                                            "translation":  "ゆうびんきょくに。",
+                                            "tip":  "2人は なにを はなしているかな？ きょきょつと かんがえると わかりやすいよ！"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック50（やってみよう！）",
+                                             "file":  "./drill_audio/50_shougaku4q_lesson11_yattemiyou2.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック51（やってみよう！）",
+                                             "file":  "./drill_audio/51_shougaku4q_lesson11_yattemiyou3.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック52（やってみよう！）",
+                                             "file":  "./drill_audio/52_shougaku4q_lesson11_yattemiyou4.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p62_63",
+                      "title":  "P.62〜63 LESSON 12 まとまった英文の内容を聞き取る",
+                      "image":  "./drill_images/p62_63.jpg",
+                      "defaultRotate":  270,
+                      "questions":  [
+                                        {
+                                            "id":  "p62_63_q1",
+                                            "label":  "やってみよう！2",
+                                            "audio":  "Some tennis balls and a towel.",
+                                            "answer":  4,
+                                            "choicesText":  [
+                                                                "1: Some tennis rackets and a towel.",
+                                                                "2: Some towels and tennis shoes.",
+                                                                "3: Some tennis balls and a tennis racket.",
+                                                                "4: Some tennis balls and a towel."
+                                                            ],
+                                            "translation":  "テニスボールと タオル。",
+                                            "tip":  "「テニスボール」と「タオル」が きこえたね。ぜんぶ ききとれなくても、ポイントをしぼってきけば だいじょうぶ！"
+                                        },
+                                        {
+                                            "id":  "p62_63_q2",
+                                            "label":  "やってみよう！3",
+                                            "audio":  "Go to a library.",
+                                            "answer":  4,
+                                            "choicesText":  [
+                                                                "1: Write a story.",
+                                                                "2: Go to a bookstore.",
+                                                                "3: Cook dinner.",
+                                                                "4: Go to a library."
+                                                            ],
+                                            "translation":  "としょかんへ いく。",
+                                            "tip":  "もんだい文に ある this afternoon（きょうの ごご）と おなじ ひょうげんに ちゅうおうしよう。「としょかんへ いく」が 正解だよ。"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック53（やってみよう！）",
+                                             "file":  "./drill_audio/53_shougaku4q_lesson12_yattemiyou1.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック54（やってみよう！）",
+                                             "file":  "./drill_audio/54_shougaku4q_lesson12_yattemiyou2.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック55（やってみよう！）",
+                                             "file":  "./drill_audio/55_shougaku4q_lesson12_yattemiyou3.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック56（きいてみよう！）",
+                                             "file":  "./drill_audio/56_shougaku4q_lesson12_kiitemiyou.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p64_65",
+                      "title":  "P.64 LESSON 12 色々な会話表現を使ってみよう",
+                      "image":  "./drill_images/p64_65.jpg",
+                      "defaultRotate":  270,
+                      "questions":  [
+                                        {
+                                            "id":  "p64_q1",
+                                            "label":  "やってみよう！2",
+                                            "audio":  "Brian didn\u0027t buy a tennis racket because he had one at home.",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1: テニスラケットとタオル。",
+                                                                "2: タオルとテニスシューズ。",
+                                                                "3: テニスボールとタオル。",
+                                                                "4: テニスボールとテニスラケット。"
+                                                            ],
+                                            "translation":  "ブライアンは きょう、かいものに いきました。かれは テニスボールと タオルを かいました。かれは テニスラケットは かいませんでした。いえに あったからです。",
+                                            "tip":  "『bought some tennis balls and a towel』のぶんを さがそう！"
+                                        },
+                                        {
+                                            "id":  "p64_q2",
+                                            "label":  "やってみよう！3",
+                                            "labelShort":  "3",
+                                            "audio":  "Nancy and Tom like reading books. This afternoon, they\u0027ll go to a library and read books together. After that, they will have dinner at Nancy\u0027s house.",
+                                            "answer":  4,
+                                            "choicesText":  [
+                                                                "1: 物語を書く。",
+                                                                "2: 書店へ行く。",
+                                                                "3: 夕食を作る。",
+                                                                "4: 図書館へ行く。"
+                                                            ],
+                                            "translation":  "ナンシーとトムは ほんを よむのが すきです。きょうの ごご、かれらは としょかんへ いき、いっしょに ほんを よみます。そのあと、かれらは ナンシーの いえで ゆうはんを たべます。",
+                                            "tip":  "『they\u0027ll go to a library』のぶんを みつけよう！"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック53（やってみよう！）",
+                                             "file":  "./drill_audio/53_shougaku4q_lesson12_yattemiyou1.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック54（やってみよう！）",
+                                             "file":  "./drill_audio/54_shougaku4q_lesson12_yattemiyou2.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック55（やってみよう！）",
+                                             "file":  "./drill_audio/55_shougaku4q_lesson12_yattemiyou3.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック56（きいてみよう！）",
+                                             "file":  "./drill_audio/56_shougaku4q_lesson12_kiitemiyou.mp3"
+                                         }
+                                     ]
+                  },
+                  {
+                      "id":  "p68_69",
+                      "title":  "P.68〜69 訳・正しい文・放送文と解説",
+                      "image":  "./drill_images/p68_69.jpg",
+                      "defaultRotate":  270,
+                      "questions":  [
+                                        {
+                                            "id":  "p68_69_q1",
+                                            "label":  "やってみよう！1 LESSON 1",
+                                            "audio":  "They were very busy last week.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: were",
+                                                                "2: was",
+                                                                "3: are",
+                                                                "4: is"
+                                                            ],
+                                            "translation":  "かれらは きょ週（しゅう） とても いそがしかったです。",
+                                            "tip":  "主語（しゅご）が「They（かれらは）」で、きょ週（しゅう）のことだから『were』をえらぶよ！"
+                                        },
+                                        {
+                                            "id":  "p68_69_q2",
+                                            "label":  "やってみよう！1 LESSON 2",
+                                            "audio":  "Was your mother tired yesterday?",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: Was",
+                                                                "2: Were",
+                                                                "3: Is",
+                                                                "4: Are"
+                                                            ],
+                                            "translation":  "あなたの おかあさんは きのう つかれていましたか。",
+                                            "tip":  "おおかあさん（ひとり）のきのうのことにちゅうもく！『Was』からはじめるよ！"
+                                        },
+                                        {
+                                            "id":  "p68_69_q3",
+                                            "label":  "やってみよう！2 LESSON 2",
+                                            "audio":  "No, they weren\u0027t.",
+                                            "answer":  3,
+                                            "choicesText":  [
+                                                                "1: weren\u0027t",
+                                                                "2: wasn\u0027t",
+                                                                "3: weren\u0027t",
+                                                                "4: weren\u0027t"
+                                                            ],
+                                            "translation":  "いいえ、つかれていませんでした。",
+                                            "tip":  "「They」できかれたら「they」でこたえるよ。wereの「ちがうよ」だから『weren\u0027t』！"
+                                        },
+                                        {
+                                            "id":  "p68_69_q4",
+                                            "label":  "やってみよう！1 LESSON 3",
+                                            "audio":  "I didn\u0027t swim.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: swim",
+                                                                "2: swam",
+                                                                "3: swimming",
+                                                                "4: swims"
+                                                            ],
+                                            "translation":  "わたしは およぎませんでした。",
+                                            "tip":  "『didn\u0027t』のあとには、もとの かたちのうごきことば（swim）をいれるよ！"
+                                        },
+                                        {
+                                            "id":  "p68_69_q5",
+                                            "label":  "やってみよう！1 LESSON 4",
+                                            "audio":  "Did Mary come to school?",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: come",
+                                                                "2: came",
+                                                                "3: coming",
+                                                                "4: comes"
+                                                            ],
+                                            "translation":  "メアリーは がっこうに 来（き）ましたか。",
+                                            "tip":  "『Did』からはじまるしつもんのときは、うごきことばをもとの かたち（come）にするよ！"
+                                        }
+                                    ],
+                      "audioFiles":  [
+
+                                     ]
+                  },
+                  {
+                      "id":  "p70_71",
+                      "title":  "P.70〜71 LESSON 5〜6",
+                      "image":  "./drill_images/p70_71.jpg",
+                      "defaultRotate":  90,
+                      "questions":  [
+                                        {
+                                            "id":  "p70_71_q1",
+                                            "label":  "やってみよう！1",
+                                            "audio":  "I am going to clean my room next Saturday.",
+                                            "answer":  1,
+                                            "choicesText":  [
+                                                                "1: am going to clean",
+                                                                "2: went",
+                                                                "3: go",
+                                                                "4: clean"
+                                                            ],
+                                            "translation":  "わたしは つぎの ど曜日に、自分の部屋をそうじする予定です。",
+                                            "tip":  "「つぎの土曜日」だから、これからの予定を表す「am going to」の形をつかうよ！"
+                                        },
+                                        {
+                                            "id":  "p70_71_q2",
+                                            "label":  "やってみよう！2",
+                                            "audio":  "Emma began to practice the drums last month.",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: practice",
+                                                                "2: to practice",
+                                                                "3: practicing",
+                                                                "4: practiced"
+                                                            ],
+                                            "translation":  "エマは 先月のせんでん…先月、ドラムのれんしゅうを始めました。",
+                                            "tip":  "「〜し始めた」と言いたいときは、「begin」のあとに「to + 動きの言葉」をつかうよ！"
+                                        },
+                                        {
+                                            "id":  "p70_71_q3",
+                                            "label":  "やってみよう！3",
+                                            "audio":  "Where does he enjoy playing the guitar now?",
+                                            "answer":  2,
+                                            "choicesText":  [
+                                                                "1: With my grandfather.",
+                                                                "2: At the park.",
+                                                                "3: At 7 o\u0027clock.",
+                                                                "4: Father."
+                                                            ],
+                                            "translation":  "☆：どうして君のお兄さん（弟さん）は家でギターをひかないの？\n★：ううん、おねは母さんの音が好きではないの？\n☆：彼はどこでギターをひくのを楽しんでいるの？\n★：公園で。",
+                                            "tip":  "どこで楽しんでいるかをきいているので、場所をこたえるよ！"
+                                        }
+                                    ],
+                      "audioFiles":  [
+                                         {
+                                             "label":  "🔊 トラック30（れいぶん）",
+                                             "file":  "./drill_audio/30_shougaku4q_lesson5_rei.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック31（やってみよう！）",
+                                             "file":  "./drill_audio/31_shougaku4q_lesson5_yattemiyou1_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック32（やってみよう！）",
+                                             "file":  "./drill_audio/32_shougaku4q_lesson5_yattemiyou2_jumbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック33（やってみよう！）",
+                                             "file":  "./drill_audio/33_shougaku4q_lesson5_yattemiyou3_jubbi.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック34（やってみよう！）",
+                                             "file":  "./drill_audio/34_shougaku4q_lesson5_yattemiyou3_iza.mp3"
+                                         },
+                                         {
+                                             "label":  "🔊 トラック35（きいてみよう！）",
+                                             "file":  "./drill_audio/35_shougaku4q_lesson5_kiitemiyou.mp3"
+                                         }
+                                     ]
+                  }
+              ],
+    "Count":  23
+}
