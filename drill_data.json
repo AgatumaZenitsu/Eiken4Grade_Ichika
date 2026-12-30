@@ -238,111 +238,151 @@
                        ]
     },
     {
-    "id": "p22_25_lesson2",
-    "title": "P.22〜25 LESSON 2「〜だった？」「〜じゃなかった」という表現",
-    "image": "./drill_images/p22_23.jpg",
-    "defaultRotate": 0,
-    "audioFiles": [
-      {
-        "label": "🔊 LESSON 2_例文",
-        "file": "./drill_audio/8_shougaku4q_lesson2_rei.mp3"
-      },
-      {
-        "label": "🔊 LESSON 2_やってみよう！1_準備運動",
-        "file": "./drill_audio/9_shougaku4q_lesson2_yattemiyou1_jumbi.mp3"
-      },
-      {
-        "label": "🔊 LESSON 2_やってみよう！2_準備運動",
-        "file": "./drill_audio/10_shougaku4q_lesson2_yattemiyou2_jumbi.mp3"
-      },
-      {
-        "label": "🔊 LESSON 2_やってみよう！3_準備運動",
-        "file": "./drill_audio/11_shougaku4q_lesson2_yattemiyou3_jumbi.mp3"
-      },
-      {
-        "label": "🔊 LESSON 2_やってみよう！3_いざ本番",
-        "file": "./drill_audio/12_shougaku4q_lesson2_yattemiyou3_iza.mp3"
-      },
-      {
-        "label": "🔊 LESSON 2_聞いてみよう！繰り返してみよう！",
-        "file": "./drill_audio/13_shougaku4q_lesson2_kiitemiyou.mp3"
-      }
-    ],
-    "questions": [
-      {
-        "id": "lesson2_q1",
-        "label": "やってみよう！1【準備運動】",
-        "audio": "How was the new comic book? It was interesting!",
-        "answer": 3,
-        "choicesText": ["1: were", "2: are", "3: was", "4: am"],
-        "translation": "あたらしい マンガぼんは、どうだった？ おもしろかったよ！",
-        "tip": "「おもしろかったよ（was）」と きのうのおはなしで こたえているね！「1さつのほん」だから『was』を えらぶよ！"
-      },
-      {
-        "id": "lesson2_q2",
-        "label": "やってみよう！1【いざ本番】",
-        "audio": "Where were you yesterday? I was at the library.",
-        "answer": 2,
-        "choicesText": ["1: are", "2: were", "3: am", "4: was"],
-        "translation": "きのう、あなたは どこに いましたか？ としょかんに いました。",
-        "tip": "「yesterday（きのう）」だから きのうタイムマシン！『you』の ときの ペアは『were』だよ！"
-      },
-      {
-        "id": "lesson2_q3",
-        "label": "やってみよう！2【準備運動】",
-        "audio": "Were they champions last year?",
-        "answer": 1,
-        "choicesText": ["1: 2-4", "2: 4-2", "3: 3-5", "4: 2-1"],
-        "translation": "かれらは さくねん、チャンピオンでしたか？",
-        "tip": "しつもんのときは『Were』が さいしょ！ただしいじゅんばんは『Were they champions last year?』だから、2ばんめは②they、4ばんめは④champions だよ！"
-      },
-      {
-        "id": "lesson2_q4",
-        "label": "やってみよう！2【いざ本番】",
-        "audio": "Was your mother tired yesterday?",
-        "answer": 3,
-        "choicesText": ["1: 1-2", "2: 5-3", "3: 3-4", "4: 4-5"],
-        "translation": "あなたの おかあさんは きのう、つかれていましたか？",
-        "tip": "「あなたの おかあさん（1人）」への しつもんだから『Was』が さいしょ！『Was your mother tired yesterday?』になるよ！"
-      },
-      {
-        "id": "lesson2_q5",
-        "label": "やってみよう！3【準備運動】",
-        "audio": "Were you at the bookstore yesterday? No, I wasn't.",
-        "answer": 1,
-        "choicesText": ["1: No, I wasn't.", "2: No, I'm not.", "3: No, I can't.", "4: -"],
-        "translation": "きのう、あなたは ほんやに いましたか？ いいえ、いませんでした。",
-        "tip": "『Were you ...?』と きのうのことを きかれたら、『Yes, I was.』か『No, I wasn't.』で こたえるのが まほうのルール！"
-      },
-      {
-        "id": "lesson2_q6",
-        "label": "やってみよう！3【いざ本番】",
-        "audio": "Listening Question (MP3 Track 12)",
-        "answer": 2,
-        "choicesText": ["1: 1", "2: 2", "3: 3", "4: -"],
-        "translation": "（おんせい トラック12を きいて こたえよう！）",
-        "tip": "しゃしんの したがわにある MP3トラック12を さいせいして、1〜3の なかから ぴったりの へんじを えらんでね！"
-      },
-      {
-        "id": "lesson2_q7",
-        "label": "おまけ問題 ①",
-        "audio": "Tom wasn't sleepy.",
-        "answer": 1,
-        "choicesText": ["1: wasn't", "2: weren't", "3: -", "4: -"],
-        "translation": "トムは ねむくありませんでした。",
-        "tip": "トムは「1人」だから『wasn't（was not）』を えらぶよ！"
-      },
-      {
-        "id": "lesson2_q8",
-        "label": "おまけ問題 ②",
-        "audio": "Were you sick?",
-        "answer": 2,
-        "choicesText": ["1: Was", "2: Were", "3: -", "4: -"],
-        "translation": "あなたは ぐあいが わるかったのですか？",
-        "tip": "『you』と ペアに なるのは『Were』だよ！『Were you ...?』で おぼえよう！"
-      }
-    ]
-  },
+        "id":  "p22_25_lesson2",
+        "title":  "P.22〜25 LESSON 2「〜だった？」「〜じゃなかった」という表現",
+        "image":  "./drill_images/p22_23.jpg",
+        "defaultRotate":  0,
+        "audioFiles":  [
+                           {
+                               "label":  "🔊 LESSON 2_例文",
+                               "file":  "./drill_audio/8_shougaku4q_lesson2_rei.mp3"
+                           },
+                           {
+                               "label":  "🔊 LESSON 2_やってみよう！1_準備運動",
+                               "file":  "./drill_audio/9_shougaku4q_lesson2_yattemiyou1_jumbi.mp3"
+                           },
+                           {
+                               "label":  "🔊 LESSON 2_やってみよう！2_準備運動",
+                               "file":  "./drill_audio/10_shougaku4q_lesson2_yattemiyou2_jumbi.mp3"
+                           },
+                           {
+                               "label":  "🔊 LESSON 2_やってみよう！3_準備運動",
+                               "file":  "./drill_audio/11_shougaku4q_lesson2_yattemiyou3_jumbi.mp3"
+                           },
+                           {
+                               "label":  "🔊 LESSON 2_やってみよう！3_いざ本番",
+                               "file":  "./drill_audio/12_shougaku4q_lesson2_yattemiyou3_iza.mp3"
+                           },
+                           {
+                               "label":  "🔊 LESSON 2_聞いてみよう！繰り返してみよう！",
+                               "file":  "./drill_audio/13_shougaku4q_lesson2_kiitemiyou.mp3"
+                           }
+                       ],
+        "questions":  [
+                          {
+                              "id":  "lesson2_q1",
+                              "label":  "やってみよう！1【準備運動】",
+                              "audio":  "How was the new comic book? It was interesting!",
+                              "answer":  3,
+                              "choicesText":  [
+                                                  "1: were",
+                                                  "2: are",
+                                                  "3: was",
+                                                  "4: am"
+                                              ],
+                              "translation":  "あたらしい マンガぼんは、どうだった？ おもしろかったよ！",
+                              "tip":  "「おもしろかったよ（was）」と きのうのおはなしで こたえているね！「1さつのほん」だから『was』を えらぶよ！"
+                          },
+                          {
+                              "id":  "lesson2_q2",
+                              "label":  "やってみよう！1【いざ本番】",
+                              "audio":  "Where were you yesterday? I was at the library.",
+                              "answer":  2,
+                              "choicesText":  [
+                                                  "1: are",
+                                                  "2: were",
+                                                  "3: am",
+                                                  "4: was"
+                                              ],
+                              "translation":  "きのう、あなたは どこに いましたか？ としょかんに いました。",
+                              "tip":  "「yesterday（きのう）」だから きのうタイムマシン！『you』の ときの ペアは『were』だよ！"
+                          },
+                          {
+                              "id":  "lesson2_q3",
+                              "label":  "やってみよう！2【準備運動】",
+                              "audio":  "Were they champions last year?",
+                              "answer":  1,
+                              "choicesText":  [
+                                                  "1: 2-4",
+                                                  "2: 4-2",
+                                                  "3: 3-5",
+                                                  "4: 2-1"
+                                              ],
+                              "translation":  "かれらは さくねん、チャンピオンでしたか？",
+                              "tip":  "しつもんのときは『Were』が さいしょ！ただしいじゅんばんは『Were they champions last year?』だから、2ばんめは②they、4ばんめは④champions だよ！"
+                          },
+                          {
+                              "id":  "lesson2_q4",
+                              "label":  "やってみよう！2【いざ本番】",
+                              "audio":  "Was your mother tired yesterday?",
+                              "answer":  3,
+                              "choicesText":  [
+                                                  "1: 1-2",
+                                                  "2: 5-3",
+                                                  "3: 3-4",
+                                                  "4: 4-5"
+                                              ],
+                              "translation":  "あなたの おかあさんは きのう、つかれていましたか？",
+                              "tip":  "「あなたの おかあさん（1人）」への しつもんだから『Was』が さいしょ！『Was your mother tired yesterday?』になるよ！"
+                          },
+                          {
+                              "id":  "lesson2_q5",
+                              "label":  "やってみよう！3【準備運動】",
+                              "audio":  "Were you at the bookstore yesterday? No, I wasn\u0027t.",
+                              "answer":  1,
+                              "choicesText":  [
+                                                  "1: No, I wasn\u0027t.",
+                                                  "2: No, I\u0027m not.",
+                                                  "3: No, I can\u0027t.",
+                                                  "4: -"
+                                              ],
+                              "translation":  "きのう、あなたは ほんやに いましたか？ いいえ、いませんでした。",
+                              "tip":  "『Were you ...?』と きのうのことを きかれたら、『Yes, I was.』か『No, I wasn\u0027t.』で こたえるのが まほうのルール！"
+                          },
+                          {
+                              "id":  "lesson2_q6",
+                              "label":  "やってみよう！3【いざ本番】",
+                              "audio":  "Listening Question (MP3 Track 12)",
+                              "answer":  2,
+                              "choicesText":  [
+                                                  "1: 1",
+                                                  "2: 2",
+                                                  "3: 3",
+                                                  "4: -"
+                                              ],
+                              "translation":  "（おんせい トラック12を きいて こたえよう！）",
+                              "tip":  "しゃしんの したがわにある MP3トラック12を さいせいして、1〜3の なかから ぴったりの へんじを えらんでね！"
+                          },
+                          {
+                              "id":  "lesson2_q7",
+                              "label":  "おまけ問題 ①",
+                              "audio":  "Tom wasn\u0027t sleepy.",
+                              "answer":  1,
+                              "choicesText":  [
+                                                  "1: wasn\u0027t",
+                                                  "2: weren\u0027t",
+                                                  "3: -",
+                                                  "4: -"
+                                              ],
+                              "translation":  "トムは ねむくありませんでした。",
+                              "tip":  "トムは「1人」だから『wasn\u0027t（was not）』を えらぶよ！"
+                          },
+                          {
+                              "id":  "lesson2_q8",
+                              "label":  "おまけ問題 ②",
+                              "audio":  "Were you sick?",
+                              "answer":  2,
+                              "choicesText":  [
+                                                  "1: Was",
+                                                  "2: Were",
+                                                  "3: -",
+                                                  "4: -"
+                                              ],
+                              "translation":  "あなたは ぐあいが わるかったのですか？",
+                              "tip":  "『you』と ペアに なるのは『Were』だよ！『Were you ...?』で おぼえよう！"
+                          }
+                      ]
+    },
     {
         "id":  "p26_27",
         "title":  "P.26〜27 LESSON 3 「した」という表現",
@@ -1619,76 +1659,7 @@
         "image":  "./drill_images/p68_69.jpg",
         "defaultRotate":  270,
         "questions":  [
-                          {
-                              "id":  "p68_69_q1",
-                              "label":  "やってみよう！1 LESSON 1",
-                              "audio":  "They were very busy last week.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: were",
-                                                  "2: was",
-                                                  "3: are",
-                                                  "4: is"
-                                              ],
-                              "translation":  "かれらは きょ週（しゅう） とても いそがしかったです。",
-                              "tip":  "主語（しゅご）が「They（かれらは）」で、きょ週（しゅう）のことだから『were』をえらぶよ！"
-                          },
-                          {
-                              "id":  "p68_69_q2",
-                              "label":  "やってみよう！1 LESSON 2",
-                              "audio":  "Was your mother tired yesterday?",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: Was",
-                                                  "2: Were",
-                                                  "3: Is",
-                                                  "4: Are"
-                                              ],
-                              "translation":  "あなたの おかあさんは きのう つかれていましたか。",
-                              "tip":  "おおかあさん（ひとり）のきのうのことにちゅうもく！『Was』からはじめるよ！"
-                          },
-                          {
-                              "id":  "p68_69_q3",
-                              "label":  "やってみよう！2 LESSON 2",
-                              "audio":  "No, they weren\u0027t.",
-                              "answer":  3,
-                              "choicesText":  [
-                                                  "1: weren\u0027t",
-                                                  "2: wasn\u0027t",
-                                                  "3: weren\u0027t",
-                                                  "4: weren\u0027t"
-                                              ],
-                              "translation":  "いいえ、つかれていませんでした。",
-                              "tip":  "「They」できかれたら「they」でこたえるよ。wereの「ちがうよ」だから『weren\u0027t』！"
-                          },
-                          {
-                              "id":  "p68_69_q4",
-                              "label":  "やってみよう！1 LESSON 3",
-                              "audio":  "I didn\u0027t swim.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: swim",
-                                                  "2: swam",
-                                                  "3: swimming",
-                                                  "4: swims"
-                                              ],
-                              "translation":  "わたしは およぎませんでした。",
-                              "tip":  "『didn\u0027t』のあとには、もとの かたちのうごきことば（swim）をいれるよ！"
-                          },
-                          {
-                              "id":  "p68_69_q5",
-                              "label":  "やってみよう！1 LESSON 4",
-                              "audio":  "Did Mary come to school?",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: come",
-                                                  "2: came",
-                                                  "3: coming",
-                                                  "4: comes"
-                                              ],
-                              "translation":  "メアリーは がっこうに 来（き）ましたか。",
-                              "tip":  "『Did』からはじまるしつもんのときは、うごきことばをもとの かたち（come）にするよ！"
-                          }
+
                       ],
         "audioFiles":  [
 
@@ -1700,48 +1671,7 @@
         "image":  "./drill_images/p70_71.jpg",
         "defaultRotate":  90,
         "questions":  [
-                          {
-                              "id":  "p70_71_q1",
-                              "label":  "やってみよう！1",
-                              "audio":  "I am going to clean my room next Saturday.",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: am going to clean",
-                                                  "2: went",
-                                                  "3: go",
-                                                  "4: clean"
-                                              ],
-                              "translation":  "わたしは つぎの ど曜日に、自分の部屋をそうじする予定です。",
-                              "tip":  "「つぎの土曜日」だから、これからの予定を表す「am going to」の形をつかうよ！"
-                          },
-                          {
-                              "id":  "p70_71_q2",
-                              "label":  "やってみよう！2",
-                              "audio":  "Emma began to practice the drums last month.",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: practice",
-                                                  "2: to practice",
-                                                  "3: practicing",
-                                                  "4: practiced"
-                                              ],
-                              "translation":  "エマは 先月のせんでん…先月、ドラムのれんしゅうを始めました。",
-                              "tip":  "「〜し始めた」と言いたいときは、「begin」のあとに「to + 動きの言葉」をつかうよ！"
-                          },
-                          {
-                              "id":  "p70_71_q3",
-                              "label":  "やってみよう！3",
-                              "audio":  "Where does he enjoy playing the guitar now?",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: With my grandfather.",
-                                                  "2: At the park.",
-                                                  "3: At 7 o\u0027clock.",
-                                                  "4: Father."
-                                              ],
-                              "translation":  "☆：どうして君のお兄さん（弟さん）は家でギターをひかないの？\n★：ううん、おねは母さんの音が好きではないの？\n☆：彼はどこでギターをひくのを楽しんでいるの？\n★：公園で。",
-                              "tip":  "どこで楽しんでいるかをきいているので、場所をこたえるよ！"
-                          }
+
                       ],
         "audioFiles":  [
                            {
