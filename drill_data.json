@@ -585,7 +585,7 @@
                               "id":  "p36_37_q1",
                               "label":  "やってみよう！1【準備運動】",
                               "audio":  "I will help you!",
-                              "answer":  2,
+                              "answer":  1,
                               "choicesText":  [
                                                   "1: I want a book.",
                                                   "2: I will help you tomorrow.",
@@ -599,7 +599,7 @@
                               "id":  "p36_37_q2",
                               "label":  "やってみよう！1【いざ本番】",
                               "audio":  "Susan is going to leave Japan for China tomorrow.",
-                              "answer":  1,
+                              "answer":  4,
                               "choicesText":  [
                                                   "1: is going to",
                                                   "2: am going to",
@@ -613,7 +613,7 @@
                               "id":  "p36_37_q4",
                               "label":  "やってみよう！2【準備運動】",
                               "audio":  "Boy: I have to take a bus today. When will the next bus come? / Girl: Wait a minute! I will check.",
-                              "answer":  1,
+                              "answer":  2,
                               "choicesText":  [
                                                   "1: I will check.",
                                                   "2: I hope so.",
@@ -657,20 +657,19 @@
         "id":  "p38_39",
         "title":  "P.38〜39 LESSON 5「〜する予定」「〜するつもり」②",
         "image":  "./drill_images/p38_39.jpg",
-        "defaultRotate":  90,
         "questions":  [
                           {
                               "id":  "p38_39_q1",
                               "label":  "やってみよう！3【準備運動】",
-                              "audio":  "Do you want to play baseball tomorrow?",
+                              "audio":  "Can you bring something? I will bring my ball.",
                               "answer":  2,
                               "choicesText":  [
                                                   "1: It\u0027s a nice day.",
-                                                  "2: Yeah, Let\u0027s meet at the park at 10:00.",
+                                                  "2: I will bring my ball.",
                                                   "3: I will have ice cream."
                                               ],
-                              "translation":  "あした、やきゅうをしない？",
-                              "tip":  "「いっしょにやろう！」とさそわれているから、「うん、10じにこうえんであおう！」とへんじしよう。"
+                              "translation":  "なにか もってこられる？ わたしは ボールを もって いくわ。",
+                              "tip":  "「バットを もっていくよ。なにか もってこられる？（bring）」と きかれたから、「ボールを もっていくわ（I will bring my ball.）」の 2 が せいかい！"
                           },
                           {
                               "id":  "p38_39_q2",
@@ -678,50 +677,15 @@
                               "audio":  "What will you buy for her? I will buy flowers.",
                               "answer":  3,
                               "choicesText":  [
-                                                  "1: あしたのいい日ね。",
-                                                  "2: 私はボールを持って行くわ。",
-                                                  "3: 私はアイスクリームを食べるわ。"
+                                                  "1: That\u0027s not good.",
+                                                  "2: I will go to school.",
+                                                  "3: I will buy flowers."
                                               ],
-                              "translation":  "はなを かう つもりだよ。",
-                              "tip":  "「なにを かう つもりなの？（What will you buy?）」と きかれたから、「はなを かう つもりだよ（3）」が せいかい！"
-                          },
-                          {
-                              "id":  "p38_39_q3",
-                              "label":  "おまけ問題 どっちを選ぶ？ 1",
-                              "audio":  "Are you going to play soccer?",
-                              "answer":  1,
-                              "choicesText":  [
-                                                  "1: Yes. / No.",
-                                                  "2: Yes, I am. / No, I\u0027m not."
-                                              ],
-                              "translation":  "あなたは サッカーをするよていですか。",
-                              "tip":  "「Are you 〜?」できかれたときは、「Yes, I am.」や「No, I\u0027m not.」でこたえるんだよ！"
-                          },
-                          {
-                              "id":  "p38_39_q4",
-                              "label":  "おまけ問題 どっちを選ぶ？ 2",
-                              "audio":  "Are you going to read books?",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: Yes. / No.",
-                                                  "2: Yes, I am. / No, I\u0027m not."
-                                              ],
-                              "translation":  "あなたは ほんをよむよていですか。",
-                              "tip":  "こちらも「Are you 〜?」できかれているから、「Yes, I am.」か「No, I\u0027m not.」をえらぼう！"
-                          },
-                          {
-                              "id":  "p38_39_q5",
-                              "label":  "おまけ問題 どっちを選ぶ？ 3",
-                              "audio":  "Are you going to sleep all day?",
-                              "answer":  2,
-                              "choicesText":  [
-                                                  "1: Yes. / No.",
-                                                  "2: Yes, I am. / No, I\u0027m not."
-                                              ],
-                              "translation":  "あなたは いちにちじゅうねるよていですか。",
-                              "tip":  "一日中ねるなんてびっくりだね！こたえ方はほかの問題といっしょだよ。"
+                              "translation":  "おかあさんに なにを かう つもりなの？ はなを かう つもりだよ。",
+                              "tip":  "「What will you buy（なにを かう つもり？）」と きかれたから、「はなを かう つもりだよ（I will buy flowers.）」の 3 が せいかい！"
                           }
                       ],
+        "defaultRotate":  90,
         "audioFiles":  [
                            {
                                "label":  "🔊 LESSON 5_やってみよう！3_準備運動",
@@ -942,28 +906,27 @@
                        ]
     },
     {
-        "id":  "p47_46",
-        "title":  "P.46〜47 LESSON 7 掲示板の情報を取り取る",
+        "id":  "p46_47",
+        "title":  "P.46〜47 LESSON 7「掲示板の情報を読み取る」①",
         "image":  "./drill_images/p47_46.jpg",
-        "defaultRotate":  90,
         "questions":  [
                           {
                               "id":  "p46_47_q1",
-                              "label":  "やってみよう！ 3 1",
+                              "label":  "やってみよう！3【いざ本番】 (1)",
                               "audio":  "What time will the party start? 4 p.m.",
-                              "answer":  1,
+                              "answer":  2,
                               "choicesText":  [
-                                                  "1: 4 p.m.",
+                                                  "1: 2 p.m.",
                                                   "2: 4 p.m.",
                                                   "3: 5 p.m.",
                                                   "4: 6 p.m."
                                               ],
-                              "translation":  "パーティーは なんじに はじまりますか。ごご4じです。",
-                              "tip":  "ポスターの「Time: 4 p.m.」をさがそう！"
+                              "translation":  "パーティーは なんじに はじまりますか？ ごご 4じ。",
+                              "tip":  "「What time（なんじ）」の たからさがし！けいじばんの『Time : 4 p.m.』を みつけたら 2 が せいかい！（6 p.m. は おわる じかんだよ）"
                           },
                           {
-                              "id":  "p47_q2",
-                              "label":  "やってみよう！ 3 2",
+                              "id":  "p46_47_q2",
+                              "label":  "やってみよう！3【いざ本番】 (2)",
                               "audio":  "When is the sandwich party? Next Tuesday.",
                               "answer":  4,
                               "choicesText":  [
@@ -972,27 +935,25 @@
                                                   "3: Next Friday.",
                                                   "4: Next Tuesday."
                                               ],
-                              "translation":  "サンドイッチパーティーは いつですか。つぎの かようびです。",
-                              "tip":  "ポスターの「Date: Next Tuesday」をさがそう！"
+                              "translation":  "サンドイッチ・パーティーは いつですか？ つぎの かようび。",
+                              "tip":  "「When（いつ）」の たからさがし！けいじばんの『Date : Next Tuesday』を みつけたら 4 が せいかい！"
                           }
                       ],
-        "audioFiles":  [
-                           {
-                               "label":  "🔊 LESSON 7_やってみよう！1",
-                               "file":  "./drill_audio/44_shougaku4q_lesson7_yattemiyou1.mp3"
-                           }
-                       ]
+        "defaultRotate":  90,
+        "audioFiles":  {
+                           "label":  "🔊 LESSON 7_やってみよう！1",
+                           "file":  "./drill_audio/44_shougaku4q_lesson7_yattemiyou1.mp3"
+                       }
     },
     {
         "id":  "p48_49",
-        "title":  "P.48〜49 LESSON 8 Eメールの文章を読む",
+        "title":  "P.48〜49 LESSON 7②／LESSON 8「Eメールや手紙の文章を読む」①",
         "image":  "./drill_images/p48_49.jpg",
-        "defaultRotate":  270,
         "questions":  [
                           {
                               "id":  "p48_49_q3",
-                              "label":  "3",
-                              "audio":  "In the cooking room.",
+                              "label":  "やってみよう！3【いざ本番】 (3)",
+                              "audio":  "Where will the Cooking Club have a party? In the cooking room.",
                               "answer":  4,
                               "choicesText":  [
                                                   "1: In the gym.",
@@ -1000,13 +961,13 @@
                                                   "3: In the science room.",
                                                   "4: In the cooking room."
                                               ],
-                              "translation":  "ちょうりしつで。",
-                              "tip":  "「どこで」を きくときは「Where（ホエア）」で はじまるよ。ほんぶんから ばしょを さがそう。"
+                              "translation":  "りょうりクラブは どこで パーティーを ひらきますか？ ちょうりしつで。",
+                              "tip":  "「Where（どこ）」の たからさがし！1ぎょうめの『in the cooking room』を みつけたら 4 が せいかい！"
                           },
                           {
                               "id":  "p48_49_q4",
-                              "label":  "4",
-                              "audio":  "Drinks.",
+                              "label":  "やってみよう！3【いざ本番】 (4)",
+                              "audio":  "What should people bring to the party? Drinks.",
                               "answer":  4,
                               "choicesText":  [
                                                   "1: Money.",
@@ -1014,25 +975,30 @@
                                                   "3: Snacks.",
                                                   "4: Drinks."
                                               ],
-                              "translation":  "のみもの。",
-                              "tip":  "「なにを もっていく？」という しつもんだよ。ほんぶんの「のみものを もってきてください」を よく よもう。"
+                              "translation":  "パーティーに なにを もってくるべき ですか？ のみもの。",
+                              "tip":  "「bring（もってくる）」を たからさがし！『Bring your own drinks.』と かいてあるから 4 が せいかい！"
                           },
                           {
                               "id":  "p48_49_q5",
-                              "label":  "5",
-                              "audio":  "Cook dinner.",
-                              "answer":  4,
+                              "label":  "やってみよう！3【いざ本番】 (5)",
+                              "audio":  "What will the people do after they eat sandwiches? Play table tennis.",
+                              "answer":  1,
                               "choicesText":  [
                                                   "1: Play table tennis.",
                                                   "2: Play with dogs.",
                                                   "3: Have some drinks.",
                                                   "4: Cook dinner."
                                               ],
-                              "translation":  "ゆうごはんを つくる。",
-                              "tip":  "「あとで なにする？」という しつもんだよ。パーティーのあとの ことは ほんぶんの どこに かいてあるかな？"
+                              "translation":  "サンドイッチを たべた あと、なにを しますか？ たっきゅうを する。",
+                              "tip":  "「eat sandwiches」を たからさがし！『After we eat sandwiches, we will play table tennis.』だから 1 が せいかい！"
                           }
                       ],
+        "defaultRotate":  270,
         "audioFiles":  [
+                           {
+                               "label":  "🔊 LESSON 7_やってみよう！1",
+                               "file":  "./drill_audio/44_shougaku4q_lesson7_yattemiyou1.mp3"
+                           },
                            {
                                "label":  "🔊 LESSON 8_やってみよう！1",
                                "file":  "./drill_audio/45_shougaku4q_lesson8_yattemiyou1.mp3"
@@ -1041,28 +1007,27 @@
     },
     {
         "id":  "p50_51",
-        "title":  "P.50〜51 LESSON 7 やってみよう！3",
+        "title":  "P.50〜51 LESSON 8「Eメールや手紙の文章を読む」②",
         "image":  "./drill_images/p50_51.jpg",
-        "defaultRotate":  270,
         "questions":  [
                           {
                               "id":  "p50_51_q1",
-                              "label":  "やってみよう！3 1",
-                              "audio":  "Who will go to the tennis camp?",
-                              "answer":  1,
+                              "label":  "やってみよう！3【いざ本番】 (1)",
+                              "audio":  "Who will go to the tennis camp? Mike.",
+                              "answer":  4,
                               "choicesText":  [
                                                   "1: Hiroshi.",
                                                   "2: Mike\u0027s brother.",
                                                   "3: Hiroshi\u0027s brother.",
                                                   "4: Mike."
                                               ],
-                              "translation":  "だれが テニスキャンプに いきますか？",
-                              "tip":  "メールのなかの「おとうと（brother）とテニスのしあいに行く」をよんでみよう！ヒロシがいくよ！"
+                              "translation":  "だれが テニスがっしゅくに いきますか？ マイク。",
+                              "tip":  "「Who（だれ）」の たからさがし！『I will go to a tennis camp』と かいたのは Aのメールの さしだしにん（From: Mike）だから 4 が せいかい！"
                           },
                           {
                               "id":  "p50_51_q2",
-                              "label":  "やってみよう！3 2",
-                              "audio":  "When is the tennis camp?",
+                              "label":  "やってみよう！3【いざ本番】 (2)",
+                              "audio":  "When is the tennis camp? This weekend.",
                               "answer":  2,
                               "choicesText":  [
                                                   "1: Tomorrow.",
@@ -1070,13 +1035,13 @@
                                                   "3: Next month.",
                                                   "4: Next year."
                                               ],
-                              "translation":  "テニスキャンプは いつですか？",
-                              "tip":  "「今週末（This weekend）」にテニス合宿に行くよ！というぶんをさがそう！"
+                              "translation":  "テニスがっしゅくは いつですか？ こんしゅうまつ。",
+                              "tip":  "「When（いつ）」と「tennis camp」を たからさがし！『tennis camp for beginners this weekend』だから 2 が せいかい！"
                           },
                           {
                               "id":  "p50_51_q3",
-                              "label":  "やってみよう！3 3",
-                              "audio":  "What sport does Hiroshi play every day?",
+                              "label":  "やってみよう！3【いざ本番】 (3)",
+                              "audio":  "What sport does Hiroshi play every day? Table tennis.",
                               "answer":  4,
                               "choicesText":  [
                                                   "1: Basketball.",
@@ -1084,52 +1049,51 @@
                                                   "3: Tennis.",
                                                   "4: Table tennis."
                                               ],
-                              "translation":  "ヒロシは まいにち なすスポーツを しますか？",
-                              "tip":  "ちかごろは「卓球（Table tennis）」をまいにちやっているよ！"
+                              "translation":  "ヒロシは まいにち なんの スポーツを しますか？ たっきゅう。",
+                              "tip":  "「every day（まいにち）」を たからさがし！Bのメールに『I play table tennis with my brother every day.』とあるから 4 が せいかい！"
                           },
                           {
                               "id":  "p50_51_q4",
-                              "label":  "やってみよう！3 4",
-                              "audio":  "How will Mike get Hiroshi\u0027s racket?",
-                              "answer":  3,
+                              "label":  "やってみよう！3【いざ本番】 (4)",
+                              "audio":  "How will Mike get Hiroshi\u0027s racket? Hiroshi will bring it to school.",
+                              "answer":  4,
                               "choicesText":  [
                                                   "1: Mike will buy a new racket.",
                                                   "2: Mike will go to Hiroshi\u0027s house.",
                                                   "3: Hiroshi will send it to Mike\u0027s home.",
                                                   "4: Hiroshi will bring it to school."
                                               ],
-                              "translation":  "マイクは どうやって ヒロシのラケットを もらいますか？",
-                              "tip":  "「あした、学校にぼくのテニスラケットを持って行くね」ってヒロシが言っているよ！"
+                              "translation":  "マイクは どうやって ヒロシの ラケットを うけとりますか？ ヒロシが がっこうへ もってくる。",
+                              "tip":  "Bのメールの さいごを チェック！『I will bring my tennis racket to school tomorrow.』とあるから 4 が せいかい！"
                           }
                       ],
-        "audioFiles":  [
-                           {
-                               "label":  "🔊 LESSON 7_やってみよう！1",
-                               "file":  "./drill_audio/44_shougaku4q_lesson7_yattemiyou1.mp3"
-                           }
-                       ]
+        "defaultRotate":  270,
+        "audioFiles":  {
+                           "label":  "🔊 LESSON 8_やってみよう！1",
+                           "file":  "./drill_audio/45_shougaku4q_lesson8_yattemiyou1.mp3"
+                       }
     },
     {
         "id":  "p52_53",
-        "title":  "P.52〜53 LESSON 9 ながめの文をよむ",
+        "title":  "P.52〜53 LESSON 9「長めの文を読む」①",
         "image":  "./drill_images/p52_53.jpg",
-        "defaultRotate":  90,
         "questions":  [
                           {
                               "id":  "p52_53_q1",
-                              "label":  "やってみよう！3",
-                              "audio":  "When did Christopher come to Nagano?",
-                              "answer":  1,
+                              "label":  "やってみよう！3【いざ本番】 (1)",
+                              "audio":  "When did Christopher come to Nagano? Two years ago.",
+                              "answer":  3,
                               "choicesText":  [
                                                   "1: Two days ago.",
                                                   "2: Three weeks ago.",
                                                   "3: Two years ago.",
                                                   "4: Three years ago."
                                               ],
-                              "translation":  "クリストファーは いつ ながのへ きましたか？ / 1: 2にちまえ。 2: 3しゅうかんまえ。 3: 2ねんまえ。 4: 3ねんまえ。",
-                              "tip":  "しつもんの「When（いつ）」をみつけてね！ ぶんしょうの さいしょのほうを よむと「two years ago（2ねんまえ）」って かいてあるよ。"
+                              "translation":  "クリストファーは いつ ながのに きましたか？ 2ねんまえ。",
+                              "tip":  "「When（いつ）」と「Nagano」を たからさがし！さいしょの だんらくに『He came to Nagano two years ago.』とあるから 3 が せいかい！"
                           }
                       ],
+        "defaultRotate":  90,
         "audioFiles":  [
                            {
                                "label":  "🔊 LESSON 9_やってみよう！1",
@@ -1143,13 +1107,12 @@
     },
     {
         "id":  "p54_55",
-        "title":  "P.54〜55 LESSON 8 やってみよう！3",
+        "title":  "P.54〜55 LESSON 9「長めの文を読む」②",
         "image":  "./drill_images/p54_55.jpg",
-        "defaultRotate":  270,
         "questions":  [
                           {
                               "id":  "p54_55_q2",
-                              "label":  "やってみよう！3 2番",
+                              "label":  "やってみよう！3【いざ本番】 (2)",
                               "audio":  "Christopher\u0027s mother and father work at a school.",
                               "answer":  4,
                               "choicesText":  [
@@ -1158,41 +1121,41 @@
                                                   "3: a station.",
                                                   "4: a school."
                                               ],
-                              "translation":  "クリストファーの おかあさんと おとうさんは、どこで はたらいていますか。――学校です。",
-                              "tip":  "本文のなかから「teachers（せんせい）」という ことばを さがそう！せんせいが はたらく ところは「school（がっこう）」だよ。"
+                              "translation":  "クリストファーの おかあさんと おとうさんは がっこうで はたらいています。",
+                              "tip":  "「mother and father」を たからさがし！『English teachers（えいごの せんせい）』だから はたらく ばしょは『a school（がっこう）』の 4 が せいかい！"
                           },
                           {
                               "id":  "p54_55_q3",
-                              "label":  "やってみよう！3 3番",
-                              "audio":  "Where does Christopher live?",
-                              "answer":  3,
+                              "label":  "やってみよう！3【いざ本番】 (3)",
+                              "audio":  "Where does Christopher live? Near the mountains.",
+                              "answer":  1,
                               "choicesText":  [
                                                   "1: Near the mountains.",
                                                   "2: Near the river.",
                                                   "3: Near the forest.",
                                                   "4: Near the lake."
                                               ],
-                              "translation":  "クリストファーは どこに すんでいますか。――森のちかくです。",
-                              "tip":  "「Where ...?（どこ？）」というしつもん！本文の「Near the forest.（もりのちかく）」を みつけよう。"
+                              "translation":  "クリストファーは どこに すんでいますか？ やまの ちかく。",
+                              "tip":  "「Where（どこ）」と「live（すむ）」を たからさがし！2だんらくめの『near the mountains』を みつけたら 1 が せいかい！"
                           },
                           {
                               "id":  "p54_55_q4",
-                              "label":  "やってみよう！3 4番",
-                              "audio":  "What did Ms. Sato give to Christopher?",
-                              "answer":  2,
+                              "label":  "やってみよう！3【いざ本番】 (4)",
+                              "audio":  "What did Ms. Sato give to Christopher? Some apples.",
+                              "answer":  4,
                               "choicesText":  [
                                                   "1: Some oranges.",
                                                   "2: Some bananas.",
                                                   "3: Some peaches.",
                                                   "4: Some apples."
                                               ],
-                              "translation":  "サトウさんは クリストファーに なにを あげましたか。――いくつかの バナナです。",
-                              "tip":  "「What ...?（なに？）」というしつもん！サトウさんが クリストファーに あげたものは「bananas（バナナ）」だよ。"
+                              "translation":  "サトウさんは クリストファーに なにを あげましたか？ いくつかの りんご。",
+                              "tip":  "「Ms. Sato」と「give / gave（あげた）」を たからさがし！3だんらくめに『Ms. Sato gave some apples to Christopher.』とあるから 4 が せいかい！"
                           },
                           {
                               "id":  "p54_55_q5",
-                              "label":  "やってみよう！3 5番",
-                              "audio":  "What will Christopher\u0027s mother do with the apples?",
+                              "label":  "やってみよう！3【いざ本番】 (5)",
+                              "audio":  "What will Christopher\u0027s mother do with the apples? She will make an apple pie.",
                               "answer":  4,
                               "choicesText":  [
                                                   "1: She will go to the garden.",
@@ -1200,14 +1163,19 @@
                                                   "3: She will drink apple juice.",
                                                   "4: She will make an apple pie."
                                               ],
-                              "translation":  "クリストファーの おかあさんは りんごで なにを しますか。――アップルパイを 作ります。",
-                              "tip":  "「What will ... do ...?（これからどうするの？）」というしつもん！お母さんは りんごを もらって「アップルパイを つくる」よ。"
+                              "translation":  "クリストファーの おかあさんは りんごで なにを しますか？ アップルパイを つくります。",
+                              "tip":  "さいごの だんらくを チェック！『She will make an apple pie with them.』とあるから 4 が せいかい！"
                           }
                       ],
+        "defaultRotate":  270,
         "audioFiles":  [
                            {
-                               "label":  "🔊 LESSON 8_やってみよう！1",
-                               "file":  "./drill_audio/45_shougaku4q_lesson8_yattemiyou1.mp3"
+                               "label":  "🔊 LESSON 9_やってみよう！1",
+                               "file":  "./drill_audio/46_shougaku4q_lesson9_yattemiyou1.mp3"
+                           },
+                           {
+                               "label":  "🔊 LESSON 9_やってみよう！2",
+                               "file":  "./drill_audio/47_shougaku4q_lesson9_yattemiyou2.mp3"
                            }
                        ]
     },
