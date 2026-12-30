@@ -1131,7 +1131,7 @@
         if (!res.ok) return;
         const raw = await res.json();
         const data = Array.isArray(raw) ? raw : (Array.isArray(raw.value) ? raw.value : []);
-     if (data.length > 0) {
+        if (data.length > 0) {
           DRILL_DATA = data;
           currentDrillId = DRILL_DATA[0].id;
           currentDrillRotate = DRILL_DATA[0].defaultRotate || 0;
