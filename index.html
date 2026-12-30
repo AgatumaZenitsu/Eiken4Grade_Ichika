@@ -1231,7 +1231,39 @@
         scoreBadge.classList.add('hidden');
       }
 
-      listEl.innerHTML = lesson.questions.map((q) => {
+      // 問題ラベルから「やってみよう1〜3」「種別バッジ（準備運動・いざ本番・おまけ）」「番号」を自動判定
+      function formatDrillBadge(rawLabel, idx) {
+        const text = String(rawLabel || '');
+        // 「やってみよう！1 / 2 / 3」の数字を抽出（全角数字も半角に変換）
+        const yatteMatch = text.replace(/[１-３]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+                               .match(/やってみよう[！!\s]*([1-9])/);
+        const yatteText = yatteMatch ? `やってみよう！${yatteMatch[1]}` : '';
+
+        // 準備運動 / いざ本番 / おまけ問題 の判定と色分け
+        let kindText = 'おまけ問題';
+        let kindClass = 'bg-amber-100 text-amber-800 border-amber-300';
+        if (text.includes('準備運動')) {
+          kindText = '準備運動';
+          kindClass = 'bg-sky-100 text-sky-800 border-sky-300';
+        } else if (text.includes('いざ本番')) {
+          kindText = 'いざ本番';
+          kindClass = 'bg-rose-100 text-rose-800 border-rose-300';
+        }
+
+        // 「(1)」「1.」「問1」「第1問」などから問題番号を抽出（なければ通し番号）
+        const numMatch = text.match(/(?:問|第)?[\(（]?\s*(\d+)\s*[\)）\.\．]?$/) || text.match(/[\(（](\d+)[\)）]/);
+        const qNum = numMatch ? numMatch[1] : (idx + 1);
+
+        return `
+          <div class="flex items-center flex-wrap gap-1.5">
+            ${yatteText ? `<span class="px-2 py-0.5 rounded-lg bg-slate-800 text-white text-[11px] font-black">${yatteText}</span>` : ''}
+            <span class="px-2 py-0.5 rounded-lg border text-[11px] font-black ${kindClass}">${kindText}</span>
+            <span class="px-2 py-0.5 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-black">Q${qNum}</span>
+          </div>
+        `;
+      }
+
+      listEl.innerHTML = lesson.questions.map((q, idx) => {
         const picked = drillSelections[q.id];
         const isCorrect = drillGraded && picked === q.answer;
         const isWrong = drillGraded && picked !== q.answer;
@@ -1249,8 +1281,8 @@
 
         return `
           <div class="p-3.5 rounded-2xl border-2 transition ${isCorrect ? 'bg-emerald-50/70 border-emerald-300' : isWrong ? 'bg-orange-50/70 border-orange-300' : 'bg-slate-50/70 border-slate-200'}">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="text-xs font-black text-slate-800">${q.label}</span>
+            <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+              ${formatDrillBadge(q.label, idx)}
               ${drillGraded ? `<span class="text-sm font-black ${isCorrect ? 'text-emerald-600' : 'text-rose-500'}">${isCorrect ? '⭕ せいかい！' : `❌ せいかいは ${q.answer}`}</span>` : ''}
             </div>
 
