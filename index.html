@@ -1118,23 +1118,112 @@
       }
     }
 
-    // Drill Marksheet Data
-    let DRILL_DATA = [];
+let DRILL_DATA = [];
+    let DRILL_GROUPS = [];
+    let currentDrillGroupId = null;
     let currentDrillId = null;
     let currentDrillRotate = 0;
     let drillSelections = {};
     let drillGraded = false;
+
+    // 1レッスン＝1選択肢のプルダウン定義
+    const DRILL_LESSON_DEFS = [
+      { id: 'lesson1',  title: 'LESSON 1「〜だった」（P.18〜21）', pages: [18, 20], matchRe: /lesson\s*1(?!\d)/i },
+      { id: 'lesson2',  title: 'LESSON 2「〜だった？」「〜じゃなかった」（P.22〜25）', pages: [22, 24], matchRe: /lesson\s*2(?!\d)/i },
+      { id: 'lesson3',  title: 'LESSON 3「〜した」（P.26〜29）', pages: [26, 28] },
+      { id: 'col30',    title: 'まとめ・コラム（P.30〜31）', pages: [30] },
+      { id: 'lesson4',  title: 'LESSON 4「〜した？」「〜しなかった」（P.32〜35）', pages: [32, 34] },
+      { id: 'lesson5',  title: 'LESSON 5「〜する予定」「〜するつもり」（P.36〜39）', pages: [36, 38] },
+      { id: 'lesson6',  title: 'LESSON 6「〜すること」（P.40〜43）', pages: [40, 42] },
+      { id: 'idioms',   title: '4級に出てくる熟語をよく知ろう（P.44〜45）', pages: [44] },
+      { id: 'lesson7',  title: 'LESSON 7「掲示板の情報を読み取る」（P.46〜48）', pages: [46, 48] },
+      { id: 'lesson8',  title: 'LESSON 8「Eメールや手紙の文章を読む」（P.49〜51）', pages: [48, 50] },
+      { id: 'lesson9',  title: 'LESSON 9「長めの文を読む」（P.52〜55）', pages: [52, 54] },
+      { id: 'lesson10', title: 'LESSON 10「会話の返事を考える」（P.56〜58）', pages: [56, 58] },
+      { id: 'lesson11', title: 'LESSON 11「会話の内容を聞き取る」（P.59〜61）', pages: [58, 60] },
+      { id: 'lesson12', title: 'LESSON 12「まとまった英文の内容を聞き取る」（P.62〜64）', pages: [62, 64] },
+      { id: 'conv',     title: '色々な会話表現を使ってみよう（P.65〜67）', pages: [64, 66] },
+      { id: 'kaisetsu', title: '📖 訳と解説（P.68〜70）', pages: [68, 70] }
+    ];
+
+    function extractStartPageNum(item) {
+      const src = `${item.id || ''} ${item.image || ''} ${item.title || ''}`;
+      const m = src.match(/(?:^|[^0-9])p\.?\s*(\d{1,3})/i);
+      if (m) return parseInt(m[1], 10);
+      if (item.id === 'lesson1') return 18;
+      if (item.id === 'lesson1_p20') return 20;
+      return null;
+    }
+
+    function getShortPageLabel(item, idx) {
+      const src = `${item.title || ''} ${item.id || ''} ${item.image || ''}`;
+      const range = src.match(/p\.?\s*(\d+)\s*[〜~\-_]\s*(\d+)/i);
+      if (range) return `P.${range[1]}〜${range[2]}`;
+      const single = extractStartPageNum(item);
+      if (single) return `P.${single}〜${single + 1}`;
+      return `${idx + 1}まいめ`;
+    }
+
+    function buildDrillGroups(data) {
+      const groupMap = new Map();
+      const usedIds = new Set();
+
+      DRILL_LESSON_DEFS.forEach(def => {
+        const matched = data.filter(item => {
+          const p = extractStartPageNum(item);
+          if (p !== null && def.pages.includes(p)) return true;
+          if (p === null && def.matchRe && def.matchRe.test(`${item.id} ${item.title}`)) return true;
+          return false;
+        });
+
+        if (matched.length > 0) {
+          matched.sort((a, b) => (extractStartPageNum(a) || 999) - (extractStartPageNum(b) || 999));
+          matched.forEach(m => usedIds.add(m.id));
+          groupMap.set(def.id, { id: def.id, title: def.title, pages: matched });
+        }
+      });
+
+      const groups = [];
+      const earlyExtras = [];
+      const lateExtras = [];
+      data.forEach(item => {
+        if (!usedIds.has(item.id)) {
+          const p = extractStartPageNum(item);
+          const extraGroup = { id: `extra_${item.id}`, title: item.title || item.id, pages: [item] };
+          if (p !== null && p < 18) earlyExtras.push(extraGroup);
+          else lateExtras.push(extraGroup);
+        }
+      });
+
+      earlyExtras.forEach(g => groups.push(g));
+      DRILL_LESSON_DEFS.forEach(def => {
+        if (groupMap.has(def.id)) groups.push(groupMap.get(def.id));
+      });
+      lateExtras.forEach(g => groups.push(g));
+      return groups;
+    }
+
+    function stopDrillAudio() {
+      const audioPlayer = document.getElementById('drill-audio-player');
+      if (audioPlayer) {
+        audioPlayer.pause();
+        audioPlayer.removeAttribute('src');
+        audioPlayer.load();
+      }
+    }
 
     async function loadDrillData() {
       try {
         const res = await fetch(`./drill_data.json?v=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) return;
         const raw = await res.json();
-        const data = Array.isArray(raw) ? raw : (Array.isArray(raw.value) ? raw.value : []);
+        const data = Array.isArray(raw) ? raw : (Array.isArray(raw?.value) ? raw.value : []);
         if (data.length > 0) {
           DRILL_DATA = data;
-          currentDrillId = DRILL_DATA[0].id;
-          currentDrillRotate = DRILL_DATA[0].defaultRotate || 0;
+          DRILL_GROUPS = buildDrillGroups(DRILL_DATA);
+          currentDrillGroupId = DRILL_GROUPS[0].id;
+          currentDrillId = DRILL_GROUPS[0].pages[0].id;
+          currentDrillRotate = DRILL_GROUPS[0].pages[0].defaultRotate || 0;
           if (currentTab === 'drill') renderDrillTab();
         }
       } catch (e) {
@@ -1142,16 +1231,24 @@
       }
     }
 
-    function selectDrillLesson(lessonId) {
+    function selectDrillLesson(groupId) {
       sfxClick();
-      const found = DRILL_DATA.find(d => d.id === lessonId);
+      const group = DRILL_GROUPS.find(g => g.id === groupId);
+      if (!group || group.pages.length === 0) return;
+      stopDrillAudio();
+      currentDrillGroupId = group.id;
+      currentDrillId = group.pages[0].id;
+      currentDrillRotate = group.pages[0].defaultRotate || 0;
+      drillSelections = {};
+      drillGraded = false;
+      renderDrillTab();
+    }
+
+    function selectDrillPage(pageId) {
+      sfxClick();
+      const found = DRILL_DATA.find(d => d.id === pageId);
       if (!found) return;
-      const audioPlayer = document.getElementById('drill-audio-player');
-      if (audioPlayer) {
-        audioPlayer.pause();
-        audioPlayer.removeAttribute('src');
-        audioPlayer.load();
-      }
+      stopDrillAudio();
       currentDrillId = found.id;
       currentDrillRotate = found.defaultRotate || 0;
       drillSelections = {};
@@ -1199,14 +1296,49 @@
         return;
       }
 
-      selectEl.innerHTML = DRILL_DATA.map(d =>
-        `<option value="${d.id}" ${d.id === currentDrillId ? 'selected' : ''}>${d.title}</option>`
+      if (DRILL_GROUPS.length === 0) {
+        DRILL_GROUPS = buildDrillGroups(DRILL_DATA);
+      }
+
+      const group = DRILL_GROUPS.find(g => g.id === currentDrillGroupId) || DRILL_GROUPS[0];
+      currentDrillGroupId = group.id;
+
+      selectEl.innerHTML = DRILL_GROUPS.map(g =>
+        `<option value="${g.id}" ${g.id === currentDrillGroupId ? 'selected' : ''}>${g.title}</option>`
       ).join('');
 
-      const lesson = DRILL_DATA.find(d => d.id === currentDrillId) || DRILL_DATA[0];
+      const lesson = group.pages.find(p => p.id === currentDrillId) || group.pages[0];
+      currentDrillId = lesson.id;
+
       const img = document.getElementById('drill-page-img');
       img.src = lesson.image;
       applyDrillImageTransform();
+
+      // レッスン内に複数見開きがあるときだけページ切り替えボタンを表示
+      let pageTabsEl = document.getElementById('drill-page-tabs');
+      if (!pageTabsEl && img && img.parentElement && img.parentElement.parentElement) {
+        pageTabsEl = document.createElement('div');
+        pageTabsEl.id = 'drill-page-tabs';
+        pageTabsEl.className = 'flex flex-wrap gap-1.5';
+        img.parentElement.parentElement.insertBefore(pageTabsEl, img.parentElement);
+      }
+      if (pageTabsEl) {
+        if (group.pages.length > 1) {
+          pageTabsEl.classList.remove('hidden');
+          pageTabsEl.innerHTML = group.pages.map((p, i) => {
+            const active = p.id === lesson.id;
+            return `
+              <button type="button" onclick="selectDrillPage('${p.id}')"
+                class="btn-pop flex-1 min-w-[120px] py-2 px-3 rounded-xl text-xs font-black border-2 transition ${active ? 'bg-sky-500 text-white border-sky-500 shadow-sm' : 'bg-white text-sky-900 border-sky-200 hover:bg-sky-50'}">
+                📄 ${i + 1}まいめ（${getShortPageLabel(p, i)}）
+              </button>
+            `;
+          }).join('');
+        } else {
+          pageTabsEl.classList.add('hidden');
+          pageTabsEl.innerHTML = '';
+        }
+      }
 
       // 付属MP3音声ボタンの表示
       const audioBox = document.getElementById('drill-audio-box');
@@ -1231,15 +1363,29 @@
         scoreBadge.classList.add('hidden');
       }
 
-      // 問題ラベルから「やってみよう1〜3」「種別バッジ（準備運動・いざ本番・おまけ）」「番号」を自動判定
+      // 解説ページなど問題がないときはマークシートと採点ボタンを非表示
+      const gradeBtn = document.getElementById('drill-grade-btn');
+      const gradeBar = gradeBtn ? gradeBtn.parentElement : null;
+      const questions = Array.isArray(lesson.questions) ? lesson.questions : [];
+      if (questions.length === 0) {
+        if (gradeBar) gradeBar.classList.add('hidden');
+        listEl.innerHTML = `
+          <div class="p-5 rounded-2xl bg-sky-50 border-2 border-sky-200 text-center space-y-1.5">
+            <div class="text-2xl">📖</div>
+            <div class="text-sm font-black text-sky-900">このページは かいせつ・まとめ ページだよ！</div>
+            <p class="text-xs font-bold text-slate-600">ひだりの しゃしんを タップして おおきく みてね。</p>
+          </div>
+        `;
+        return;
+      }
+      if (gradeBar) gradeBar.classList.remove('hidden');
+
       function formatDrillBadge(rawLabel, idx) {
         const text = String(rawLabel || '');
-        // 「やってみよう！1 / 2 / 3」の数字を抽出（全角数字も半角に変換）
-        const yatteMatch = text.replace(/[１-３]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+        const yatteMatch = text.replace(/[１-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
                                .match(/やってみよう[！!\s]*([1-9])/);
         const yatteText = yatteMatch ? `やってみよう！${yatteMatch[1]}` : '';
 
-        // 準備運動 / いざ本番 / おまけ問題 の判定と色分け
         let kindText = 'おまけ問題';
         let kindClass = 'bg-amber-100 text-amber-800 border-amber-300';
         if (text.includes('準備運動')) {
@@ -1250,7 +1396,6 @@
           kindClass = 'bg-rose-100 text-rose-800 border-rose-300';
         }
 
-        // 「(1)」「1.」「問1」「第1問」などから問題番号を抽出（なければ通し番号）
         const numMatch = text.match(/(?:問|第)?[\(（]?\s*(\d+)\s*[\)）\.\．]?$/) || text.match(/[\(（](\d+)[\)）]/);
         const qNum = numMatch ? numMatch[1] : (idx + 1);
 
@@ -1263,7 +1408,7 @@
         `;
       }
 
-      listEl.innerHTML = lesson.questions.map((q, idx) => {
+      listEl.innerHTML = questions.map((q, idx) => {
         const picked = drillSelections[q.id];
         const isCorrect = drillGraded && picked === q.answer;
         const isWrong = drillGraded && picked !== q.answer;
@@ -1293,15 +1438,15 @@
             ${drillGraded ? `
               <div class="mt-3 pt-2.5 border-t border-slate-200/80 space-y-1.5 animate-pop">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span class="text-xs font-black text-sky-900">${q.audio}</span>
-                  <button type="button" onclick="speakEnglish('${q.audio.replace(/'/g, "\\'")}')"
+                  <span class="text-xs font-black text-sky-900">${q.audio || ''}</span>
+                  <button type="button" onclick="speakEnglish('${(q.audio || '').replace(/'/g, "\\'")}')"
                     class="btn-pop px-2.5 py-1 rounded-full bg-sky-500 text-white text-[11px] font-black shadow-sm">
                     🔊 おとを きく
                   </button>
                 </div>
-                <p class="text-xs font-bold text-slate-600">やく：${q.translation}</p>
+                <p class="text-xs font-bold text-slate-600">やく：${q.translation || ''}</p>
                 <p class="text-xs font-bold text-slate-800 bg-white/90 p-2 rounded-xl border border-slate-200 leading-relaxed">
-                  💡 ${q.tip}
+                  💡 ${q.tip || ''}
                 </p>
               </div>
             ` : ''}
@@ -1309,7 +1454,6 @@
         `;
       }).join('');
     }
-
     function playDrillMp3(filePath) {
       sfxClick();
       const player = document.getElementById('drill-audio-player');
