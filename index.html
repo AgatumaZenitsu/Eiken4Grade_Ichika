@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#38BDF8" />
   <meta name="description" content="いちか専用・英検4級26日間短期合格ミッションアプリ" />
 
-  <!-- Inline SVG App Icon & Favicon -->
+  <!-- App Icon & Favicon -->
   <link rel="icon" type="image/png" href="./icon.png" />
   <link rel="apple-touch-icon" href="./icon.png" />
 
@@ -112,7 +112,42 @@
       color: #92400E;
     }
 
-    /* Hide scrollbar for horizontal pills */
+    /* マークシート楕円スタイル */
+    .mark-oval {
+      width: 56px;
+      height: 36px;
+      border-radius: 9999px;
+      border: 2.5px solid #94A3B8;
+      background-color: #FFFFFF;
+      color: #475569;
+      font-weight: 900;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .mark-oval.filled {
+      background-color: #1E293B;
+      border-color: #0F172A;
+      color: #FFFFFF;
+      box-shadow: inset 0 0 0 3px #334155;
+      transform: scale(1.06);
+    }
+
+    .mark-oval.correct-ans {
+      background-color: #10B981;
+      border-color: #059669;
+      color: #FFFFFF;
+    }
+
+    .mark-oval.wrong-ans {
+      background-color: #F43F5E;
+      border-color: #E11D48;
+      color: #FFFFFF;
+    }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -178,7 +213,7 @@
   </header>
 
   <!-- MAIN CONTENT CONTAINER -->
-  <main class="flex-1 w-full max-w-xl mx-auto px-3.5 pt-4 space-y-4">
+  <main id="main-container" class="flex-1 w-full max-w-xl mx-auto px-3.5 pt-4 space-y-4 transition-all">
 
     <!-- ================= TAB 1: きょうのミッション ================= -->
     <section id="tab-mission" class="space-y-4">
@@ -234,6 +269,77 @@
       </div>
     </section>
 
+    <!-- ================= TAB 1.5: 📘 ドリル・マークシート ================= -->
+    <section id="tab-drill" class="hidden space-y-4">
+      <!-- Lesson Selector Header -->
+      <div class="card-soft p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📘</span>
+          <div>
+            <h2 class="text-base font-black text-sky-900">ドリル・マークシート</h2>
+            <p class="text-[11px] font-bold text-slate-500">しゃしんを みながら まるを ぬりつぶそう！</p>
+          </div>
+        </div>
+        <select id="drill-lesson-select" onchange="selectDrillLesson(this.value)"
+          class="px-3.5 py-2 rounded-xl border-2 border-sky-200 bg-sky-50 text-sky-900 font-black text-sm outline-none focus:border-sky-400">
+          <!-- Options rendered by JS -->
+        </select>
+      </div>
+
+      <!-- 2-Column Stage on Tablet Landscape / Stacked on Portrait -->
+      <div id="drill-stage" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+        <!-- Left: Photo Viewer -->
+        <div class="card-soft p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-slate-700">📸 ドリルの ページ</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="rotateDrillImage()"
+                class="btn-pop px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black">
+                🔄 かいてん
+              </button>
+              <button onclick="openDrillZoomModal()"
+                class="btn-pop px-3 py-1.5 rounded-xl bg-sky-500 text-white text-xs font-black shadow-sm">
+                🔍 おおきくみる
+              </button>
+            </div>
+          </div>
+
+          <div onclick="openDrillZoomModal()"
+            class="relative w-full h-[380px] sm:h-[460px] bg-slate-100 rounded-2xl overflow-hidden flex items-center justify-center cursor-zoom-in border-2 border-slate-200">
+            <img id="drill-page-img" src="" alt="ドリルのページ"
+              class="max-w-full max-h-full object-contain transition-transform duration-200" />
+          </div>
+          <p class="text-[11px] font-bold text-slate-400 text-center">
+            ※しゃしんを タップすると がめんいっぱいに かくだい できるよ
+          </p>
+        </div>
+
+        <!-- Right: Marksheet Answer Area -->
+        <div class="card-soft p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-slate-800">✏️ ほんばん マークシート</h3>
+            <span id="drill-score-badge"
+              class="hidden text-xs font-black px-3 py-1 rounded-full bg-emerald-100 text-emerald-800"></span>
+          </div>
+
+          <div id="drill-questions-list" class="space-y-3.5">
+            <!-- Marksheet rows rendered by JS -->
+          </div>
+
+          <div class="pt-2 flex gap-2.5">
+            <button id="drill-grade-btn" onclick="gradeDrillAnswers()"
+              class="btn-pop flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-black text-base shadow-md">
+              ✨ こたえあわせ！
+            </button>
+            <button onclick="resetDrillAnswers()"
+              class="btn-pop px-4 py-3.5 rounded-2xl bg-slate-100 text-slate-600 font-black text-xs">
+              やりなおす
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= TAB 2: みみトレ＆クイズ ================= -->
     <section id="tab-quiz" class="hidden space-y-4">
       <!-- TTS Speed Control & Streak -->
@@ -254,7 +360,7 @@
         </div>
       </div>
 
-      <!-- Daily Syllabus Banner (shown when daily_questions.json is loaded) -->
+      <!-- Daily Syllabus Banner -->
       <div id="daily-syllabus-badge"
         class="hidden px-3.5 py-2 rounded-2xl bg-sky-100 border border-sky-200 text-xs font-black text-sky-900 flex items-center justify-between gap-2">
         <span id="daily-syllabus-theme">📚 きょうの シラバスもんだい こうしんずみ！</span>
@@ -349,7 +455,7 @@
           ⚔️ リベンジに <ruby>挑戦<rt>ちょうせん</rt></ruby>！
         </button>
 
-        <!-- Revenge Quiz Inline Area (shown when active) -->
+        <!-- Revenge Quiz Inline Area -->
         <div id="revenge-quiz-box"
           class="hidden mb-4 p-3.5 rounded-2xl bg-orange-50 border-2 border-orange-200 space-y-3"></div>
 
@@ -403,7 +509,6 @@
         </button>
 
         <div id="parent-hub-body" class="hidden p-4 space-y-4 bg-white">
-          <!-- Today's Stop Sign & Magic Praise -->
           <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
             <div class="text-xs font-black text-emerald-900">🛑 今日のストップサイン＆魔法の褒め言葉</div>
             <p id="parent-stop-sign" class="text-xs font-bold text-emerald-800 leading-relaxed"></p>
@@ -412,7 +517,6 @@
             </div>
           </div>
 
-          <!-- Gemini App One-Tap Prompt Copy Buttons -->
           <div class="space-y-2">
             <div class="text-xs font-black text-indigo-900">📱 Android版Geminiアプリへ送るプロンプト（タップでコピー）</div>
             <button onclick="copyGeminiPrompt('swim')"
@@ -437,7 +541,6 @@
             </button>
           </div>
 
-          <!-- Reset Data -->
           <div class="pt-3 border-t border-slate-100 flex justify-end">
             <button onclick="openResetModal()"
               class="btn-pop px-3.5 py-2 rounded-xl bg-slate-100 text-slate-500 font-bold text-xs">
@@ -449,32 +552,56 @@
     </section>
   </main>
 
-  <!-- BOTTOM NAVIGATION BAR (4 TABS) -->
+  <!-- BOTTOM NAVIGATION BAR (5 TABS) -->
   <nav
-    class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-sky-100 shadow-[0_-4px_20px_rgba(14,165,233,0.08)] px-2 py-1.5">
-    <div class="max-w-xl mx-auto grid grid-cols-4 gap-1">
+    class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-sky-100 shadow-[0_-4px_20px_rgba(14,165,233,0.08)] px-1.5 py-1.5">
+    <div class="max-w-xl mx-auto grid grid-cols-5 gap-1">
       <button id="nav-mission" onclick="switchTab('mission')"
         class="btn-pop flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 transition">
         <span class="text-xl leading-none">🎯</span>
-        <span class="text-[10px] font-black mt-1">きょうのミッション</span>
+        <span class="text-[10px] font-black mt-1">ミッション</span>
+      </button>
+      <button id="nav-drill" onclick="switchTab('drill')"
+        class="btn-pop flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 transition">
+        <span class="text-xl leading-none">📘</span>
+        <span class="text-[10px] font-black mt-1">ドリル</span>
       </button>
       <button id="nav-quiz" onclick="switchTab('quiz')"
         class="btn-pop flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 transition">
         <span class="text-xl leading-none">🎧</span>
-        <span class="text-[10px] font-black mt-1">みみトレ＆クイズ</span>
+        <span class="text-[10px] font-black mt-1">クイズ</span>
       </button>
       <button id="nav-calendar" onclick="switchTab('calendar')"
         class="btn-pop flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 transition">
         <span class="text-xl leading-none">🗓️</span>
-        <span class="text-[10px] font-black mt-1">26にちカレンダー</span>
+        <span class="text-[10px] font-black mt-1">カレンダー</span>
       </button>
       <button id="nav-revenge" onclick="switchTab('revenge')"
         class="btn-pop flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 transition">
         <span class="text-xl leading-none">🔥</span>
-        <span class="text-[10px] font-black mt-1">リベンジ＆ほごしゃ</span>
+        <span class="text-[10px] font-black mt-1">リベンジ</span>
       </button>
     </div>
   </nav>
+
+  <!-- DRILL PHOTO FULLSCREEN ZOOM MODAL -->
+  <div id="drill-zoom-modal"
+    class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-3">
+    <div class="w-full max-w-4xl flex items-center justify-between mb-2 px-2">
+      <button onclick="rotateDrillImage()"
+        class="btn-pop px-4 py-2 rounded-xl bg-white/20 text-white font-black text-sm border border-white/30">
+        🔄 90° かいてん
+      </button>
+      <button onclick="closeDrillZoomModal()"
+        class="btn-pop px-4 py-2 rounded-xl bg-rose-500 text-white font-black text-sm shadow-lg">
+        ✕ とじる
+      </button>
+    </div>
+    <div class="flex-1 w-full flex items-center justify-center overflow-auto">
+      <img id="drill-zoom-img" src="" alt="ドリルのページ拡大"
+        class="max-w-full max-h-[82vh] object-contain transition-transform duration-200 rounded-xl" />
+    </div>
+  </div>
 
   <!-- MOM-HUG TICKET FULL-SCREEN MODAL -->
   <div id="mom-hug-modal"
@@ -512,7 +639,7 @@
     </div>
   </div>
 
-  <!-- RESET CONFIRMATION MODAL (No confirm() used) -->
+  <!-- RESET CONFIRMATION MODAL -->
   <div id="reset-modal"
     class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-xs bg-white rounded-3xl p-5 text-center shadow-2xl animate-pop">
@@ -641,9 +768,7 @@
             } else if (overlay.webkitRequestFullscreen) {
               await overlay.webkitRequestFullscreen();
             }
-          } catch (e) {
-            // PWAモード等で既にフルスクリーンの場合はそのまま続行
-          }
+          } catch (e) { }
 
           video.muted = false;
           video.volume = 1.0;
@@ -806,7 +931,7 @@
         stopSign: '週3日の勝負日です。迷った問題は深入りせず★印だけ付けて先に進むのが短期合格のコツです。',
         praise: '「しょうぶ日に しっかり やりきったね！ほんばんの ごうかくが ぐっと ちかづいたよ！」',
         checklist: [
-          '📘 『<ruby>合格<rt>ごうかく</rt></ruby>ドリル』の きょうの ミッションを すすめる（まよったら★しるし）',
+          '📘 「ドリル」タブで マークシートに ちょうせんする',
           '🗺️ 「3ステップ たからさがし」または「まほうルール」を 3もん チャレンジ',
           '👂 さいごに 「さいしょの1ご キャッチ」を 3もん きいて しあげ！'
         ]
@@ -868,6 +993,7 @@
     const BADGES_CATALOG = [
       { id: 'start_hero', icon: '🌟', name: 'スタートきねん' },
       { id: 'first_mission', icon: '🎯', name: 'はつミッション' },
+      { id: 'drill_hero', icon: '📘', name: 'ドリルマスター' },
       { id: 'ear_master', icon: '👂', name: 'みみトレめいじん' },
       { id: 'magic_master', icon: '🧩', name: 'まほうマスター' },
       { id: 'treasure_hunter', icon: '🗺️', name: 'たからハンター' },
@@ -876,7 +1002,6 @@
       { id: 'mom_hug_lover', icon: '💖', name: 'ママハグだいすき' }
     ];
 
-    // 日替わりJSONで上書き可能な let 宣言（オフライン時は内蔵問題を使用）
     let LISTEN_QUESTIONS = [
       {
         id: 'l1',
@@ -904,69 +1029,6 @@
         choices: ['りんごは すきですか？', 'りんごは どこに ありますか？', 'りんごを いくつ もっていますか？'],
         correct: 2,
         tip: '「How many（ハウメニー）＝ いくつ！」すうじ（3こ、5こ など）を こたえる あいずだよ！'
-      },
-      {
-        id: 'l4',
-        audio: 'What time does the movie start?',
-        firstWord: 'What time（なんじ）',
-        prompt: 'さいしょの ことばを キャッチ！',
-        choices: ['えいがは なんじに はじまりますか？', 'どんな えいがが すきですか？', 'えいがかんは どこですか？'],
-        correct: 0,
-        tip: '「What time（ワットタイム）＝ なんじ！」とけいの じかんを きいてるよ！'
-      },
-      {
-        id: 'l5',
-        audio: 'Who is that tall boy?',
-        firstWord: 'Who（だれ）',
-        prompt: 'さいしょの 1ご を キャッチ！',
-        choices: ['あの せのたかい おとこのこは どこ？', 'あの せのたかい おとこのこは だれ？', 'あの おとこのこは なんさい？'],
-        correct: 1,
-        tip: '「Who（フー）＝ だれ！」ひとの なまえや かぞくを きいてるよ！'
-      },
-      {
-        id: 'l6',
-        audio: 'Did you play tennis yesterday?',
-        firstWord: 'Did you（〜した？）',
-        prompt: 'さいしょの ことばを キャッチ！',
-        choices: ['きのう テニスを しましたか？', 'あした テニスを しますか？', 'テニスは じょうずですか？'],
-        correct: 0,
-        tip: '「Did（ディド）＝ きのうタイムマシン！」きのう 〜した？って きかれたら Yes, I did! / No, I didn’t! だね！'
-      },
-      {
-        id: 'l7',
-        audio: 'Can you swim well?',
-        firstWord: 'Can you（〜できる？）',
-        prompt: 'さいしょの 1ご を キャッチ！',
-        choices: ['およぐのが すきですか？', 'じょうずに およげますか？', 'きのう およぎましたか？'],
-        correct: 1,
-        tip: '「Can（キャン）＝ できる！」キャン が きこえたら Yes, I can! / No, I can’t! で へんじしよう！'
-      },
-      {
-        id: 'l8',
-        audio: 'What do you want to eat?',
-        firstWord: 'What（なに）',
-        prompt: 'さいしょの 1ご と「〜したいへんしん」を キャッチ！',
-        choices: ['なにを たべたいですか？', 'どこで たべたいですか？', 'いつ たべたいですか？'],
-        correct: 0,
-        tip: '「What（ワット）＝ なに！」＋「want to（〜したいへんしん）」で「なにを たべたい？」になるよ！'
-      },
-      {
-        id: 'l9',
-        audio: 'How old is your sister?',
-        firstWord: 'How old（なんさい）',
-        prompt: 'さいしょの ことばを キャッチ！',
-        choices: ['おねえちゃんは げんきですか？', 'おねえちゃんは なんさいですか？', 'おねえちゃんは どこですか？'],
-        correct: 1,
-        tip: '「How old（ハウオールド）＝ なんさい！」ねんれいの すうじを きいてるよ！'
-      },
-      {
-        id: 'l10',
-        audio: 'Whose bag is this?',
-        firstWord: 'Whose（だれの）',
-        prompt: 'さいしょの 1ご を キャッチ！',
-        choices: ['これは だれの かばんですか？', 'この かばんは いくらですか？', 'この かばんは どこですか？'],
-        correct: 0,
-        tip: '「Whose（フーズ）＝ だれの！」It’s Ken’s.（ケン のだよ）みたいに こたえるよ！'
       }
     ];
 
@@ -982,93 +1044,12 @@
       },
       {
         id: 'm2',
-        tag: '⏰ きのうタイムマシン',
-        audio: 'She ate sushi last night.',
-        prompt: 'きのうの よる おすしを「たべた」よ！<br>She (  ) sushi last night.',
-        choices: ['ate', 'eat'],
-        correct: 0,
-        tip: '「きのうのよる（last night）」は きのうタイムマシン！eat は ate（エイト＝たべた）に へんしん！'
-      },
-      {
-        id: 'm3',
-        tag: '⏰ きのうタイムマシン',
-        audio: 'We played soccer after school.',
-        prompt: 'ほうかご サッカーを「した」よ！<br>We (  ) soccer after school.',
-        choices: ['play', 'played'],
-        correct: 1,
-        tip: 'きのうタイムマシンの ふつうの ルールは、うしろに「ed」を くっつけるだけ！played！'
-      },
-      {
-        id: 'm4',
         tag: '✨ 〜したいへんしん',
         audio: 'I want to play the piano.',
         prompt: 'ピアノを「ひきたい」な！<br>I want (  ) play the piano.',
         choices: ['to', 'in'],
         correct: 0,
         tip: '「want to（ウォント トゥ）＝ 〜したいへんしん！」want の つぎは かならず to だよ！'
-      },
-      {
-        id: 'm5',
-        tag: '✨ 〜したいへんしん',
-        audio: 'Ken wants to visit Kyoto.',
-        prompt: 'ケンは きょうとに「いきたい」よ！<br>Ken wants to (  ) Kyoto.',
-        choices: ['visit', 'visited'],
-        correct: 0,
-        tip: '「want to」の うしろは そのままの かたち（visit）を いれるのが まほうの ルール！'
-      },
-      {
-        id: 'm6',
-        tag: '🧩 だれが＋どうする がったいパズル',
-        audio: 'I like dogs very much.',
-        prompt: '「わたしは いぬが とても すきです」<br>さいしょの 2つ（だれが＋どうする）は どれ？',
-        choices: ['I like', 'dogs like'],
-        correct: 0,
-        tip: 'えいごの ならべかえは、さいしょに「だれが（I）＋どうする（like）」を がったいさせるよ！'
-      },
-      {
-        id: 'm7',
-        tag: '🧩 だれが＋どうする がったいパズル',
-        audio: 'My mother makes dinner every day.',
-        prompt: '「ママは まいにち ばんごはんを つくります」<br>さいしょの がったいは どれ？',
-        choices: ['My mother makes', 'dinner makes'],
-        correct: 0,
-        tip: '「だれが（My mother）＋どうする（makes）」が さいしょの コアだよ！'
-      },
-      {
-        id: 'm8',
-        tag: '⚾ へんじキャッチボール',
-        audio: 'Thank you very much.',
-        prompt: '「Thank you very much!（ありがとう！）」と いわれたら？',
-        choices: ["You're welcome.", "I'm fine."],
-        correct: 0,
-        tip: 'ありがとう（Thank you）には「You’re welcome.（どういたしまして）」で キャッチボール！'
-      },
-      {
-        id: 'm9',
-        tag: '⚾ へんじキャッチボール',
-        audio: 'Did you enjoy the party?',
-        prompt: '「Did you enjoy the party?」と きかれたら？',
-        choices: ['Yes, I did.', 'Yes, I am.'],
-        correct: 0,
-        tip: '「Did」で きかれたら「did」で かえす！おなじ ボールを なげかえす ルールだよ！'
-      },
-      {
-        id: 'm10',
-        tag: '⚾ へんじキャッチボール',
-        audio: 'Let’s go to the park!',
-        prompt: '「Let’s go to the park!（こうえんに いこう！）」と さそわれたら？',
-        choices: ['That’s a good idea!', 'Here you are.'],
-        correct: 0,
-        tip: '「Let’s 〜（〜しよう！）」には「That’s a good idea!（いいね！）」が よくでるよ！'
-      },
-      {
-        id: 'm11',
-        tag: '⏰ きのうタイムマシン',
-        audio: 'I saw a cute cat.',
-        prompt: 'かわいい ねこを「みた」よ！<br>I (  ) a cute cat.',
-        choices: ['see', 'saw'],
-        correct: 1,
-        tip: 'きのうタイムマシン！see（みる）は saw（ソー＝みた）に へんしんするよ！'
       }
     ];
 
@@ -1082,61 +1063,11 @@
         choices: ['On Sunday（にちようび）', 'On Saturday（どようび）', 'On Monday（げつようび）'],
         correct: 1,
         tip: 'たからさがし せいこう！「piano」の すぐ うしろに「on Saturday」が あったね！'
-      },
-      {
-        id: 't2',
-        question: 'How many dogs does Tom have?（トムは いぬを なんびき かってる？）',
-        keyword: 'dogs / two',
-        passage: 'Tom lives in Tokyo. He loves animals. He has two dogs and one cat. They play in the park every morning.',
-        highlightWords: ['two dogs'],
-        choices: ['One（1ぴき）', 'Two（2ひき）', 'Three（3びき）'],
-        correct: 1,
-        tip: 'ぜんぶ よまなくて OK！「dogs」を さがしたら まえに「two」が あったよ！'
-      },
-      {
-        id: 't3',
-        question: 'What time does the zoo open?（どうぶつえんは なんじに あく？）',
-        keyword: 'open / 9:30',
-        passage: 'Welcome to Sunshine Zoo! You can see pandas and lions here. The zoo opens at 9:30. Please come with your family!',
-        highlightWords: ['opens at 9:30'],
-        choices: ['At 9:00', 'At 9:30', 'At 10:00'],
-        correct: 1,
-        tip: 'すうじの たからさがし！「opens at 9:30」を みつけたら いっしゅんで せいかい！'
-      },
-      {
-        id: 't4',
-        question: 'Where did Yumi go yesterday?（ユミは きのう どこへ いった？）',
-        keyword: 'yesterday / library',
-        passage: 'Yumi likes reading books. Yesterday, she went to the library with her mom. She read three books there.',
-        highlightWords: ['Yesterday', 'library'],
-        choices: ['To the park（こうえん）', 'To the library（としょかん）', 'To the pool（プール）'],
-        correct: 1,
-        tip: '「Yesterday」を たからさがし！その ぶんに「went to the library」が かいてあるよ！'
-      },
-      {
-        id: 't5',
-        question: 'What does Ken want to eat?（ケンは なにを たべたい？）',
-        keyword: 'want to eat / curry',
-        passage: 'Today is Ken’s birthday. His mother is cooking dinner now. Ken wants to eat curry tonight. He is very happy.',
-        highlightWords: ['wants to eat curry'],
-        choices: ['Curry（カレー）', 'Pizza（ピザ）', 'Sushi（おすし）'],
-        correct: 0,
-        tip: '「want to eat」を さがしたら、すぐ うしろに「curry」が あったね！'
-      },
-      {
-        id: 't6',
-        question: 'Who is good at swimming?（およぐのが じょうずなのは だれ？）',
-        keyword: 'swimming / Hana',
-        passage: 'Hana and Sora are good friends. Sora can play soccer very well. Hana is very good at swimming. They go to the pool on Wednesday.',
-        highlightWords: ['Hana', 'swimming'],
-        choices: ['Sora（ソラ）', 'Hana（ハナ）', 'Their teacher（せんせい）'],
-        correct: 1,
-        tip: '「swimming」を たからさがし！おなじ ぶんの さいしょに「Hana」って かいてあるよ！'
       }
     ];
 
     // =========================================================================
-    // 3.5 DAILY SYLLABUS JSON LOADER (GitHub Actions連携)
+    // 3.5 DAILY SYLLABUS JSON & DRILL JSON LOADERS
     // =========================================================================
     async function loadDailySyllabusQuestions() {
       const { dateStr } = getJSTDateParts();
@@ -1176,8 +1107,199 @@
           }
         }
       } catch (e) {
-        console.warn('日替わり問題の読み込みをスキップ（内蔵問題を使用）:', e);
+        console.warn('日替わり問題の読み込みをスキップ:', e);
       }
+    }
+
+    // Drill Marksheet Data
+    let DRILL_DATA = [];
+    let currentDrillId = null;
+    let currentDrillRotate = 0;
+    let drillSelections = {}; // { questionId: 1..4 }
+    let drillGraded = false;
+
+    async function loadDrillData() {
+      try {
+        const res = await fetch(`./drill_data.json?v=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          DRILL_DATA = data;
+          currentDrillId = DRILL_DATA[0].id;
+          currentDrillRotate = DRILL_DATA[0].defaultRotate || 0;
+          if (currentTab === 'drill') renderDrillTab();
+        }
+      } catch (e) {
+        console.warn('drill_data.json の読み込みをスキップ:', e);
+      }
+    }
+
+    function selectDrillLesson(lessonId) {
+      sfxClick();
+      const found = DRILL_DATA.find(d => d.id === lessonId);
+      if (!found) return;
+      currentDrillId = found.id;
+      currentDrillRotate = found.defaultRotate || 0;
+      drillSelections = {};
+      drillGraded = false;
+      renderDrillTab();
+    }
+
+    function rotateDrillImage() {
+      sfxClick();
+      currentDrillRotate = (currentDrillRotate + 90) % 360;
+      applyDrillImageTransform();
+    }
+
+    function applyDrillImageTransform() {
+      const img = document.getElementById('drill-page-img');
+      const zoomImg = document.getElementById('drill-zoom-img');
+      const tf = `rotate(${currentDrillRotate}deg)`;
+      if (img) img.style.transform = tf;
+      if (zoomImg) zoomImg.style.transform = tf;
+    }
+
+    function openDrillZoomModal() {
+      const lesson = DRILL_DATA.find(d => d.id === currentDrillId);
+      if (!lesson) return;
+      sfxClick();
+      const zoomImg = document.getElementById('drill-zoom-img');
+      zoomImg.src = lesson.image;
+      applyDrillImageTransform();
+      document.getElementById('drill-zoom-modal').classList.remove('hidden');
+    }
+
+    function closeDrillZoomModal() {
+      sfxClick();
+      document.getElementById('drill-zoom-modal').classList.add('hidden');
+    }
+
+    function renderDrillTab() {
+      const selectEl = document.getElementById('drill-lesson-select');
+      const listEl = document.getElementById('drill-questions-list');
+      const scoreBadge = document.getElementById('drill-score-badge');
+
+      if (!DRILL_DATA || DRILL_DATA.length === 0) {
+        selectEl.innerHTML = '<option>データなし</option>';
+        listEl.innerHTML = '<p class="text-xs font-bold text-slate-500">drill_data.json を よみこめませんでした。</p>';
+        return;
+      }
+
+      selectEl.innerHTML = DRILL_DATA.map(d =>
+        `<option value="${d.id}" ${d.id === currentDrillId ? 'selected' : ''}>${d.title}</option>`
+      ).join('');
+
+      const lesson = DRILL_DATA.find(d => d.id === currentDrillId) || DRILL_DATA[0];
+      const img = document.getElementById('drill-page-img');
+      img.src = lesson.image;
+      applyDrillImageTransform();
+
+      if (!drillGraded) {
+        scoreBadge.classList.add('hidden');
+      }
+
+      listEl.innerHTML = lesson.questions.map((q) => {
+        const picked = drillSelections[q.id];
+        const isCorrect = drillGraded && picked === q.answer;
+        const isWrong = drillGraded && picked !== q.answer;
+
+        const ovals = [1, 2, 3, 4].map(num => {
+          let cls = 'mark-oval btn-pop';
+          if (drillGraded) {
+            if (num === q.answer) cls += ' correct-ans';
+            else if (num === picked && picked !== q.answer) cls += ' wrong-ans';
+          } else if (picked === num) {
+            cls += ' filled';
+          }
+          return `<button type="button" onclick="pickDrillMark('${q.id}', ${num})" class="${cls}">${num}</button>`;
+        }).join('');
+
+        return `
+          <div class="p-3.5 rounded-2xl border-2 transition ${isCorrect ? 'bg-emerald-50/70 border-emerald-300' : isWrong ? 'bg-orange-50/70 border-orange-300' : 'bg-slate-50/70 border-slate-200'}">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="text-xs font-black text-slate-800">${q.label}</span>
+              ${drillGraded ? `<span class="text-sm font-black ${isCorrect ? 'text-emerald-600' : 'text-rose-500'}">${isCorrect ? '⭕ せいかい！' : `❌ せいかいは ${q.answer}`}</span>` : ''}
+            </div>
+
+            <div class="flex items-center justify-around gap-2 py-1">
+              ${ovals}
+            </div>
+
+            ${drillGraded ? `
+              <div class="mt-3 pt-2.5 border-t border-slate-200/80 space-y-1.5 animate-pop">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-black text-sky-900">${q.audio}</span>
+                  <button type="button" onclick="speakEnglish('${q.audio.replace(/'/g, "\\'")}')"
+                    class="btn-pop px-2.5 py-1 rounded-full bg-sky-500 text-white text-[11px] font-black shadow-sm">
+                    🔊 おとを きく
+                  </button>
+                </div>
+                <p class="text-xs font-bold text-slate-600">やく：${q.translation}</p>
+                <p class="text-xs font-bold text-slate-800 bg-white/90 p-2 rounded-xl border border-slate-200 leading-relaxed">
+                  💡 ${q.tip}
+                </p>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pickDrillMark(qId, num) {
+      if (drillGraded) return;
+      sfxClick();
+      drillSelections[qId] = num;
+      renderDrillTab();
+    }
+
+    function gradeDrillAnswers() {
+      const lesson = DRILL_DATA.find(d => d.id === currentDrillId);
+      if (!lesson) return;
+
+      const answeredCount = lesson.questions.filter(q => drillSelections[q.id]).length;
+      if (answeredCount < lesson.questions.length) {
+        showToast('ぜんぶの もんだいの まるを ぬりつぶしてね！');
+        return;
+      }
+
+      drillGraded = true;
+      let correctCount = 0;
+
+      lesson.questions.forEach(q => {
+        if (drillSelections[q.id] === q.answer) {
+          correctCount++;
+        } else {
+          addRevengeItem({
+            id: q.id,
+            word: `${q.label}：${q.audio}`,
+            meaning: q.translation,
+            magicRule: q.tip
+          });
+        }
+      });
+
+      const scoreBadge = document.getElementById('drill-score-badge');
+      scoreBadge.textContent = `${correctCount} / ${lesson.questions.length} もん せいかい！`;
+      scoreBadge.classList.remove('hidden');
+
+      if (correctCount === lesson.questions.length) {
+        sfxFanfare();
+        launchConfetti();
+        unlockBadge('drill_hero');
+        showToast('🎉 ぜんもん せいかい！すごいよ いちか！');
+      } else {
+        sfxCorrect();
+        showToast('🔥 まちがえた もんだいは リベンジリストに いれたよ！');
+      }
+
+      renderDrillTab();
+    }
+
+    function resetDrillAnswers() {
+      sfxClick();
+      drillSelections = {};
+      drillGraded = false;
+      renderDrillTab();
     }
 
     // =========================================================================
@@ -1313,6 +1435,7 @@
     function updateSpeedButtons() {
       const slow = document.getElementById('speed-slow-btn');
       const normal = document.getElementById('speed-normal-btn');
+      if (!slow || !normal) return;
       const isSlow = state.speechRate <= 0.8;
       slow.className = `btn-pop px-3 py-1.5 rounded-xl text-xs font-black border-2 transition ${isSlow ? 'bg-sky-500 text-white border-sky-500 shadow-sm' : 'bg-white text-slate-600 border-slate-200'}`;
       normal.className = `btn-pop px-3 py-1.5 rounded-xl text-xs font-black border-2 transition ${!isSlow ? 'bg-sky-500 text-white border-sky-500 shadow-sm' : 'bg-white text-slate-600 border-slate-200'}`;
@@ -1350,14 +1473,25 @@
     }
 
     // =========================================================================
-    // 7. TAB NAVIGATION
+    // 7. TAB NAVIGATION (5 TABS)
     // =========================================================================
     let currentTab = 'mission';
 
     function switchTab(tabName) {
       sfxClick();
       currentTab = tabName;
-      ['mission', 'quiz', 'calendar', 'revenge'].forEach(t => {
+
+      // ドリルタブだけタブレット横画面で広く使う
+      const mainEl = document.getElementById('main-container');
+      if (tabName === 'drill') {
+        mainEl.classList.remove('max-w-xl');
+        mainEl.classList.add('max-w-5xl');
+      } else {
+        mainEl.classList.remove('max-w-5xl');
+        mainEl.classList.add('max-w-xl');
+      }
+
+      ['mission', 'drill', 'quiz', 'calendar', 'revenge'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
         const navBtn = document.getElementById(`nav-${t}`);
         if (t === tabName) {
@@ -1370,6 +1504,7 @@
       });
 
       if (tabName === 'mission') renderMissionTab();
+      if (tabName === 'drill') renderDrillTab();
       if (tabName === 'quiz') renderQuizTab();
       if (tabName === 'calendar') renderCalendarTab();
       if (tabName === 'revenge') renderRevengeTab();
@@ -2019,6 +2154,7 @@
       updateHeaderUI();
       switchTab('mission');
       loadDailySyllabusQuestions();
+      loadDrillData();
     });
   </script>
 </body>
