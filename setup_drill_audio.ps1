@@ -31,9 +31,9 @@ foreach ($lesson in $lessons) {
         foreach ($af in $files) {
             $trackNo = if ($af.Name -match '^(\d+)_') { "トラック$($Matches[1])" } else { "音声" }
             $kind = if ($af.Name -match 'rei') { "れいぶん" }
-                    elseif ($af.Name -match 'yattemiyo') { "やってみよう！" }
-                    elseif ($af.Name -match 'kiitemiyou') { "きいてみよう！" }
-                    else { "おんせい" }
+            elseif ($af.Name -match 'yattemiyo') { "やってみよう！" }
+            elseif ($af.Name -match 'kiitemiyou') { "きいてみよう！" }
+            else { "おんせい" }
 
             $matched += [PSCustomObject]@{
                 label = "🔊 $trackNo（$kind）"
@@ -46,7 +46,8 @@ foreach ($lesson in $lessons) {
 
     if ($lesson.PSObject.Properties['audioFiles']) {
         $lesson.audioFiles = $matched
-    } else {
+    }
+    else {
         $lesson | Add-Member -NotePropertyName "audioFiles" -NotePropertyValue $matched
     }
 }
