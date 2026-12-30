@@ -1,0 +1,153 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const API_KEY = process.env.GEMINI_API_KEY;
+if (!API_KEY) {
+  console.error('❌ GEMINI_API_KEY が設定されていません。');
+  process.exit(1);
+}
+
+const ROOT = process.cwd();
+const SYLLABUS_PATH = path.join(ROOT, 'syllabus.txt');
+const HISTORY_PATH = path.join(ROOT, 'question_history.json');
+const OUTPUT_PATH = path.join(ROOT, 'daily_questions.json');
+
+const START_DATE_JST = '2026-12-29'; // Day 1
+const DAILY_COUNT = 8; // 1日に生成する問題数（リスニング4問＋リーディング4問）
+
+// 日本時間（JST）の YYYY-MM-DD を取得
+function getJstDateStr(date = new Date()) {
+  const jst = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+  return jst.toISOString().slice(0, 10);
+}
+
+// 開始日からの経過日数（Day 1〜26）を計算
+function getMissionDay(todayStr) {
+  const start = new Date(`${START_DATE_JST}T00:00:00Z`);
+  const today = new Date(`${todayStr}T00:00:00Z`);
+  const diffDays = Math.floor((today - start) / (1000 * 60 * 60 * 24)) + 1;
+  return Math.max(1, Math.min(26, diffDays));
+}
+
+// 重複判定用フィンガープリント（大文字小文字・記号・空白の揺れを吸収）
+function fingerprint(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '')
+    .slice(0, 100);
+}
+
+async function callGemini(promptText) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(API_KEY)}`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: promptText }] }],
+      generationConfig: {
+        responseMimeType: 'application/json',
+        temperature: 0.9
+      }
+    })
+  });
+
+  if (!res.ok) {
+    const errBody = await res.text();
+    throw new Error(`Gemini API Error (${res.status}): ${errBody}`);
+  }
+
+  const data = await res.json();
+  const raw = data.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!raw) throw new Error('Gemini APIから空のレスポンスが返されました。');
+  return JSON.parse(raw);
+}
+
+async function main() {
+  const today = getJstDateStr();
+  const dayNumber = getMissionDay(today);
+
+  const syllabus = fs.readFileSync(SYLLABUS_PATH, 'utf-8');
+  const history = fs.existsSync(HISTORY_PATH)
+    ? JSON.parse(fs.readFileSync(HISTORY_PATH, 'utf-8'))
+    : [];
+
+  const existingFingerprints = new Set(history.map((item) => fingerprint(item.keyText)));
+  const recentBannedList = history.slice(-200).map((item) => `- ${item.keyText}`).join('\n');
+
+  const prompt = `
+あなたは小学3年生（いちか）専属の英検4級カリスマ講師です。
+以下の【シラバス（Knowledge）】に基づき、${today}（Day ${dayNumber} / 全26日）のための完全新作問題を【${DAILY_COUNT}問】作成してください。
+
+【シラバス（Knowledge）】
+${syllabus}
+
+【必須作成ルール】
+1. 合計${DAILY_COUNT}問のうち、半分（${Math.floor(DAILY_COUNT / 2)}問）は type: "listening"（英語音声テキスト audioText を使うリスニング問題）、残りは Day ${dayNumber} のフェーズに合った type: "reading"（大問1・大問2・大問3など）にすること。
+2. 4択（choices は必ず4つ、answerIndex は 0〜3 の整数）。
+3. 日本語の質問文・ヒント・解説は、小学3年生がひとりで読めるようひらがな多め（難しい漢字はかっこでふりがな）にし、文法用語は一切使わないこと。
+4. 以下の【過去に出題済みの問題リスト】と同一・酷似する英文・質問は絶対に出さないこと。主語・動詞・シチュエーションを毎日新しく変えること。
+
+【過去に出題済みの問題リスト（出題禁止）】
+${recentBannedList || '（まだありません）'}
+
+【出力形式：JSONオブジェクトのみ】
+{
+  "theme": "今日のテーマ（小3向けの楽しい一言タイトル）",
+  "questions": [
+    {
+      "id": "${today}-1",
+      "type": "listening",
+      "part": "リスニング",
+      "audioText": "What did you do last Sunday?",
+      "question": "えいごを きいて、いちばん いい こたえを えらぼう！",
+      "choices": ["I visited my grandmother.", "I go to the library.", "Yes, it is.", "At seven o'clock."],
+      "answerIndex": 0,
+      "hint": "さいしょの「What（なに）」と「last Sunday（せんしゅうの日ようび）」に注目（ちゅうもく）！",
+      "explanation": "「せんしゅうの日ようびに なにをしたの？」ときいているよ。きのうタイムマシンの visited（いった・たずねた）が せいかい！"
+    }
+  ]
+}
+`;
+
+  console.log(`🎯 Generating Day ${dayNumber} (${today}) questions...`);
+  const generated = await callGemini(prompt);
+  const rawQuestions = Array.isArray(generated.questions) ? generated.questions : [];
+
+  // 厳密な重複チェック
+  const accepted = [];
+  for (const q of rawQuestions) {
+    const keyText = q.type === 'listening' ? q.audioText : q.question;
+    const fp = fingerprint(keyText);
+    if (!fp || existingFingerprints.has(fp)) {
+      console.log(`⚠️ 重複をスキップ: ${keyText}`);
+      continue;
+    }
+    if (!Array.isArray(q.choices) || q.choices.length !== 4) continue;
+
+    existingFingerprints.add(fp);
+    accepted.push(q);
+    history.push({ date: today, day: dayNumber, type: q.type, keyText });
+  }
+
+  if (accepted.length === 0) {
+    throw new Error('有効な新規問題が1問も生成されませんでした。');
+  }
+
+  const outputPayload = {
+    date: today,
+    day: dayNumber,
+    theme: generated.theme || `Day ${dayNumber} きょうのスペシャルチャレンジ`,
+    generatedAt: new Date().toISOString(),
+    questions: accepted
+  };
+
+  fs.writeFileSync(OUTPUT_PATH, JSON.stringify(outputPayload, null, 2) + '\n', 'utf-8');
+  fs.writeFileSync(HISTORY_PATH, JSON.stringify(history, null, 2) + '\n', 'utf-8');
+
+  console.log(`✅ 完了！ ${accepted.length}問を daily_questions.json に保存しました（累計履歴: ${history.length}問）。`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
