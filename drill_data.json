@@ -30,7 +30,7 @@
   <style>
     :root {
       --font-main: 'M PLUS Rounded 1c', 'Inter', sans-serif;
-    }
+}
 
     body {
       font-family: var(--font-main);
@@ -38,70 +38,83 @@
       color: #1E293B;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
-    }
+}
 
     ruby rt {
       font-size: 0.58em;
       font-weight: 700;
       color: #64748B;
       letter-spacing: 0.02em;
-    }
+}
 
     .btn-pop {
-      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
-    }
+      transition: transform 0.12s cubic-bezier(0.34,
+    1.56,
+    0.64,
+    1), box-shadow 0.12s ease;
+}
 
     .btn-pop:active {
       transform: scale(0.95) translateY(2px);
-    }
+}
 
     .card-soft {
       background: #FFFFFF;
       border-radius: 1.5rem;
-      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
+      box-shadow: 0 6px 20px rgba(56,
+    189,
+    248,
+    0.12),
+    0 2px 6px rgba(15,
+    23,
+    42,
+    0.04);
+}
 
     .tab-active {
       color: #0284C7;
       background-color: #E0F2FE;
       transform: translateY(-2px);
-    }
+}
 
     @keyframes floatHeart {
-      0% {
+    0% {
         transform: translateY(0) scale(0.8);
         opacity: 0;
-      }
+    }
 
       20% {
         opacity: 1;
-      }
+    }
 
       100% {
         transform: translateY(-160px) scale(1.35);
         opacity: 0;
-      }
     }
+}
 
     .heart-float {
       animation: floatHeart 1.8s ease-out forwards;
-    }
+}
 
     @keyframes popIn {
-      0% {
+    0% {
         transform: scale(0.85);
         opacity: 0;
-      }
+    }
 
       100% {
         transform: scale(1);
         opacity: 1;
-      }
     }
+}
 
     .animate-pop {
-      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
+      animation: popIn 0.25s cubic-bezier(0.34,
+    1.56,
+    0.64,
+    1) forwards;
+}
 
     .highlight-treasure {
       background-color: #FEF08A;
@@ -110,9 +123,8 @@
       border-radius: 6px;
       font-weight: 800;
       color: #92400E;
-    }
-
-    /* マークシート楕円スタイル */
+}
+/* マークシート楕円スタイル */
     .mark-oval {
       width: 56px;
       height: 36px;
@@ -126,7 +138,7 @@
       align-items: center;
       justify-content: center;
       transition: all 0.15s ease;
-    }
+}
 
     .mark-oval.filled {
       background-color: #1E293B;
@@ -134,28 +146,28 @@
       color: #FFFFFF;
       box-shadow: inset 0 0 0 3px #334155;
       transform: scale(1.06);
-    }
+}
 
     .mark-oval.correct-ans {
       background-color: #10B981;
       border-color: #059669;
       color: #FFFFFF;
-    }
+}
 
     .mark-oval.wrong-ans {
       background-color: #F43F5E;
       border-color: #E11D48;
       color: #FFFFFF;
-    }
+}
 
-    .no-scrollbar::-webkit-scrollbar {
+    .no-scrollbar: :-webkit-scrollbar {
       display: none;
-    }
+}
 
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
-    }
+}
   </style>
 </head>
 
@@ -691,16 +703,19 @@
 
   <script>
     // =========================================================================
-    // 0. ONI (SABORI CHECK) OVERLAY LOGIC
-    // =========================================================================
+// 0. ONI (SABORI CHECK) OVERLAY LOGIC
+// =========================================================================
     (() => {
       function getTodayStr() {
         const d = new Date();
         const y = d.getFullYear();
         const m = String(d.getMonth() + 1).padStart(2, '0');
         const day = String(d.getDate()).padStart(2, '0');
-        return `${y}-${m}-${day}`;
-      }
+        return `${y
+        }-${m
+        }-${day
+        }`;
+    }
 
       function getYesterdayStr() {
         const d = new Date();
@@ -708,18 +723,21 @@
         const y = d.getFullYear();
         const m = String(d.getMonth() + 1).padStart(2, '0');
         const day = String(d.getDate()).padStart(2, '0');
-        return `${y}-${m}-${day}`;
-      }
+        return `${y
+        }-${m
+        }-${day
+        }`;
+    }
 
       const ONI_STORAGE_KEYS = {
         FIRST_OPEN: 'ichika_first_open_date',
         LAST_CLEARED: 'ichika_last_cleared_date',
         LAST_ONI_SHOWN: 'ichika_last_oni_shown_date'
-      };
+    };
 
       window.markTodayMissionCleared = function () {
         localStorage.setItem(ONI_STORAGE_KEYS.LAST_CLEARED, getTodayStr());
-      };
+    };
 
       function shouldShowOni() {
         if (new URLSearchParams(location.search).get('test_oni') === '1') {
@@ -745,7 +763,7 @@
         }
 
         return false;
-      }
+    }
 
       function initOniCheck() {
         if (!shouldShowOni()) return;
@@ -765,16 +783,18 @@
           try {
             if (overlay.requestFullscreen) {
               await overlay.requestFullscreen();
-            } else if (overlay.webkitRequestFullscreen) {
+                } else if (overlay.webkitRequestFullscreen) {
               await overlay.webkitRequestFullscreen();
-            }
-          } catch (e) { }
+                }
+            } catch (e) {}
 
           video.muted = false;
           video.volume = 1.0;
           video.currentTime = 0;
           video.play().catch(err => console.error('再生エラー:', err));
-        }, { once: true });
+        },
+        { once: true
+        });
 
         video.addEventListener('ended', () => {
           afterBar.classList.remove('hidden');
@@ -783,24 +803,25 @@
         closeBtn.addEventListener('click', () => {
           localStorage.setItem(ONI_STORAGE_KEYS.LAST_ONI_SHOWN, getTodayStr());
           if (document.fullscreenElement) {
-            document.exitFullscreen().catch(() => { });
-          }
+            document.exitFullscreen().catch(() => {});
+            }
           overlay.classList.add('hidden');
         });
-      }
+    }
 
       window.addEventListener('DOMContentLoaded', initOniCheck);
-    })();
+})();
 
     // =========================================================================
-    // 1. STATE & PERSISTENCE (localStorage)
-    // =========================================================================
+// 1. STATE & PERSISTENCE (localStorage)
+// =========================================================================
     const STORAGE_KEY = 'ichika_eiken4_sprint_v1';
 
     const DEFAULT_STATE = {
       completedDays: [],
       lessonStatus: {},
-      badges: ['start_hero'],
+      badges: ['start_hero'
+    ],
       hugTickets: 1,
       hugUsedCount: 0,
       revengeList: [],
@@ -810,7 +831,7 @@
       dailyChecks: {},
       claimedRewardDays: [],
       selectedMode: null
-    };
+};
 
     let state = loadState();
 
@@ -820,20 +841,19 @@
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
         const parsed = JSON.parse(raw);
         return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
-      } catch (e) {
+    } catch (e) {
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
-      }
     }
+}
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) { }
-    }
-
-    // =========================================================================
-    // 2. JST DATE HELPERS & COUNTDOWN TO 2027-01-24
-    // =========================================================================
+    } catch (e) {}
+}
+// =========================================================================
+// 2. JST DATE HELPERS & COUNTDOWN TO 2027-01-24
+// =========================================================================
     function getJSTDateParts() {
       const now = new Date();
       const jstMs = now.getTime() + (now.getTimezoneOffset() + 540) * 60000;
@@ -842,35 +862,41 @@
       const m = String(jst.getMonth() + 1).padStart(2, '0');
       const d = String(jst.getDate()).padStart(2, '0');
       return {
-        dateStr: `${y}-${m}-${d}`,
+        dateStr: `${y
+        }-${m
+        }-${d
+        }`,
         month: jst.getMonth() + 1,
         day: jst.getDate(),
         dow: jst.getDay(),
         jstDateObj: new Date(y, jst.getMonth(), jst.getDate())
-      };
-    }
+    };
+}
 
     function getDaysUntilExam() {
-      const { jstDateObj } = getJSTDateParts();
-      const examDate = new Date(2027, 0, 24);
+      const { jstDateObj
+    } = getJSTDateParts();
+      const examDate = new Date(2027,
+    0,
+    24);
       const diffMs = examDate.getTime() - jstDateObj.getTime();
       return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-    }
+}
 
     function getRecommendedMode() {
-      const { dateStr, dow } = getJSTDateParts();
+      const { dateStr, dow
+    } = getJSTDateParts();
       if (dateStr === '2026-12-31' || dateStr === '2027-01-01' || dateStr === '2027-01-02') {
         return 'holiday';
-      }
+    }
       if (dow === 3) return 'swim';
       if (dow === 1 || dow === 5) return 'kumon';
       if (dow === 6) return 'piano';
       return 'battle';
-    }
-
-    // =========================================================================
-    // 3. DATA: MODES, 26-DAY CALENDAR, DRILL LESSONS, BADGES, QUIZZES
-    // =========================================================================
+}
+// =========================================================================
+// 3. DATA: MODES, 26-DAY CALENDAR, DRILL LESSONS, BADGES, QUIZZES
+// =========================================================================
     const MODES = {
       swim: {
         id: 'swim',
@@ -887,7 +913,7 @@
           '🗣️ 1つだけ えいごを まねして いってみる',
           '💖 きょうは これで ストップ！ママと ギューッして はやく ねる'
         ]
-      },
+    },
       kumon: {
         id: 'kumon',
         icon: '✏️',
@@ -903,7 +929,7 @@
           '👂 「さいしょの1ご キャッチ」を 3もん きく',
           '🔥 まちがえた もんだいがあったら リベンジリストを 1かい みる'
         ]
-      },
+    },
       piano: {
         id: 'piano',
         icon: '🎹',
@@ -919,7 +945,7 @@
           '👂 「さいしょの1ご キャッチ」を 3もん クリア',
           '📘 ドリルの おんせいを 1トラックだけ リズムよく きく'
         ]
-      },
+    },
       battle: {
         id: 'battle',
         icon: '🔥',
@@ -935,7 +961,7 @@
           '🗺️ 「3ステップ たからさがし」または「まほうルール」を 3もん チャレンジ',
           '👂 さいごに 「さいしょの1ご キャッチ」を 3もん きいて しあげ！'
         ]
-      },
+    },
       holiday: {
         id: 'holiday',
         icon: '🎍',
@@ -950,129 +976,176 @@
           '🎍 おでかけや おしょうがつを おもいきり たのしむ！',
           '💖 ママと いっぱい あそんで ギューッと ハグする！'
         ]
-      }
-    };
+    }
+};
 
     const DRILL_LESSONS = [
       '5きゅうおさらい', 'LESSON 1', 'LESSON 2', 'LESSON 3',
       'LESSON 4', 'LESSON 5', 'LESSON 6', 'LESSON 7',
       'LESSON 8', 'LESSON 9', 'LESSON 10', 'LESSON 11',
       'LESSON 12', 'よそうもんだい'
-    ];
+];
 
     const CALENDAR_DATA = [
-      { date: '2026-12-29', label: '12/29(火)', phase: 1, mode: 'battle', time: '15ふん', mission: '【ドリルとうちゃくまち】みみトレ「さいしょの1ご キャッチ」＆くもんちょきんチェック' },
-      { date: '2026-12-30', label: '12/30(水)', phase: 1, mode: 'swim', time: '5ふん', mission: 'AI・アプリで おはなしクイズ 3もんだけ！（すいえいがおやすみなら10ふんOK）' },
-      { date: '2026-12-31', label: '12/31(木)', phase: 1, mode: 'holiday', time: '0ふん', mission: '🎍 かんぜん おやすみ！おでかけ＆ママと たっぷり あそぼう' },
-      { date: '2027-01-01', label: '1/1(金)', phase: 1, mode: 'holiday', time: '0ふん', mission: '🎍 おしょうがつ チャージ日！えいごは おやすみで 100てん！' },
-      { date: '2027-01-02', label: '1/2(土)', phase: 1, mode: 'holiday', time: '0ふん', mission: '🎍 おでかけ＆さいしゅうチャージ（合格ドリル 4訂版を てのもとに じゅんび）' },
-      { date: '2027-01-03', label: '1/3(日)', phase: 1, mode: 'battle', time: '25ふん', mission: 'ドリルしどう！「5きゅうのおさらい」＋LESSON 1・2（まよったら★しるしで すいすい！）' },
-      { date: '2027-01-04', label: '1/4(月)', phase: 1, mode: 'kumon', time: '10ふん', mission: 'LESSON 3のおんせいを きいて 2たくスピードクイズ' },
-      { date: '2027-01-05', label: '1/5(火)', phase: 1, mode: 'battle', time: '25ふん', mission: 'LESSON 4・5・6＋ふぞくおんせい（★しるしで こうそくつうか！）' },
-      { date: '2027-01-06', label: '1/6(水)', phase: 1, mode: 'swim', time: '5ふん', mission: 'つくえきんし！LESSON 1〜6の おんせいを みみだけ 3もん きいて おわり' },
-      { date: '2027-01-07', label: '1/7(木)', phase: 1, mode: 'battle', time: '25ふん', mission: 'LESSON 7・8・9＋ふぞくおんせい（さいしょの1ご チェック）' },
-      { date: '2027-01-08', label: '1/8(金)', phase: 1, mode: 'kumon', time: '10ふん', mission: 'LESSON 10・11のポイントを 2たくクイズ＆キャッチボールで さきどり' },
-      { date: '2027-01-09', label: '1/9(土)', phase: 1, mode: 'piano', time: '10ふん', mission: 'LESSON 12＋リズムおんどく → 🎉 これで ドリル1しゅうめ かんそう！' },
-      { date: '2027-01-10', label: '1/10(日)', phase: 2, mode: 'battle', time: '25ふん', mission: '★しるしリベンジ（L1〜6）＋「だれが＋どうする がったいパズル」とっくん' },
-      { date: '2027-01-11', label: '1/11(月)', phase: 2, mode: 'kumon', time: '10ふん', mission: 'リベンジリスト 2たくクイズ＋ふぞくおんせい 5もん' },
-      { date: '2027-01-12', label: '1/12(火)', phase: 2, mode: 'battle', time: '25ふん', mission: '★しるしリベンジ（L7〜12）＋「3ステップ たからさがし」とっくん' },
-      { date: '2027-01-13', label: '1/13(水)', phase: 2, mode: 'swim', time: '5ふん', mission: 'つくえきんし！みみだけ リスニング 3もん → ママハグで はやね' },
-      { date: '2027-01-14', label: '1/14(木)', phase: 2, mode: 'battle', time: '25ふん', mission: 'みみトレ しゅうちゅうこうりゃく＋だいもん1・2 スピードれんしゅう' },
-      { date: '2027-01-15', label: '1/15(金)', phase: 2, mode: 'kumon', time: '10ふん', mission: 'よくでる へんじキャッチボール＆リベンジクイズ' },
-      { date: '2027-01-16', label: '1/16(土)', phase: 2, mode: 'piano', time: '10ふん', mission: 'えいごの リズムおんどく＆ふぞくおんせい まねっこ 10ふん' },
-      { date: '2027-01-17', label: '1/17(日)', phase: 2, mode: 'battle', time: '30ふん', mission: '📝 かんまつ<ruby>予想<rt>よそう</rt></ruby>もんだい（1かいめ）に はつちょうせん！マークシートれんしゅう' },
-      { date: '2027-01-18', label: '1/18(月)', phase: 3, mode: 'kumon', time: '10ふん', mission: '<ruby>予想<rt>よそう</rt></ruby>もんだいで まちがえた もんだいだけ 2たくリベンジクイズ' },
-      { date: '2027-01-19', label: '1/19(火)', phase: 3, mode: 'battle', time: '25ふん', mission: '<ruby>予想<rt>よそう</rt></ruby>もんだいの ときなおし（パズル・たからさがし・みみトレ かくにん）' },
-      { date: '2027-01-20', label: '1/20(水)', phase: 3, mode: 'swim', time: '5ふん', mission: 'つくえきんし！「もう ききとれる おんせい」を 3もんだけ きいて にっこり！' },
-      { date: '2027-01-21', label: '1/21(木)', phase: 3, mode: 'battle', time: '30ふん', mission: 'AIさくせい そっくり<ruby>予想<rt>よそう</rt></ruby>もんだいで ひっき35ふん ペースはいぶんチェック' },
-      { date: '2027-01-22', label: '1/22(金)', phase: 3, mode: 'kumon', time: '10ふん', mission: '「いちかの リベンジリスト」さいしゅうクリアまつり！' },
-      { date: '2027-01-23', label: '1/23(土)', phase: 3, mode: 'piano', time: '10ふん', mission: '🌟 あたらしいことは やらない！ぜったい とける おんせいと あいことばだけ かくにん' },
-      { date: '2027-01-24', label: '1/24(日)', phase: 3, mode: 'battle', time: '3ふん', mission: '🏆 えいけん4きゅう ほんばん！とくいな おんせいを 3もん きいて ニコニコで ごうかく！' }
-    ];
+    { date: '2026-12-29', label: '12/29(火)', phase: 1, mode: 'battle', time: '15ふん', mission: '【ドリルとうちゃくまち】みみトレ「さいしょの1ご キャッチ」＆くもんちょきんチェック'
+    },
+    { date: '2026-12-30', label: '12/30(水)', phase: 1, mode: 'swim', time: '5ふん', mission: 'AI・アプリで おはなしクイズ 3もんだけ！（すいえいがおやすみなら10ふんOK）'
+    },
+    { date: '2026-12-31', label: '12/31(木)', phase: 1, mode: 'holiday', time: '0ふん', mission: '🎍 かんぜん おやすみ！おでかけ＆ママと たっぷり あそぼう'
+    },
+    { date: '2027-01-01', label: '1/1(金)', phase: 1, mode: 'holiday', time: '0ふん', mission: '🎍 おしょうがつ チャージ日！えいごは おやすみで 100てん！'
+    },
+    { date: '2027-01-02', label: '1/2(土)', phase: 1, mode: 'holiday', time: '0ふん', mission: '🎍 おでかけ＆さいしゅうチャージ（合格ドリル 4訂版を てのもとに じゅんび）'
+    },
+    { date: '2027-01-03', label: '1/3(日)', phase: 1, mode: 'battle', time: '25ふん', mission: 'ドリルしどう！「5きゅうのおさらい」＋LESSON 1・2（まよったら★しるしで すいすい！）'
+    },
+    { date: '2027-01-04', label: '1/4(月)', phase: 1, mode: 'kumon', time: '10ふん', mission: 'LESSON 3のおんせいを きいて 2たくスピードクイズ'
+    },
+    { date: '2027-01-05', label: '1/5(火)', phase: 1, mode: 'battle', time: '25ふん', mission: 'LESSON 4・5・6＋ふぞくおんせい（★しるしで こうそくつうか！）'
+    },
+    { date: '2027-01-06', label: '1/6(水)', phase: 1, mode: 'swim', time: '5ふん', mission: 'つくえきんし！LESSON 1〜6の おんせいを みみだけ 3もん きいて おわり'
+    },
+    { date: '2027-01-07', label: '1/7(木)', phase: 1, mode: 'battle', time: '25ふん', mission: 'LESSON 7・8・9＋ふぞくおんせい（さいしょの1ご チェック）'
+    },
+    { date: '2027-01-08', label: '1/8(金)', phase: 1, mode: 'kumon', time: '10ふん', mission: 'LESSON 10・11のポイントを 2たくクイズ＆キャッチボールで さきどり'
+    },
+    { date: '2027-01-09', label: '1/9(土)', phase: 1, mode: 'piano', time: '10ふん', mission: 'LESSON 12＋リズムおんどく → 🎉 これで ドリル1しゅうめ かんそう！'
+    },
+    { date: '2027-01-10', label: '1/10(日)', phase: 2, mode: 'battle', time: '25ふん', mission: '★しるしリベンジ（L1〜6）＋「だれが＋どうする がったいパズル」とっくん'
+    },
+    { date: '2027-01-11', label: '1/11(月)', phase: 2, mode: 'kumon', time: '10ふん', mission: 'リベンジリスト 2たくクイズ＋ふぞくおんせい 5もん'
+    },
+    { date: '2027-01-12', label: '1/12(火)', phase: 2, mode: 'battle', time: '25ふん', mission: '★しるしリベンジ（L7〜12）＋「3ステップ たからさがし」とっくん'
+    },
+    { date: '2027-01-13', label: '1/13(水)', phase: 2, mode: 'swim', time: '5ふん', mission: 'つくえきんし！みみだけ リスニング 3もん → ママハグで はやね'
+    },
+    { date: '2027-01-14', label: '1/14(木)', phase: 2, mode: 'battle', time: '25ふん', mission: 'みみトレ しゅうちゅうこうりゃく＋だいもん1・2 スピードれんしゅう'
+    },
+    { date: '2027-01-15', label: '1/15(金)', phase: 2, mode: 'kumon', time: '10ふん', mission: 'よくでる へんじキャッチボール＆リベンジクイズ'
+    },
+    { date: '2027-01-16', label: '1/16(土)', phase: 2, mode: 'piano', time: '10ふん', mission: 'えいごの リズムおんどく＆ふぞくおんせい まねっこ 10ふん'
+    },
+    { date: '2027-01-17', label: '1/17(日)', phase: 2, mode: 'battle', time: '30ふん', mission: '📝 かんまつ<ruby>予想<rt>よそう</rt></ruby>もんだい（1かいめ）に はつちょうせん！マークシートれんしゅう'
+    },
+    { date: '2027-01-18', label: '1/18(月)', phase: 3, mode: 'kumon', time: '10ふん', mission: '<ruby>予想<rt>よそう</rt></ruby>もんだいで まちがえた もんだいだけ 2たくリベンジクイズ'
+    },
+    { date: '2027-01-19', label: '1/19(火)', phase: 3, mode: 'battle', time: '25ふん', mission: '<ruby>予想<rt>よそう</rt></ruby>もんだいの ときなおし（パズル・たからさがし・みみトレ かくにん）'
+    },
+    { date: '2027-01-20', label: '1/20(水)', phase: 3, mode: 'swim', time: '5ふん', mission: 'つくえきんし！「もう ききとれる おんせい」を 3もんだけ きいて にっこり！'
+    },
+    { date: '2027-01-21', label: '1/21(木)', phase: 3, mode: 'battle', time: '30ふん', mission: 'AIさくせい そっくり<ruby>予想<rt>よそう</rt></ruby>もんだいで ひっき35ふん ペースはいぶんチェック'
+    },
+    { date: '2027-01-22', label: '1/22(金)', phase: 3, mode: 'kumon', time: '10ふん', mission: '「いちかの リベンジリスト」さいしゅうクリアまつり！'
+    },
+    { date: '2027-01-23', label: '1/23(土)', phase: 3, mode: 'piano', time: '10ふん', mission: '🌟 あたらしいことは やらない！ぜったい とける おんせいと あいことばだけ かくにん'
+    },
+    { date: '2027-01-24', label: '1/24(日)', phase: 3, mode: 'battle', time: '3ふん', mission: '🏆 えいけん4きゅう ほんばん！とくいな おんせいを 3もん きいて ニコニコで ごうかく！'
+    }
+];
 
     const BADGES_CATALOG = [
-      { id: 'start_hero', icon: '🌟', name: 'スタートきねん' },
-      { id: 'first_mission', icon: '🎯', name: 'はつミッション' },
-      { id: 'drill_hero', icon: '📘', name: 'ドリルマスター' },
-      { id: 'ear_master', icon: '👂', name: 'みみトレめいじん' },
-      { id: 'magic_master', icon: '🧩', name: 'まほうマスター' },
-      { id: 'treasure_hunter', icon: '🗺️', name: 'たからハンター' },
-      { id: 'revenge_slayer', icon: '🔥', name: 'リベンジせいは' },
-      { id: 'streak_5', icon: '⚡', name: '5れんぞくせいかい' },
-      { id: 'mom_hug_lover', icon: '💖', name: 'ママハグだいすき' }
-    ];
+    { id: 'start_hero', icon: '🌟', name: 'スタートきねん'
+    },
+    { id: 'first_mission', icon: '🎯', name: 'はつミッション'
+    },
+    { id: 'drill_hero', icon: '📘', name: 'ドリルマスター'
+    },
+    { id: 'ear_master', icon: '👂', name: 'みみトレめいじん'
+    },
+    { id: 'magic_master', icon: '🧩', name: 'まほうマスター'
+    },
+    { id: 'treasure_hunter', icon: '🗺️', name: 'たからハンター'
+    },
+    { id: 'revenge_slayer', icon: '🔥', name: 'リベンジせいは'
+    },
+    { id: 'streak_5', icon: '⚡', name: '5れんぞくせいかい'
+    },
+    { id: 'mom_hug_lover', icon: '💖', name: 'ママハグだいすき'
+    }
+];
 
     let LISTEN_QUESTIONS = [
-      {
+    {
         id: 'l1',
         audio: 'Where is the library?',
         firstWord: 'Where（どこ）',
         prompt: 'さいしょの 1ご を キャッチ！どんな いみかな？',
-        choices: ['としょかんは どこですか？', 'としょかんは いつ あきますか？', 'としょかんは だれの ものですか？'],
+        choices: ['としょかんは どこですか？', 'としょかんは いつ あきますか？', 'としょかんは だれの ものですか？'
+        ],
         correct: 0,
         tip: '「Where（ウェア）＝ どこ！」さいしょに ウェア が きこえたら、ばしょを きいてるよ！'
-      },
-      {
+    },
+    {
         id: 'l2',
         audio: 'When did you go to the park?',
         firstWord: 'When（いつ）',
         prompt: 'さいしょの 1ご を キャッチ！なにを きいてるかな？',
-        choices: ['だれと こうえんに いったの？', 'いつ こうえんに いったの？', 'どうやって こうえんに いったの？'],
+        choices: ['だれと こうえんに いったの？', 'いつ こうえんに いったの？', 'どうやって こうえんに いったの？'
+        ],
         correct: 1,
         tip: '「When（ウェン）＝ いつ！」ウェン が きこえたら、ひにちや じかんを こたえるよ！'
-      },
-      {
+    },
+    {
         id: 'l3',
         audio: 'How many apples do you have?',
         firstWord: 'How many（いくつ）',
         prompt: 'さいしょの ことばを キャッチ！',
-        choices: ['りんごは すきですか？', 'りんごは どこに ありますか？', 'りんごを いくつ もっていますか？'],
+        choices: ['りんごは すきですか？', 'りんごは どこに ありますか？', 'りんごを いくつ もっていますか？'
+        ],
         correct: 2,
         tip: '「How many（ハウメニー）＝ いくつ！」すうじ（3こ、5こ など）を こたえる あいずだよ！'
-      }
-    ];
+    }
+];
 
     let MAGIC_QUESTIONS = [
-      {
+    {
         id: 'm1',
         tag: '⏰ きのうタイムマシン',
         audio: 'I went to the zoo yesterday.',
         prompt: 'きのう どうぶつえんに「いった」よ！<br>I (  ) to the zoo yesterday.',
-        choices: ['go', 'went'],
+        choices: ['go', 'went'
+        ],
         correct: 1,
         tip: '「きのう（yesterday）」が あったら きのうタイムマシン！go は went（いった）に へんしん！'
-      },
-      {
+    },
+    {
         id: 'm2',
         tag: '✨ 〜したいへんしん',
         audio: 'I want to play the piano.',
         prompt: 'ピアノを「ひきたい」な！<br>I want (  ) play the piano.',
-        choices: ['to', 'in'],
+        choices: ['to', 'in'
+        ],
         correct: 0,
         tip: '「want to（ウォント トゥ）＝ 〜したいへんしん！」want の つぎは かならず to だよ！'
-      }
-    ];
+    }
+];
 
     let TREASURE_QUESTIONS = [
-      {
+    {
         id: 't1',
         question: 'When does Mika have piano lessons?（ミカの ピアノは いつ？）',
         keyword: 'piano / Saturday',
         passage: 'Mika is nine years old. She likes music very much. She has piano lessons on Saturday. Her teacher is very kind.',
-        highlightWords: ['piano', 'Saturday'],
-        choices: ['On Sunday（にちようび）', 'On Saturday（どようび）', 'On Monday（げつようび）'],
+        highlightWords: ['piano', 'Saturday'
+        ],
+        choices: ['On Sunday（にちようび）', 'On Saturday（どようび）', 'On Monday（げつようび）'
+        ],
         correct: 1,
         tip: 'たからさがし せいこう！「piano」の すぐ うしろに「on Saturday」が あったね！'
-      }
-    ];
+    }
+];
 
     // =========================================================================
-    // 3.5 DAILY SYLLABUS JSON & DRILL JSON LOADERS
-    // =========================================================================
+// 3.5 DAILY SYLLABUS JSON & DRILL JSON LOADERS
+// =========================================================================
     async function loadDailySyllabusQuestions() {
-      const { dateStr } = getJSTDateParts();
+      const { dateStr
+    } = getJSTDateParts();
       try {
-        const res = await fetch(`./daily_questions.json?v=${dateStr}`, { cache: 'no-store' });
+        const res = await fetch(`./daily_questions.json?v=${dateStr
+        }`,
+        { cache: 'no-store'
+        });
         if (!res.ok) return;
         const data = await res.json();
 
@@ -1097,21 +1170,22 @@
           const badge = document.getElementById('daily-syllabus-badge');
           const themeEl = document.getElementById('daily-syllabus-theme');
           if (badge && themeEl) {
-            themeEl.textContent = `📚 ${data.theme || 'きょうの シラバスもんだい'}（${data.date || dateStr} こうしん）`;
+            themeEl.textContent = `📚 ${data.theme || 'きょうの シラバスもんだい'
+                }（${data.date || dateStr
+                } こうしん）`;
             badge.classList.remove('hidden');
-          }
+            }
           if (currentTab === 'quiz') {
             quizAnswered = false;
             treasureHintShown = false;
             renderQuizTab();
-          }
+            }
         }
-      } catch (e) {
+    } catch (e) {
         console.warn('日替わり問題の読み込みをスキップ:', e);
-      }
     }
-
-    // Drill Marksheet Data
+}
+// Drill Marksheet Data
     let DRILL_DATA = [];
     let currentDrillId = null;
     let currentDrillRotate = 0;
@@ -1120,19 +1194,26 @@
 
     async function loadDrillData() {
       try {
-        const res = await fetch(`./drill_data.json?v=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetch(`./drill_data.json?v=${Date.now()
+        }`,
+        { cache: 'no-store'
+        });
         if (!res.ok) return;
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
           DRILL_DATA = data;
-          currentDrillId = DRILL_DATA[0].id;
-          currentDrillRotate = DRILL_DATA[0].defaultRotate || 0;
+          currentDrillId = DRILL_DATA[
+                0
+            ].id;
+          currentDrillRotate = DRILL_DATA[
+                0
+            ].defaultRotate || 0;
           if (currentTab === 'drill') renderDrillTab();
         }
-      } catch (e) {
+    } catch (e) {
         console.warn('drill_data.json の読み込みをスキップ:', e);
-      }
     }
+}
 
     function selectDrillLesson(lessonId) {
       sfxClick();
@@ -1143,21 +1224,22 @@
       drillSelections = {};
       drillGraded = false;
       renderDrillTab();
-    }
+}
 
     function rotateDrillImage() {
       sfxClick();
       currentDrillRotate = (currentDrillRotate + 90) % 360;
       applyDrillImageTransform();
-    }
+}
 
     function applyDrillImageTransform() {
       const img = document.getElementById('drill-page-img');
       const zoomImg = document.getElementById('drill-zoom-img');
-      const tf = `rotate(${currentDrillRotate}deg)`;
+      const tf = `rotate(${currentDrillRotate
+    }deg)`;
       if (img) img.style.transform = tf;
       if (zoomImg) zoomImg.style.transform = tf;
-    }
+}
 
     function openDrillZoomModal() {
       const lesson = DRILL_DATA.find(d => d.id === currentDrillId);
@@ -1167,12 +1249,12 @@
       zoomImg.src = lesson.image;
       applyDrillImageTransform();
       document.getElementById('drill-zoom-modal').classList.remove('hidden');
-    }
+}
 
     function closeDrillZoomModal() {
       sfxClick();
       document.getElementById('drill-zoom-modal').classList.add('hidden');
-    }
+}
 
     function renderDrillTab() {
       const selectEl = document.getElementById('drill-lesson-select');
@@ -1183,103 +1265,130 @@
         selectEl.innerHTML = '<option>データなし</option>';
         listEl.innerHTML = '<p class="text-xs font-bold text-slate-500">drill_data.json を よみこめませんでした。</p>';
         return;
-      }
+    }
 
       selectEl.innerHTML = DRILL_DATA.map(d =>
-        `<option value="${d.id}" ${d.id === currentDrillId ? 'selected' : ''}>${d.title}</option>`
+        `<option value="${d.id}" ${d.id === currentDrillId ? 'selected' : ''
+    }>${d.title
+    }</option>`
       ).join('');
 
-      const lesson = DRILL_DATA.find(d => d.id === currentDrillId) || DRILL_DATA[0];
+      const lesson = DRILL_DATA.find(d => d.id === currentDrillId) || DRILL_DATA[
+        0
+    ];
       const img = document.getElementById('drill-page-img');
       img.src = lesson.image;
       applyDrillImageTransform();
 
       if (!drillGraded) {
         scoreBadge.classList.add('hidden');
-      }
+    }
 
       listEl.innerHTML = lesson.questions.map((q) => {
-        const picked = drillSelections[q.id];
+        const picked = drillSelections[q.id
+        ];
         const isCorrect = drillGraded && picked === q.answer;
         const isWrong = drillGraded && picked !== q.answer;
 
-        const ovals = [1, 2, 3, 4].map(num => {
+        const ovals = [
+            1,
+            2,
+            3,
+            4
+        ].map(num => {
           let cls = 'mark-oval btn-pop';
           if (drillGraded) {
             if (num === q.answer) cls += ' correct-ans';
             else if (num === picked && picked !== q.answer) cls += ' wrong-ans';
-          } else if (picked === num) {
+            } else if (picked === num) {
             cls += ' filled';
-          }
-          return `<button type="button" onclick="pickDrillMark('${q.id}', ${num})" class="${cls}">${num}</button>`;
+            }
+          return `<button type="button" onclick="pickDrillMark('${q.id}', ${num})" class="${cls}">${num
+            }</button>`;
         }).join('');
 
         return `
           <div class="p-3.5 rounded-2xl border-2 transition ${isCorrect ? 'bg-emerald-50/70 border-emerald-300' : isWrong ? 'bg-orange-50/70 border-orange-300' : 'bg-slate-50/70 border-slate-200'}">
             <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="text-xs font-black text-slate-800">${q.label}</span>
-              ${drillGraded ? `<span class="text-sm font-black ${isCorrect ? 'text-emerald-600' : 'text-rose-500'}">${isCorrect ? '⭕ せいかい！' : `❌ せいかいは ${q.answer}`}</span>` : ''}
+              <span class="text-xs font-black text-slate-800">${q.label
+        }</span>
+              ${drillGraded ? `<span class="text-sm font-black ${isCorrect ? 'text-emerald-600' : 'text-rose-500'}">${isCorrect ? '⭕ せいかい！' : `❌ せいかいは ${q.answer
+                }`
+            }</span>` : ''
+        }
             </div>
 
             <div class="flex items-center justify-around gap-2 py-1">
-              ${ovals}
+              ${ovals
+        }
             </div>
 
             ${drillGraded ? `
               <div class="mt-3 pt-2.5 border-t border-slate-200/80 space-y-1.5 animate-pop">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span class="text-xs font-black text-sky-900">${q.audio}</span>
+                  <span class="text-xs font-black text-sky-900">${q.audio
+            }</span>
                   <button type="button" onclick="speakEnglish('${q.audio.replace(/'/g, "\\'")}')"
                     class="btn-pop px-2.5 py-1 rounded-full bg-sky-500 text-white text-[11px] font-black shadow-sm">
                     🔊 おとを きく
                   </button>
                 </div>
-                <p class="text-xs font-bold text-slate-600">やく：${q.translation}</p>
+                <p class="text-xs font-bold text-slate-600">やく：${q.translation
+            }</p>
                 <p class="text-xs font-bold text-slate-800 bg-white/90 p-2 rounded-xl border border-slate-200 leading-relaxed">
-                  💡 ${q.tip}
+                  💡 ${q.tip
+            }
                 </p>
               </div>
-            ` : ''}
+            ` : ''
+        }
           </div>
         `;
-      }).join('');
-    }
+    }).join('');
+}
 
     function pickDrillMark(qId, num) {
       if (drillGraded) return;
       sfxClick();
-      drillSelections[qId] = num;
+      drillSelections[qId
+    ] = num;
       renderDrillTab();
-    }
+}
 
     function gradeDrillAnswers() {
       const lesson = DRILL_DATA.find(d => d.id === currentDrillId);
       if (!lesson) return;
 
-      const answeredCount = lesson.questions.filter(q => drillSelections[q.id]).length;
+      const answeredCount = lesson.questions.filter(q => drillSelections[q.id
+    ]).length;
       if (answeredCount < lesson.questions.length) {
         showToast('ぜんぶの もんだいの まるを ぬりつぶしてね！');
         return;
-      }
+    }
 
       drillGraded = true;
       let correctCount = 0;
 
       lesson.questions.forEach(q => {
-        if (drillSelections[q.id] === q.answer) {
+        if (drillSelections[q.id
+        ] === q.answer) {
           correctCount++;
         } else {
           addRevengeItem({
             id: q.id,
-            word: `${q.label}：${q.audio}`,
+            word: `${q.label
+                }：${q.audio
+                }`,
             meaning: q.translation,
             magicRule: q.tip
-          });
+            });
         }
-      });
+    });
 
       const scoreBadge = document.getElementById('drill-score-badge');
-      scoreBadge.textContent = `${correctCount} / ${lesson.questions.length} もん せいかい！`;
+      scoreBadge.textContent = `${correctCount
+    } / ${lesson.questions.length
+    } もん せいかい！`;
       scoreBadge.classList.remove('hidden');
 
       if (correctCount === lesson.questions.length) {
@@ -1287,36 +1396,35 @@
         launchConfetti();
         unlockBadge('drill_hero');
         showToast('🎉 ぜんもん せいかい！すごいよ いちか！');
-      } else {
+    } else {
         sfxCorrect();
         showToast('🔥 まちがえた もんだいは リベンジリストに いれたよ！');
-      }
+    }
 
       renderDrillTab();
-    }
+}
 
     function resetDrillAnswers() {
       sfxClick();
       drillSelections = {};
       drillGraded = false;
       renderDrillTab();
-    }
-
-    // =========================================================================
-    // 4. WEB AUDIO API SOUND EFFECTS & CONFETTI
-    // =========================================================================
+}
+// =========================================================================
+// 4. WEB AUDIO API SOUND EFFECTS & CONFETTI
+// =========================================================================
     let audioCtx = null;
 
     function getAudioCtx() {
       if (!audioCtx) {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (Ctx) audioCtx = new Ctx();
-      }
+    }
       if (audioCtx && audioCtx.state === 'suspended') {
         audioCtx.resume();
-      }
-      return audioCtx;
     }
+      return audioCtx;
+}
 
     function playTone(freq, duration, type = 'sine', delay = 0, vol = 0.14) {
       if (state.muted) return;
@@ -1333,51 +1441,81 @@
         gain.connect(ctx.destination);
         osc.start(ctx.currentTime + delay);
         osc.stop(ctx.currentTime + delay + duration);
-      } catch (e) { }
-    }
+    } catch (e) {}
+}
 
-    function sfxClick() { playTone(580, 0.06, 'sine', 0, 0.09); }
+    function sfxClick() { playTone(580,
+    0.06, 'sine',
+    0,
+    0.09);
+}
     function sfxCorrect() {
-      playTone(523.25, 0.12, 'triangle', 0, 0.16);
-      playTone(659.25, 0.12, 'triangle', 0.09, 0.16);
-      playTone(783.99, 0.22, 'triangle', 0.18, 0.18);
-    }
+      playTone(523.25,
+    0.12, 'triangle',
+    0,
+    0.16);
+      playTone(659.25,
+    0.12, 'triangle',
+    0.09,
+    0.16);
+      playTone(783.99,
+    0.22, 'triangle',
+    0.18,
+    0.18);
+}
     function sfxWrong() {
-      playTone(300, 0.14, 'sine', 0, 0.12);
-      playTone(250, 0.2, 'sine', 0.12, 0.12);
-    }
+      playTone(300,
+    0.14, 'sine',
+    0,
+    0.12);
+      playTone(250,
+    0.2, 'sine',
+    0.12,
+    0.12);
+}
     function sfxFanfare() {
-      const notes = [523.25, 659.25, 783.99, 1046.5];
-      notes.forEach((n, i) => playTone(n, 0.22, 'triangle', i * 0.1, 0.18));
-    }
+      const notes = [
+        523.25,
+        659.25,
+        783.99,
+        1046.5
+    ];
+      notes.forEach((n, i) => playTone(n,
+    0.22, 'triangle', i * 0.1,
+    0.18));
+}
 
     function toggleSound() {
       state.muted = !state.muted;
       saveState();
       updateHeaderUI();
       if (!state.muted) sfxClick();
-    }
+}
 
     function launchConfetti() {
       const canvas = document.getElementById('confetti-canvas');
       const ctx = canvas.getContext('2d');
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const colors = ['#38BDF8', '#FACC15', '#F472B6', '#34D399', '#A78BFA', '#FB923C'];
-      const pieces = Array.from({ length: 75 }, () => ({
+      const colors = ['#38BDF8', '#FACC15', '#F472B6', '#34D399', '#A78BFA', '#FB923C'
+    ];
+      const pieces = Array.from({ length: 75
+    }, () => ({
         x: Math.random() * canvas.width,
         y: -10 - Math.random() * 120,
         r: 5 + Math.random() * 6,
-        c: colors[Math.floor(Math.random() * colors.length)],
+        c: colors[Math.floor(Math.random() * colors.length)
+        ],
         vx: (Math.random() - 0.5) * 5,
         vy: 3 + Math.random() * 4,
         rot: Math.random() * 360,
         vrot: (Math.random() - 0.5) * 12
-      }));
+    }));
 
       let frame = 0;
       function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.clearRect(0,
+        0, canvas.width, canvas.height);
         pieces.forEach(p => {
           p.x += p.vx;
           p.y += p.vy;
@@ -1393,28 +1531,29 @@
         if (frame < 95) {
           requestAnimationFrame(draw);
         } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.clearRect(0,
+            0, canvas.width, canvas.height);
         }
-      }
-      draw();
     }
+      draw();
+}
 
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
-    }
-
-    // =========================================================================
-    // 5. ENGLISH TTS (speechSynthesis)
-    // =========================================================================
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'),
+    2400);
+}
+// =========================================================================
+// 5. ENGLISH TTS (speechSynthesis)
+// =========================================================================
     function speakEnglish(text) {
       if (!('speechSynthesis' in window)) {
         showToast('このブラウザは おんせいよみあげに たいおうしていません');
         return;
-      }
+    }
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
@@ -1422,59 +1561,61 @@
         utter.rate = state.speechRate || 0.75;
         utter.pitch = 1.05;
         window.speechSynthesis.speak(utter);
-      } catch (e) { }
-    }
+    } catch (e) {}
+}
 
     function setSpeechRate(rate) {
       sfxClick();
       state.speechRate = rate;
       saveState();
       updateSpeedButtons();
-    }
+}
 
     function updateSpeedButtons() {
       const slow = document.getElementById('speed-slow-btn');
       const normal = document.getElementById('speed-normal-btn');
       if (!slow || !normal) return;
       const isSlow = state.speechRate <= 0.8;
-      slow.className = `btn-pop px-3 py-1.5 rounded-xl text-xs font-black border-2 transition ${isSlow ? 'bg-sky-500 text-white border-sky-500 shadow-sm' : 'bg-white text-slate-600 border-slate-200'}`;
-      normal.className = `btn-pop px-3 py-1.5 rounded-xl text-xs font-black border-2 transition ${!isSlow ? 'bg-sky-500 text-white border-sky-500 shadow-sm' : 'bg-white text-slate-600 border-slate-200'}`;
-    }
-
-    // =========================================================================
-    // 6. BADGE & HEADER LOGIC
-    // =========================================================================
+      slow.className = `btn-pop px-3 py-1.5 rounded-xl text-xs font-black border-2 transition ${isSlow ? 'bg-sky-500 text-white border-sky-500 shadow-sm' : 'bg-white text-slate-600 border-slate-200'
+    }`;
+      normal.className = `btn-pop px-3 py-1.5 rounded-xl text-xs font-black border-2 transition ${!isSlow ? 'bg-sky-500 text-white border-sky-500 shadow-sm' : 'bg-white text-slate-600 border-slate-200'
+    }`;
+}
+// =========================================================================
+// 6. BADGE & HEADER LOGIC
+// =========================================================================
     function unlockBadge(badgeId) {
       if (!state.badges.includes(badgeId)) {
         state.badges.push(badgeId);
         saveState();
         const info = BADGES_CATALOG.find(b => b.id === badgeId);
         if (info) {
-          showToast(`🏅 あたらしいバッジ「${info.name}」ゲット！`);
+          showToast(`🏅 あたらしいバッジ「${info.name
+            }」ゲット！`);
         }
         updateHeaderUI();
-      }
     }
+}
 
     function updateHeaderUI() {
       const daysLeft = getDaysUntilExam();
       const cdEl = document.getElementById('countdown-badge');
       if (daysLeft > 0) {
-        cdEl.innerHTML = `📅 ほんばん（1/24）まで あと <span class="text-sm font-black underline">${daysLeft}</span> にち！`;
-      } else if (daysLeft === 0) {
+        cdEl.innerHTML = `📅 ほんばん（1/24）まで あと <span class="text-sm font-black underline">${daysLeft
+        }</span> にち！`;
+    } else if (daysLeft === 0) {
         cdEl.innerHTML = '🏆 きょうは えいけん4きゅう ほんばん！';
-      } else {
+    } else {
         cdEl.innerHTML = '🎉 えいけん4きゅう チャレンジ かんりょう！';
-      }
+    }
 
       document.getElementById('header-badge-count').textContent = state.badges.length;
       document.getElementById('header-hug-count').textContent = state.hugTickets;
       document.getElementById('sound-toggle-btn').textContent = state.muted ? '🔇' : '🔊';
-    }
-
-    // =========================================================================
-    // 7. TAB NAVIGATION (5 TABS)
-    // =========================================================================
+}
+// =========================================================================
+// 7. TAB NAVIGATION (5 TABS)
+// =========================================================================
     let currentTab = 'mission';
 
     function switchTab(tabName) {
@@ -1486,14 +1627,17 @@
       if (tabName === 'drill') {
         mainEl.classList.remove('max-w-xl');
         mainEl.classList.add('max-w-5xl');
-      } else {
+    } else {
         mainEl.classList.remove('max-w-5xl');
         mainEl.classList.add('max-w-xl');
-      }
+    }
 
-      ['mission', 'drill', 'quiz', 'calendar', 'revenge'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
-        const navBtn = document.getElementById(`nav-${t}`);
+      ['mission', 'drill', 'quiz', 'calendar', 'revenge'
+    ].forEach(t => {
+        document.getElementById(`tab-${t
+        }`).classList.toggle('hidden', t !== tabName);
+        const navBtn = document.getElementById(`nav-${t
+        }`);
         if (t === tabName) {
           navBtn.classList.add('tab-active');
           navBtn.classList.remove('text-slate-500');
@@ -1501,105 +1645,142 @@
           navBtn.classList.remove('tab-active');
           navBtn.classList.add('text-slate-500');
         }
-      });
+    });
 
       if (tabName === 'mission') renderMissionTab();
       if (tabName === 'drill') renderDrillTab();
       if (tabName === 'quiz') renderQuizTab();
       if (tabName === 'calendar') renderCalendarTab();
       if (tabName === 'revenge') renderRevengeTab();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // =========================================================================
-    // 8. TAB 1: TODAY'S ADAPTIVE MISSION
-    // =========================================================================
+      window.scrollTo({ top: 0, behavior: 'smooth'
+    });
+}
+// =========================================================================
+// 8. TAB 1: TODAY'S ADAPTIVE MISSION
+// =========================================================================
     function renderMissionTab() {
-      const { dateStr, month, day, dow } = getJSTDateParts();
-      const dowNames = ['日', '月', '火', '水', '木', '金', '土'];
-      document.getElementById('today-date-label').textContent = `${month}/${day}(${dowNames[dow]})`;
+      const { dateStr, month, day, dow
+    } = getJSTDateParts();
+      const dowNames = ['日', '月', '火', '水', '木', '金', '土'
+    ];
+      document.getElementById('today-date-label').textContent = `${month
+    }/${day
+    }(${dowNames[dow
+        ]
+    })`;
 
       const recMode = getRecommendedMode();
       if (!state.selectedMode) state.selectedMode = recMode;
-      const activeMode = MODES[state.selectedMode] || MODES.battle;
+      const activeMode = MODES[state.selectedMode
+    ] || MODES.battle;
 
       const modeContainer = document.getElementById('mode-buttons');
-      const modeOrder = ['swim', 'kumon', 'piano', 'battle', 'holiday'];
+      const modeOrder = ['swim', 'kumon', 'piano', 'battle', 'holiday'
+    ];
       modeContainer.innerHTML = modeOrder.map(key => {
-        const m = MODES[key];
+        const m = MODES[key
+        ];
         const isSelected = state.selectedMode === key;
         const isRec = recMode === key;
         return `
           <button onclick="selectMode('${key}')" class="btn-pop relative p-3 rounded-2xl border-2 text-left transition ${isSelected ? m.border + ' shadow-md ring-2 ring-offset-1 ring-sky-300' : 'border-slate-100 bg-slate-50/70 text-slate-600'} ${key === 'holiday' ? 'col-span-2' : ''}">
-            ${isRec ? '<span class="absolute -top-2 right-2 px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black shadow-sm">きょうのおすすめ</span>' : ''}
+            ${isRec ? '<span class="absolute -top-2 right-2 px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black shadow-sm">きょうのおすすめ</span>' : ''
+        }
             <div class="flex items-center gap-2">
-              <span class="text-2xl">${m.icon}</span>
+              <span class="text-2xl">${m.icon
+        }</span>
               <div>
-                <div class="text-sm font-black leading-tight">${m.label}</div>
-                <div class="text-[11px] font-bold opacity-80">${m.sub}</div>
+                <div class="text-sm font-black leading-tight">${m.label
+        }</div>
+                <div class="text-[11px] font-bold opacity-80">${m.sub
+        }</div>
               </div>
             </div>
           </button>
         `;
-      }).join('');
+    }).join('');
 
-      const todayCal = CALENDAR_DATA.find(c => c.date === dateStr) || CALENDAR_DATA[0];
+      const todayCal = CALENDAR_DATA.find(c => c.date === dateStr) || CALENDAR_DATA[
+        0
+    ];
       document.getElementById('today-schedule-card').innerHTML = `
         <div class="flex items-start gap-3">
           <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${activeMode.color} text-white flex items-center justify-center text-2xl shrink-0 shadow-md">
-            ${activeMode.icon}
+            ${activeMode.icon
+    }
           </div>
           <div class="flex-1">
             <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-xs font-black px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">${activeMode.sub}</span>
-              <span class="text-xs font-bold text-slate-400">めやす：${todayCal.time}</span>
+              <span class="text-xs font-black px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">${activeMode.sub
+    }</span>
+              <span class="text-xs font-bold text-slate-400">めやす：${todayCal.time
+    }</span>
             </div>
-            <p class="text-xs font-bold text-slate-600 mt-1.5 leading-relaxed">${activeMode.desc}</p>
+            <p class="text-xs font-bold text-slate-600 mt-1.5 leading-relaxed">${activeMode.desc
+    }</p>
             <div class="mt-2.5 p-2.5 rounded-xl bg-sky-50 border border-sky-100">
-              <div class="text-[11px] font-black text-sky-700">📅 きょうの カレンダーよてい（${todayCal.label}）</div>
-              <div class="text-xs font-bold text-slate-800 mt-0.5 leading-relaxed">${todayCal.mission}</div>
+              <div class="text-[11px] font-black text-sky-700">📅 きょうの カレンダーよてい（${todayCal.label
+    }）</div>
+              <div class="text-xs font-bold text-slate-800 mt-0.5 leading-relaxed">${todayCal.mission
+    }</div>
             </div>
           </div>
         </div>
       `;
 
-      const checkKey = `${dateStr}_${activeMode.id}`;
-      if (!state.dailyChecks[checkKey] || state.dailyChecks[checkKey].length !== activeMode.checklist.length) {
-        state.dailyChecks[checkKey] = activeMode.checklist.map(() => false);
-      }
-      const checks = state.dailyChecks[checkKey];
+      const checkKey = `${dateStr
+    }_${activeMode.id
+    }`;
+      if (!state.dailyChecks[checkKey
+    ] || state.dailyChecks[checkKey
+    ].length !== activeMode.checklist.length) {
+        state.dailyChecks[checkKey
+        ] = activeMode.checklist.map(() => false);
+    }
+      const checks = state.dailyChecks[checkKey
+    ];
       const doneCount = checks.filter(Boolean).length;
-      document.getElementById('mission-progress-pill').textContent = `${doneCount} / ${checks.length}`;
+      document.getElementById('mission-progress-pill').textContent = `${doneCount
+    } / ${checks.length
+    }`;
 
       document.getElementById('mission-checklist').innerHTML = activeMode.checklist.map((item, idx) => {
-        const checked = checks[idx];
+        const checked = checks[idx
+        ];
         return `
           <button onclick="toggleMissionCheck('${checkKey}', ${idx})" class="btn-pop w-full p-3.5 rounded-2xl border-2 text-left flex items-center gap-3 transition ${checked ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-white border-slate-200 text-slate-700'}">
             <div class="w-7 h-7 rounded-xl flex items-center justify-center text-base font-black shrink-0 ${checked ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-300'}">
-              ${checked ? '✓' : ''}
+              ${checked ? '✓' : ''
+        }
             </div>
-            <span class="text-sm font-bold leading-snug ${checked ? 'line-through opacity-75' : ''}">${item}</span>
+            <span class="text-sm font-bold leading-snug ${checked ? 'line-through opacity-75' : ''}">${item
+        }</span>
           </button>
         `;
-      }).join('');
+    }).join('');
 
       const allDone = doneCount === checks.length && checks.length > 0;
       document.getElementById('mission-complete-banner').classList.toggle('hidden', !allDone);
-    }
+}
 
     function selectMode(modeId) {
       sfxClick();
       state.selectedMode = modeId;
       saveState();
       renderMissionTab();
-    }
+}
 
     function toggleMissionCheck(checkKey, idx) {
-      const checks = state.dailyChecks[checkKey];
-      checks[idx] = !checks[idx];
-      if (checks[idx]) sfxCorrect(); else sfxClick();
+      const checks = state.dailyChecks[checkKey
+    ];
+      checks[idx
+    ] = !checks[idx
+    ];
+      if (checks[idx
+    ]) sfxCorrect(); else sfxClick();
 
-      const { dateStr } = getJSTDateParts();
+      const { dateStr
+    } = getJSTDateParts();
       const allDone = checks.every(Boolean);
       if (allDone && !state.claimedRewardDays.includes(dateStr)) {
         state.claimedRewardDays.push(dateStr);
@@ -1614,17 +1795,17 @@
         sfxFanfare();
         launchConfetti();
         showToast('🎉 きょうのミッションクリア！ママハグけん +1！');
-      }
+    }
       saveState();
       updateHeaderUI();
       renderMissionTab();
-    }
-
-    // =========================================================================
-    // 9. TAB 2: LISTENING & MAGIC RULE QUIZ
-    // =========================================================================
+}
+// =========================================================================
+// 9. TAB 2: LISTENING & MAGIC RULE QUIZ
+// =========================================================================
     let activeQuizGame = 'listen';
-    let quizIndex = { listen: 0, magic: 0, treasure: 0 };
+    let quizIndex = { listen: 0, magic: 0, treasure: 0
+};
     let quizAnswered = false;
     let treasureHintShown = false;
 
@@ -1634,66 +1815,80 @@
       quizAnswered = false;
       treasureHintShown = false;
       renderQuizTab();
-    }
+}
 
     function renderQuizTab() {
       updateSpeedButtons();
       document.getElementById('quiz-streak-count').textContent = state.streak;
 
-      ['listen', 'magic', 'treasure'].forEach(g => {
-        const btn = document.getElementById(`game-tab-${g}`);
+      ['listen', 'magic', 'treasure'
+    ].forEach(g => {
+        const btn = document.getElementById(`game-tab-${g
+        }`);
         if (g === activeQuizGame) {
           btn.className = 'btn-pop p-2.5 rounded-2xl border-2 text-center font-black text-xs leading-snug bg-sky-500 text-white border-sky-500 shadow-md';
         } else {
           btn.className = 'btn-pop p-2.5 rounded-2xl border-2 text-center font-black text-xs leading-snug bg-white text-slate-600 border-slate-200';
         }
-      });
+    });
 
       const stage = document.getElementById('quiz-stage');
       if (activeQuizGame === 'listen') renderListenQuiz(stage);
       if (activeQuizGame === 'magic') renderMagicQuiz(stage);
       if (activeQuizGame === 'treasure') renderTreasureQuiz(stage);
-    }
+}
 
     function renderListenQuiz(stage) {
       const idx = quizIndex.listen % LISTEN_QUESTIONS.length;
-      const q = LISTEN_QUESTIONS[idx];
+      const q = LISTEN_QUESTIONS[idx
+    ];
       stage.innerHTML = `
         <div class="flex items-center justify-between">
           <span class="text-xs font-black px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">👂 さいしょの1ご キャッチ</span>
-          <span class="text-xs font-bold text-slate-400">もんだい ${idx + 1} / ${LISTEN_QUESTIONS.length}</span>
+          <span class="text-xs font-bold text-slate-400">もんだい ${idx + 1
+    } / ${LISTEN_QUESTIONS.length
+    }</span>
         </div>
 
         <div class="text-center py-2">
           <button onclick="speakEnglish('${q.audio.replace(/'/g, "\\'")}')" class="btn-pop w-full py-4 rounded-2xl bg-gradient-to-r from-sky-400 to-blue-500 text-white font-black text-lg shadow-lg flex items-center justify-center gap-2">
             🔊 おとを きく！（もういちど）
           </button>
-          <p class="text-xs font-bold text-slate-600 mt-3">${q.prompt}</p>
+          <p class="text-xs font-bold text-slate-600 mt-3">${q.prompt
+    }</p>
         </div>
 
         <div class="space-y-2.5">
           ${q.choices.map((c, i) => `
             <button id="q-choice-${i}" onclick="answerQuiz('listen', ${idx}, ${i})" class="btn-pop w-full p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-left font-black text-sm text-slate-800 hover:border-sky-300">
-              ${i + 1}. ${c}
+              ${i + 1
+        }. ${c
+        }
             </button>
-          `).join('')}
+          `).join('')
+    }
         </div>
 
         <div id="quiz-feedback" class="hidden p-4 rounded-2xl space-y-2 animate-pop"></div>
       `;
-    }
+}
 
     function renderMagicQuiz(stage) {
       const idx = quizIndex.magic % MAGIC_QUESTIONS.length;
-      const q = MAGIC_QUESTIONS[idx];
+      const q = MAGIC_QUESTIONS[idx
+    ];
       stage.innerHTML = `
         <div class="flex items-center justify-between">
-          <span class="text-xs font-black px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">${q.tag}</span>
-          <span class="text-xs font-bold text-slate-400">もんだい ${idx + 1} / ${MAGIC_QUESTIONS.length}</span>
+          <span class="text-xs font-black px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">${q.tag
+    }</span>
+          <span class="text-xs font-bold text-slate-400">もんだい ${idx + 1
+    } / ${MAGIC_QUESTIONS.length
+    }</span>
         </div>
 
         <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-center space-y-2">
-          <p class="text-base font-black text-slate-800 leading-relaxed">${q.prompt}</p>
+          <p class="text-base font-black text-slate-800 leading-relaxed">${q.prompt
+    }</p>
           <button onclick="speakEnglish('${q.audio.replace(/'/g, "\\'")}')" class="btn-pop inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-amber-300 text-amber-800 text-xs font-black shadow-sm">
             🔊 せいかいの おとを きく
           </button>
@@ -1702,37 +1897,46 @@
         <div class="grid grid-cols-1 gap-2.5">
           ${q.choices.map((c, i) => `
             <button id="q-choice-${i}" onclick="answerQuiz('magic', ${idx}, ${i})" class="btn-pop w-full p-4 rounded-2xl border-2 border-slate-200 bg-white text-center font-black text-base text-slate-800 hover:border-amber-300">
-              ${c}
+              ${c
+        }
             </button>
-          `).join('')}
+          `).join('')
+    }
         </div>
 
         <div id="quiz-feedback" class="hidden p-4 rounded-2xl space-y-2 animate-pop"></div>
       `;
-    }
+}
 
     function renderTreasureQuiz(stage) {
       const idx = quizIndex.treasure % TREASURE_QUESTIONS.length;
-      const q = TREASURE_QUESTIONS[idx];
+      const q = TREASURE_QUESTIONS[idx
+    ];
 
       let passageHtml = q.passage;
       if (treasureHintShown && Array.isArray(q.highlightWords)) {
         q.highlightWords.forEach(w => {
-          const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          const regex = new RegExp(`(${escaped})`, 'gi');
+          const escaped = w.replace(/[.*+?^${}()|[\
+                ]\\
+            ]/g, '\\$&');
+          const regex = new RegExp(`(${escaped
+            })`, 'gi');
           passageHtml = passageHtml.replace(regex, '<span class="highlight-treasure">$1</span>');
         });
-      }
+    }
 
       stage.innerHTML = `
         <div class="flex items-center justify-between">
           <span class="text-xs font-black px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">🗺️ 3ステップ たからさがし</span>
-          <span class="text-xs font-bold text-slate-400">もんだい ${idx + 1} / ${TREASURE_QUESTIONS.length}</span>
+          <span class="text-xs font-bold text-slate-400">もんだい ${idx + 1
+    } / ${TREASURE_QUESTIONS.length
+    }</span>
         </div>
 
         <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200">
           <div class="text-[11px] font-black text-sky-700">ステップ1：しつもんの なまえ・すうじ・ようび を チェック！</div>
-          <div class="text-sm font-black text-slate-900 mt-1">${q.question}</div>
+          <div class="text-sm font-black text-slate-900 mt-1">${q.question
+    }</div>
         </div>
 
         <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2.5">
@@ -1742,45 +1946,51 @@
               🔍 ヒントを みる
             </button>
           </div>
-          <p class="text-sm font-bold text-slate-800 leading-relaxed font-sans">${passageHtml}</p>
+          <p class="text-sm font-bold text-slate-800 leading-relaxed font-sans">${passageHtml
+    }</p>
         </div>
 
         <div class="space-y-2">
           <div class="text-[11px] font-black text-emerald-700">ステップ3：その まわりだけ よんで こたえよう！</div>
           ${q.choices.map((c, i) => `
             <button id="q-choice-${i}" onclick="answerQuiz('treasure', ${idx}, ${i})" class="btn-pop w-full p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-left font-black text-sm text-slate-800">
-              ${i + 1}. ${c}
+              ${i + 1
+        }. ${c
+        }
             </button>
-          `).join('')}
+          `).join('')
+    }
         </div>
 
         <div id="quiz-feedback" class="hidden p-4 rounded-2xl space-y-2 animate-pop"></div>
       `;
-    }
+}
 
     function showTreasureHint() {
       sfxClick();
       treasureHintShown = true;
       renderQuizTab();
-    }
+}
 
     function answerQuiz(type, idx, choiceIdx) {
       if (quizAnswered) return;
       quizAnswered = true;
 
       const list = type === 'listen' ? LISTEN_QUESTIONS : type === 'magic' ? MAGIC_QUESTIONS : TREASURE_QUESTIONS;
-      const q = list[idx];
+      const q = list[idx
+    ];
       const isCorrect = choiceIdx === q.correct;
 
       q.choices.forEach((_, i) => {
-        const btn = document.getElementById(`q-choice-${i}`);
+        const btn = document.getElementById(`q-choice-${i
+        }`);
         if (!btn) return;
         if (i === q.correct) {
           btn.className = 'w-full p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left font-black text-sm text-emerald-900';
         } else if (i === choiceIdx && !isCorrect) {
           btn.className = 'w-full p-3.5 rounded-2xl border-2 border-rose-400 bg-rose-50 text-left font-black text-sm text-rose-900';
         }
-      });
+    });
 
       const fb = document.getElementById('quiz-feedback');
       fb.classList.remove('hidden');
@@ -1796,138 +2006,167 @@
         fb.className = 'p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 space-y-2 animate-pop';
         fb.innerHTML = `
           <div class="text-base font-black text-emerald-700">⭕ せいかい！すごいよ いちか！</div>
-          ${q.firstWord ? `<div class="inline-block px-2.5 py-1 rounded-lg bg-yellow-200 text-amber-950 text-xs font-black">✨ さいしょの1ご：${q.firstWord}</div>` : ''}
-          <p class="text-xs font-bold text-emerald-900 leading-relaxed">${q.tip}</p>
+          ${q.firstWord ? `<div class="inline-block px-2.5 py-1 rounded-lg bg-yellow-200 text-amber-950 text-xs font-black">✨ さいしょの1ご：${q.firstWord
+            }</div>` : ''
+        }
+          <p class="text-xs font-bold text-emerald-900 leading-relaxed">${q.tip
+        }</p>
           <button onclick="nextQuiz('${type}')" class="btn-pop w-full py-2.5 rounded-xl bg-emerald-500 text-white font-black text-sm shadow-sm">
             つぎの もんだいへ ➔
           </button>
         `;
-      } else {
+    } else {
         sfxWrong();
         state.streak = 0;
         addRevengeItem({
           id: q.id,
           word: q.firstWord || q.audio || q.keyword,
-          meaning: q.choices[q.correct],
+          meaning: q.choices[q.correct
+            ],
           magicRule: q.tip
         });
 
         fb.className = 'p-4 rounded-2xl bg-orange-50 border-2 border-orange-300 space-y-2 animate-pop';
         fb.innerHTML = `
           <div class="text-base font-black text-orange-700">💪 おしい！リベンジリストに いれたよ。つぎは たおせるよ！</div>
-          ${q.firstWord ? `<div class="inline-block px-2.5 py-1 rounded-lg bg-yellow-200 text-amber-950 text-xs font-black">✨ さいしょの1ご：${q.firstWord}</div>` : ''}
-          <p class="text-xs font-bold text-orange-900 leading-relaxed">${q.tip}</p>
+          ${q.firstWord ? `<div class="inline-block px-2.5 py-1 rounded-lg bg-yellow-200 text-amber-950 text-xs font-black">✨ さいしょの1ご：${q.firstWord
+            }</div>` : ''
+        }
+          <p class="text-xs font-bold text-orange-900 leading-relaxed">${q.tip
+        }</p>
           <button onclick="nextQuiz('${type}')" class="btn-pop w-full py-2.5 rounded-xl bg-orange-500 text-white font-black text-sm shadow-sm">
             つぎの もんだいへ ➔
           </button>
         `;
-      }
+    }
 
       saveState();
       document.getElementById('quiz-streak-count').textContent = state.streak;
-    }
+}
 
     function nextQuiz(type) {
       sfxClick();
-      quizIndex[type] += 1;
+      quizIndex[type
+    ] += 1;
       quizAnswered = false;
       treasureHintShown = false;
       renderQuizTab();
-    }
-
-    // =========================================================================
-    // 10. TAB 3: 26-DAY CALENDAR & DRILL LESSON CHECKER
-    // =========================================================================
+}
+// =========================================================================
+// 10. TAB 3: 26-DAY CALENDAR & DRILL LESSON CHECKER
+// =========================================================================
     function renderCalendarTab() {
       const done = state.completedDays.length;
       const total = CALENDAR_DATA.length;
       document.getElementById('cal-done-count').textContent = done;
-      document.getElementById('cal-progress-bar').style.width = `${Math.round((done / total) * 100)}%`;
+      document.getElementById('cal-progress-bar').style.width = `${Math.round((done / total) * 100)
+    }%`;
 
       document.getElementById('drill-lesson-grid').innerHTML = DRILL_LESSONS.map(name => {
-        const st = state.lessonStatus[name] || '';
+        const st = state.lessonStatus[name
+        ] || '';
         let style = 'bg-slate-50 border-slate-200 text-slate-600';
         let icon = '⬜';
-        if (st === 'ok') { style = 'bg-emerald-50 border-emerald-400 text-emerald-800'; icon = '✅'; }
-        if (st === 'star') { style = 'bg-amber-50 border-amber-400 text-amber-900'; icon = '⭐'; }
+        if (st === 'ok') { style = 'bg-emerald-50 border-emerald-400 text-emerald-800'; icon = '✅';
+        }
+        if (st === 'star') { style = 'bg-amber-50 border-amber-400 text-amber-900'; icon = '⭐';
+        }
         return `
           <button onclick="cycleLessonStatus('${name}')" class="btn-pop p-2 rounded-xl border-2 text-center ${style}">
-            <div class="text-base leading-none">${icon}</div>
-            <div class="text-[10px] font-black mt-1 truncate">${name}</div>
+            <div class="text-base leading-none">${icon
+        }</div>
+            <div class="text-[10px] font-black mt-1 truncate">${name
+        }</div>
           </button>
         `;
-      }).join('');
+    }).join('');
 
       const phases = [
-        { id: 1, title: '【Phase 1】ふゆやすみ ブーストき（12/29〜1/9）', color: 'text-sky-800 bg-sky-100' },
-        { id: 2, title: '【Phase 2】しんがっき＆じゃくてんつぶしき（1/10〜1/17）', color: 'text-amber-800 bg-amber-100' },
-        { id: 3, title: '【Phase 3】ちょくぜん シミュレーションき（1/18〜1/24）', color: 'text-rose-800 bg-rose-100' }
-      ];
+        { id: 1, title: '【Phase 1】ふゆやすみ ブーストき（12/29〜1/9）', color: 'text-sky-800 bg-sky-100'
+        },
+        { id: 2, title: '【Phase 2】しんがっき＆じゃくてんつぶしき（1/10〜1/17）', color: 'text-amber-800 bg-amber-100'
+        },
+        { id: 3, title: '【Phase 3】ちょくぜん シミュレーションき（1/18〜1/24）', color: 'text-rose-800 bg-rose-100'
+        }
+    ];
 
-      const { dateStr } = getJSTDateParts();
+      const { dateStr
+    } = getJSTDateParts();
       document.getElementById('calendar-phases').innerHTML = phases.map(p => {
         const days = CALENDAR_DATA.filter(d => d.phase === p.id);
         return `
           <div class="space-y-2">
-            <div class="inline-block px-3 py-1 rounded-full text-xs font-black ${p.color}">${p.title}</div>
+            <div class="inline-block px-3 py-1 rounded-full text-xs font-black ${p.color}">${p.title
+        }</div>
             <div class="space-y-2">
               ${days.map(d => {
           const isDone = state.completedDays.includes(d.date);
           const isToday = d.date === dateStr;
-          const m = MODES[d.mode];
+          const m = MODES[d.mode
+                ];
           return `
                   <button onclick="toggleCalendarDay('${d.date}')" class="btn-pop w-full card-soft p-3.5 text-left flex items-center gap-3 border-2 transition ${isDone ? 'border-emerald-400 bg-emerald-50/40' : isToday ? 'border-sky-400 ring-2 ring-sky-200' : 'border-transparent'}">
                     <div class="w-11 h-11 rounded-2xl flex flex-col items-center justify-center shrink-0 ${isDone ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-700'}">
-                      <span class="text-xl leading-none">${isDone ? '💮' : m.icon}</span>
+                      <span class="text-xl leading-none">${isDone ? '💮' : m.icon
+                }</span>
                     </div>
                     <div class="flex-1 min-w-0">
                       <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="text-xs font-black text-slate-800">${d.label}</span>
-                        ${isToday ? '<span class="px-1.5 py-0.5 rounded bg-sky-500 text-white text-[10px] font-black">きょう</span>' : ''}
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${m.sub.replace(/<[^>]+>/g, '')}・${d.time}</span>
+                        <span class="text-xs font-black text-slate-800">${d.label
+                }</span>
+                        ${isToday ? '<span class="px-1.5 py-0.5 rounded bg-sky-500 text-white text-[10px] font-black">きょう</span>' : ''
+                }
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${m.sub.replace(/<[^>
+                    ]+>/g, '')
+                }・${d.time
+                }</span>
                       </div>
-                      <p class="text-xs font-bold text-slate-600 mt-1 leading-snug">${d.mission}</p>
+                      <p class="text-xs font-bold text-slate-600 mt-1 leading-snug">${d.mission
+                }</p>
                     </div>
                   </button>
                 `;
-        }).join('')}
+            }).join('')
+        }
             </div>
           </div>
         `;
-      }).join('');
-    }
+    }).join('');
+}
 
     function toggleCalendarDay(dateStr) {
       const idx = state.completedDays.indexOf(dateStr);
       if (idx >= 0) {
-        state.completedDays.splice(idx, 1);
+        state.completedDays.splice(idx,
+        1);
         sfxClick();
-      } else {
+    } else {
         state.completedDays.push(dateStr);
         sfxCorrect();
         showToast('💮 はなまる スタンプ ゲット！');
-      }
+    }
       saveState();
       renderCalendarTab();
-    }
+}
 
     function cycleLessonStatus(name) {
       sfxClick();
-      const cur = state.lessonStatus[name] || '';
-      state.lessonStatus[name] = cur === '' ? 'ok' : cur === 'ok' ? 'star' : '';
+      const cur = state.lessonStatus[name
+    ] || '';
+      state.lessonStatus[name
+    ] = cur === '' ? 'ok' : cur === 'ok' ? 'star' : '';
       saveState();
       renderCalendarTab();
-    }
-
-    // =========================================================================
-    // 11. TAB 4: REVENGE LIST, BADGES & PARENT HYBRID HUB
-    // =========================================================================
+}
+// =========================================================================
+// 11. TAB 4: REVENGE LIST, BADGES & PARENT HYBRID HUB
+// =========================================================================
     function addRevengeItem(item) {
       if (!state.revengeList.some(r => r.word === item.word)) {
         state.revengeList.push(item);
         saveState();
-      }
     }
+}
 
     function addManualRevenge() {
       const wInput = document.getElementById('manual-revenge-word');
@@ -1937,23 +2176,26 @@
       if (!word || !meaning) {
         showToast('えいごと いみを いれてね！');
         return;
-      }
+    }
       sfxClick();
       addRevengeItem({
         id: 'man_' + Date.now(),
         word,
         meaning,
-        magicRule: `${word} ＝ ${meaning} だよ！声にだして 3かい いってみよう！`
-      });
+        magicRule: `${word
+        } ＝ ${meaning
+        } だよ！声にだして 3かい いってみよう！`
+    });
       wInput.value = '';
       mInput.value = '';
       renderRevengeTab();
       showToast('🔥 リベンジリストに ついかしたよ！');
-    }
+}
 
     function renderRevengeTab() {
       const count = state.revengeList.length;
-      document.getElementById('revenge-count-pill').textContent = `${count} こ`;
+      document.getElementById('revenge-count-pill').textContent = `${count
+    } こ`;
       document.getElementById('start-revenge-btn').classList.toggle('opacity-50', count === 0);
 
       const listEl = document.getElementById('revenge-list-container');
@@ -1963,60 +2205,71 @@
             ✨ いま リベンジリストは からっぽ！すごいね！
           </div>
         `;
-      } else {
+    } else {
         listEl.innerHTML = state.revengeList.map((r, i) => `
           <div class="p-3 rounded-2xl bg-orange-50/70 border border-orange-200 flex items-center justify-between gap-2">
             <div>
-              <div class="text-sm font-black text-orange-900">${r.word}</div>
-              <div class="text-xs font-bold text-slate-600">${r.meaning}</div>
+              <div class="text-sm font-black text-orange-900">${r.word
+        }</div>
+              <div class="text-xs font-bold text-slate-600">${r.meaning
+        }</div>
             </div>
             <button onclick="removeRevenge(${i})" class="btn-pop px-2.5 py-1.5 rounded-xl bg-white border border-orange-200 text-xs font-black text-emerald-600">
               ✅ クリア
             </button>
           </div>
         `).join('');
-      }
+    }
 
       document.getElementById('badge-shelf').innerHTML = BADGES_CATALOG.map(b => {
         const unlocked = state.badges.includes(b.id);
         return `
           <div class="p-2.5 rounded-2xl border-2 text-center ${unlocked ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-slate-100 opacity-45 grayscale'}">
-            <div class="text-2xl">${b.icon}</div>
-            <div class="text-[10px] font-black mt-1 text-slate-700 leading-tight">${b.name}</div>
+            <div class="text-2xl">${b.icon
+        }</div>
+            <div class="text-[10px] font-black mt-1 text-slate-700 leading-tight">${b.name
+        }</div>
           </div>
         `;
-      }).join('');
+    }).join('');
 
-      const activeMode = MODES[state.selectedMode || getRecommendedMode()] || MODES.battle;
+      const activeMode = MODES[state.selectedMode || getRecommendedMode()
+    ] || MODES.battle;
       document.getElementById('parent-stop-sign').textContent = activeMode.stopSign;
       document.getElementById('parent-magic-praise').textContent = activeMode.praise;
-    }
+}
 
     function removeRevenge(idx) {
       sfxCorrect();
-      state.revengeList.splice(idx, 1);
+      state.revengeList.splice(idx,
+    1);
       unlockBadge('revenge_slayer');
       saveState();
       renderRevengeTab();
       showToast('🔥 リベンジ せいこう！やったね！');
-    }
+}
 
     function startRevengeQuiz() {
       if (state.revengeList.length === 0) {
         showToast('リベンジする もんだいは ないよ！');
         return;
-      }
+    }
       sfxClick();
-      const target = state.revengeList[0];
+      const target = state.revengeList[
+        0
+    ];
       const box = document.getElementById('revenge-quiz-box');
       box.classList.remove('hidden');
       box.innerHTML = `
         <div class="text-xs font-black text-orange-700">⚔️ リベンジ バトル！</div>
-        <div class="text-lg font-black text-slate-900">${target.word}</div>
+        <div class="text-lg font-black text-slate-900">${target.word
+    }</div>
         <p class="text-xs font-bold text-slate-600">これの いみを こえに だして いってみよう！</p>
         <div id="revenge-answer-reveal" class="hidden p-2.5 rounded-xl bg-white border border-orange-200 text-xs font-bold text-slate-800">
-          こたえ：<span class="text-orange-700 font-black">${target.meaning}</span><br>
-          ${target.magicRule || ''}
+          こたえ：<span class="text-orange-700 font-black">${target.meaning
+    }</span><br>
+          ${target.magicRule || ''
+    }
         </div>
         <div class="grid grid-cols-2 gap-2">
           <button onclick="document.getElementById('revenge-answer-reveal').classList.remove('hidden'); sfxClick();" class="btn-pop py-2 rounded-xl bg-white border border-orange-300 text-orange-800 font-black text-xs">
@@ -2027,7 +2280,7 @@
           </button>
         </div>
       `;
-    }
+}
 
     function clearCurrentRevenge() {
       state.revengeList.shift();
@@ -2038,7 +2291,7 @@
       document.getElementById('revenge-quiz-box').classList.add('hidden');
       renderRevengeTab();
       showToast('🎉 リベンジ だいせいこう！');
-    }
+}
 
     function toggleParentHub() {
       sfxClick();
@@ -2046,25 +2299,29 @@
       const arrow = document.getElementById('parent-hub-arrow');
       body.classList.toggle('hidden');
       arrow.style.transform = body.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
-    }
+}
 
     function copyGeminiPrompt(type) {
       const revengeWords = state.revengeList.length > 0
-        ? state.revengeList.map(r => `${r.word}（${r.meaning}）`).join('、')
+        ? state.revengeList.map(r => `${r.word
+    }（${r.meaning
+    }）`).join('、')
         : 'went（いった）、want to（〜したい）、Where（どこ）';
 
       const prompts = {
         swim: '今日は水泳の日で疲れています。いちかの英検4級「5分防衛モード」を始めてください。机は使わず、耳だけ・口頭3問でお願いします。',
         kumon: '今日は公文の日です。いちかの英検4級「10分ゲームモード」で、書く・読むなしの2択スピードクイズをテンポよく出してください。',
-        revenge: `いちかのリベンジリストにある次の単語・ルールを、小3向けの楽しいスキマ時間クイズで復習してください：【${revengeWords}】`,
+        revenge: `いちかのリベンジリストにある次の単語・ルールを、小3向けの楽しいスキマ時間クイズで復習してください：【${revengeWords
+        }】`,
         reading: 'いちか向けに、旺文社『合格ドリル 4訂版』準拠の英検4級・大問4（長文読解）のそっくり予想問題を1問作って、3ステップ宝探しルールで教えてください。'
-      };
+    };
 
-      const text = prompts[type];
+      const text = prompts[type
+    ];
       copyToClipboard(text);
       sfxCorrect();
       showToast('📋 コピーしました！Geminiアプリに貼り付けてね');
-    }
+}
 
     function copyToClipboard(text) {
       const ta = document.createElement('textarea');
@@ -2076,31 +2333,30 @@
       ta.select();
       try {
         document.execCommand('copy');
-      } catch (e) { }
+    } catch (e) {}
       document.body.removeChild(ta);
-    }
-
-    // =========================================================================
-    // 12. MOM-HUG TICKET MODAL & RESET MODAL
-    // =========================================================================
+}
+// =========================================================================
+// 12. MOM-HUG TICKET MODAL & RESET MODAL
+// =========================================================================
     function openMomHugModal() {
       sfxClick();
       document.getElementById('modal-hug-count').textContent = state.hugTickets;
       document.getElementById('modal-hug-used').textContent = state.hugUsedCount;
       document.getElementById('hug-used-msg').classList.add('hidden');
       document.getElementById('mom-hug-modal').classList.remove('hidden');
-    }
+}
 
     function closeMomHugModal() {
       sfxClick();
       document.getElementById('mom-hug-modal').classList.add('hidden');
-    }
+}
 
     function useMomHugTicket() {
       if (state.hugTickets <= 0) {
         showToast('ミッションを クリアして チケットを ゲットしよう！');
         return;
-      }
+    }
       state.hugTickets -= 1;
       state.hugUsedCount += 1;
       unlockBadge('mom_hug_lover');
@@ -2112,31 +2368,39 @@
       document.getElementById('hug-used-msg').classList.remove('hidden');
       sfxFanfare();
       spawnFloatingHearts();
-    }
+}
 
     function spawnFloatingHearts() {
       const layer = document.getElementById('hug-hearts-layer');
-      const emojis = ['💖', '💕', '💗', '🤗', '✨'];
+      const emojis = ['💖', '💕', '💗', '🤗', '✨'
+    ];
       for (let i = 0; i < 18; i++) {
         const span = document.createElement('span');
-        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        span.textContent = emojis[Math.floor(Math.random() * emojis.length)
+        ];
         span.className = 'heart-float fixed text-3xl';
-        span.style.left = `${10 + Math.random() * 80}%`;
-        span.style.bottom = `${10 + Math.random() * 30}%`;
-        span.style.animationDelay = `${Math.random() * 0.4}s`;
+        span.style.left = `${
+            10 + Math.random() * 80
+        }%`;
+        span.style.bottom = `${
+            10 + Math.random() * 30
+        }%`;
+        span.style.animationDelay = `${Math.random() * 0.4
+        }s`;
         layer.appendChild(span);
-        setTimeout(() => span.remove(), 2200);
-      }
+        setTimeout(() => span.remove(),
+        2200);
     }
+}
 
     function openResetModal() {
       sfxClick();
       document.getElementById('reset-modal').classList.remove('hidden');
-    }
+}
     function closeResetModal() {
       sfxClick();
       document.getElementById('reset-modal').classList.add('hidden');
-    }
+}
     function confirmResetData() {
       localStorage.removeItem(STORAGE_KEY);
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -2145,17 +2409,16 @@
       updateHeaderUI();
       switchTab('mission');
       showToast('データを リセットしました');
-    }
-
-    // =========================================================================
-    // 13. INITIALIZE APP
-    // =========================================================================
+}
+// =========================================================================
+// 13. INITIALIZE APP
+// =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       updateHeaderUI();
       switchTab('mission');
       loadDailySyllabusQuestions();
       loadDrillData();
-    });
+});
   </script>
 </body>
 
