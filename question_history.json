@@ -88,5 +88,95 @@
     "day": 2,
     "type": "treasure",
     "keyText": "Yuto visited the city zoo yesterday. He saw two small pandas there. They were very cute and slept all day."
+  },
+  {
+    "date": "2026-12-31",
+    "day": 3,
+    "type": "listen",
+    "keyText": "When did you take this picture?"
+  },
+  {
+    "date": "2026-12-31",
+    "day": 3,
+    "type": "listen",
+    "keyText": "Who took you to the park?"
+  },
+  {
+    "date": "2026-12-31",
+    "day": 3,
+    "type": "listen",
+    "keyText": "Where did you get that big sticker?"
+  },
+  {
+    "date": "2026-12-31",
+    "day": 3,
+    "type": "listen",
+    "keyText": "How did you go to the beach?"
+  },
+  {
+    "date": "2026-12-31",
+    "day": 3,
+    "type": "listen",
+    "keyText": "What did you drink with lunch?"
+  },
+  {
+    "date": "2026-12-31",
+    "day": 3,
+    "type": "listen",
+    "keyText": "When is the school concert?"
+  },
+  {
+    "date": "2026-12-31",
+    "day": 3,
+    "type": "magic",
+    "keyText": "Daiki bought a blue pencil yesterday."
+  },
+  {
+    "date": "2026-12-31",
+    "day": 3,
+    "type": "magic",
+    "keyText": "My dad went to Tokyo last Sunday."
+  },
+  {
+    "date": "2026-12-31",
+    "day": 3,
+    "type": "magic",
+    "keyText": "Kaito saw a green frog in the garden."
+  },
+  {
+    "date": "2026-12-31",
+    "day": 3,
+    "type": "magic",
+    "keyText": "My sister is good at swimming."
+  },
+  {
+    "date": "2026-12-31",
+    "day": 3,
+    "type": "magic",
+    "keyText": "We got a new orange ball this morning."
+  },
+  {
+    "date": "2026-12-31",
+    "day": 3,
+    "type": "magic",
+    "keyText": "Please look at that small white bird."
+  },
+  {
+    "date": "2026-12-31",
+    "day": 3,
+    "type": "treasure",
+    "keyText": "Yui likes bread very much. Last Saturday, she went to a small bakery with her mother. She bought three melon buns there."
+  },
+  {
+    "date": "2026-12-31",
+    "day": 3,
+    "type": "treasure",
+    "keyText": "Ren went to the supermarket yesterday afternoon. He searched for some sweet fruit. He bought red strawberries for his family."
+  },
+  {
+    "date": "2026-12-31",
+    "day": 3,
+    "type": "treasure",
+    "keyText": "Hinata plays the guitar at school. At home, he likes to relax in his bedroom. He listens to music every evening before dinner."
   }
 ]
