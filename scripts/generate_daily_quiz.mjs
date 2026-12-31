@@ -43,29 +43,53 @@ function fingerprint(text) {
     .slice(0, 120);
 }
 
-async function callGemini(promptText) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${encodeURIComponent(API_KEY)}`;
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: promptText }] }],
-      generationConfig: {
-        responseMimeType: 'application/json',
-        temperature: 0.9
-      }
-    })
-  });
-
-  if (!res.ok) {
-    const errBody = await res.text();
-    throw new Error(`Gemini API Error (${res.status}): ${errBody}`);
+async function callGemini(prompt, { maxRetries = 4 } = {}) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY が設定されていません');
   }
 
-  const data = await res.json();
-  const raw = data.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!raw) throw new Error('Gemini APIから空のレスポンスが返されました。');
-  return JSON.parse(raw);
+  // 必要に応じて現在ご利用中のモデル名に合わせて変更してください
+  const model = 'gemini-3.5-flash';
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          temperature: 0.9
+        }
+      })
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) {
+        throw new Error('Gemini API の応答が空でした');
+      }
+      return text;
+    }
+
+    const errText = await res.text();
+    const isRetryable = res.status === 503 || res.status === 429 || res.status === 500;
+
+    if (isRetryable && attempt < maxRetries) {
+      // 3秒 → 6秒 → 12秒 と待機時間を延ばして再試行
+      const waitMs = 3000 * Math.pow(2, attempt - 1);
+      console.warn(
+        `⚠️ Gemini API Error (${res.status}). ${waitMs / 1000}秒後にリトライします (${attempt}/${maxRetries})...`
+      );
+      await new Promise((r) => setTimeout(r, waitMs));
+      continue;
+    }
+
+    throw new Error(`Gemini API Error (${res.status}): ${errText}`);
+  }
 }
 
 function isValidChoiceItem(item, expectedChoiceLen) {
