@@ -1,213 +1,213 @@
 {
-  "date": "2027-01-01",
-  "day": 4,
-  "theme": "Day 4：きこえる？「さいしょの1ご」＆ きのうタイムマシンで大へんしん！",
-  "generatedAt": "2027-01-01T09:34:22.843Z",
+  "date": "2027-01-02",
+  "day": 5,
+  "theme": "きのうタイムマシン ＆ さいしょの１ご キャッチ！",
+  "generatedAt": "2027-01-01T19:06:02.852Z",
   "listen": [
     {
-      "id": "2027-01-01-l1",
-      "audio": "Who cleaned the kitchen this morning?",
-      "firstWord": "Who（だれ）",
-      "prompt": "さいしょの 1ご を キャッチ！なにを きいてるかな？",
-      "choices": [
-        "けさ キッチンを そうじしたのは だれ？",
-        "けさ キッチンで なにを たべたの？",
-        "けさ いつ キッチンを そうじしたの？"
-      ],
-      "correct": 0,
-      "tip": "「Who（フー）＝ だれ！」さいしょに フー が きこえたら、「だれ」を きいているよ！"
-    },
-    {
-      "id": "2027-01-01-l2",
-      "audio": "How did you make this paper plane?",
-      "firstWord": "How（どうやって）",
-      "prompt": "さいしょの 1ご を キャッチ！なにを きいてるかな？",
-      "choices": [
-        "この かみひこうきは どこで つくったの？",
-        "この かみひこうきは どうやって つくったの？",
-        "この かみひこうきは だれが つくったの？"
-      ],
-      "correct": 1,
-      "tip": "「How（ハウ）＝ どうやって！」やりかたや ほうほうを きいているよ！"
-    },
-    {
-      "id": "2027-01-01-l3",
-      "audio": "What did Haruto find under the table?",
-      "firstWord": "What（なに）",
-      "prompt": "さいしょの 1ご を キャッチ！なにを きいてるかな？",
-      "choices": [
-        "ハルトは テーブルの したで なにを みつけたの？",
-        "ハルトは いつ テーブルの したを みたの？",
-        "ハルトは なんで テーブルの したに いたの？"
-      ],
-      "correct": 0,
-      "tip": "「What（ワット）＝ なに！」さいしょの ワット を しっかり ききとろう！"
-    },
-    {
-      "id": "2027-01-01-l4",
-      "audio": "When will you watch the movie?",
-      "firstWord": "When（いつ）",
-      "prompt": "さいしょの 1ご を キャッチ！なにを きいてるかな？",
-      "choices": [
-        "どこで えいがを みるの？",
-        "だれと えいがを みるの？",
-        "いつ えいがを みるの？"
-      ],
-      "correct": 2,
-      "tip": "「When（ウェン）＝ いつ！」じかんや ひづけを きく ときの ことばだよ！"
-    },
-    {
-      "id": "2027-01-01-l5",
-      "audio": "Where did Mio leave her pink bag?",
+      "id": "2027-01-02-l1",
+      "audio": "Where did your sister go on Sunday?",
       "firstWord": "Where（どこ）",
       "prompt": "さいしょの 1ご を キャッチ！なにを きいてるかな？",
       "choices": [
-        "ミオは ピンクの かばんを どこにおいたの？",
-        "ミオは なぜ ピンクの かばんを もっているの？",
-        "ミオは いつ ピンクの かばんを かったの？"
+        "いもうとさんは にちようびに どこへ いったの？",
+        "いもうとさんは いつ でかけたの？",
+        "いもうとさんは だれと でかけたの？"
       ],
       "correct": 0,
-      "tip": "「Where（ウェア）＝ どこ！」ばしょを たずねているね！"
+      "tip": "「Where（ウェア）＝ どこ！」さいしょに ウェア が きこえたら、ばしょを きいてるよ！"
     },
     {
-      "id": "2027-01-01-l6",
-      "audio": "Who comes to the music room on Monday?",
+      "id": "2027-01-02-l2",
+      "audio": "When do you practice the piano?",
+      "firstWord": "When（いつ）",
+      "prompt": "さいしょの 1ご を キャッチ！なにを きいてるかな？",
+      "choices": [
+        "どこで ピアノを れんしゅう するの？",
+        "いつ ピアノを れんしゅう するの？",
+        "だれと ピアノを れんしゅう するの？"
+      ],
+      "correct": 1,
+      "tip": "「When（ウェン）＝ いつ！」じかんや ひにちを きいているよ！"
+    },
+    {
+      "id": "2027-01-02-l3",
+      "audio": "Who helped your brother yesterday?",
       "firstWord": "Who（だれ）",
       "prompt": "さいしょの 1ご を キャッチ！なにを きいてるかな？",
       "choices": [
-        "げつようびに おんがくしつに くるのは だれ？",
-        "げつようびに おんがくしつで なにを するの？",
-        "なんようびに おんがくしつに くるの？"
+        "きのう おにいちゃんを たすけたのは だれ？",
+        "きのう おにいちゃんは なにを したの？",
+        "きのう おにいちゃんは どこに いたの？"
       ],
       "correct": 0,
-      "tip": "「Who（フー）＝ だれ！」ひとを きく ことばだね！"
+      "tip": "「Who（フー）＝ だれ！」ひとを きく ときの あいことばだよ！"
+    },
+    {
+      "id": "2027-01-02-l4",
+      "audio": "What did you study last night?",
+      "firstWord": "What（なに）",
+      "prompt": "さいしょの 1ご を キャッチ！なにを きいてるかな？",
+      "choices": [
+        "ゆうべ いつ べんきょう したの？",
+        "ゆうべ なにを べんきょう したの？",
+        "ゆうべ どこで べんきょう したの？"
+      ],
+      "correct": 1,
+      "tip": "「What（ワット）＝ なに！」なにを したのか モノや ことの なかみを きいてるよ！"
+    },
+    {
+      "id": "2027-01-02-l5",
+      "audio": "How do you go to the library?",
+      "firstWord": "How（どうやって）",
+      "prompt": "さいしょの 1ご を キャッチ！なにを きいてるかな？",
+      "choices": [
+        "いつ としょかんに いくの？",
+        "だれと としょかんに いくの？",
+        "どうやって としょかんに いくの？"
+      ],
+      "correct": 2,
+      "tip": "「How（ハウ）＝ どうやって！」いきかたや しゅだんを きいてるよ！"
+    },
+    {
+      "id": "2027-01-02-l6",
+      "audio": "Where is your green umbrella?",
+      "firstWord": "Where（どこ）",
+      "prompt": "さいしょの 1ご を キャッチ！なにを きいてるかな？",
+      "choices": [
+        "きみの みどりの かさは どこ？",
+        "きみの みどりの かさは だれの？",
+        "きみの みどりの かさは いくら？"
+      ],
+      "correct": 0,
+      "tip": "「Where（ウェア）＝ どこ！」ばしょを さがす ときは ウェア だね！"
     }
   ],
   "magic": [
     {
-      "id": "2027-01-01-m1",
+      "id": "2027-01-02-m1",
       "tag": "⏰ きのうタイムマシン",
-      "audio": "Mana came to the library yesterday.",
-      "prompt": "きのう マナが としょかんに「きた」よ！<br>Mana (  ) to the library yesterday.",
+      "audio": "Yui ate delicious pancakes yesterday.",
+      "prompt": "ゆいちゃんが きのう おいしい パンケーキを「たべた」よ！<br>Yui (  ) delicious pancakes yesterday.",
       "choices": [
-        "come",
-        "came"
+        "eat",
+        "ate"
       ],
       "correct": 1,
-      "tip": "「きのう（yesterday）」の タイムマシン！come（くる）は came（きた）に へんしん！"
+      "tip": "「きのう（yesterday）」のタイムマシン！eat は ate（たべた）に へんしんするよ！"
     },
     {
-      "id": "2027-01-01-m2",
-      "tag": "🎯 ピタッとおともだち",
-      "audio": "Leo likes to listen to music.",
-      "prompt": "レオは おんがくを「きく」のが すき！<br>Leo likes to (  ) music.",
+      "id": "2027-01-02-m2",
+      "tag": "⏰ きのうタイムマシン",
+      "audio": "Kento went to the bookstore after school.",
+      "prompt": "けんとくんが ほうかごに 本やさんに「いった」よ！<br>Kento (  ) to the bookstore after school.",
       "choices": [
-        "listen to",
-        "listen on"
+        "went",
+        "go"
       ],
       "correct": 0,
-      "tip": "「listen」には「to」が ピタッと くっつくよ！「listen to 〜」で「〜を きく」！"
+      "tip": "「〜へ いった」は go じゃなくて went（ウェント）にタイムワープ！"
     },
     {
-      "id": "2027-01-01-m3",
-      "tag": "⏰ きのうタイムマシン",
-      "audio": "Kota played soccer last Sunday.",
-      "prompt": "この前の にちようびに コウタは サッカーを「した」よ！<br>Kota (  ) soccer last Sunday.",
+      "id": "2027-01-02-m3",
+      "tag": "✨ とくいわざペア（good at）",
+      "audio": "Nanami is good at playing chess.",
+      "prompt": "ななみちゃんは チェスが「とくい」なんだって！<br>Nanami is good (  ) playing chess.",
       "choices": [
-        "play",
-        "played"
+        "at",
+        "on"
+      ],
+      "correct": 0,
+      "tip": "「〜が とくい」は good at（グッド アット）の ペアで おぼえよう！"
+    },
+    {
+      "id": "2027-01-02-m4",
+      "tag": "🎧 おみみペア（listen to）",
+      "audio": "Sora listens to the radio every night.",
+      "prompt": "そらくんは まいばん ラジオを「きく」よ！<br>Sora listens (  ) the radio every night.",
+      "choices": [
+        "to",
+        "in"
+      ],
+      "correct": 0,
+      "tip": "「〜を きく」は listen to（リッスン トゥー）の なかよし ペア！"
+    },
+    {
+      "id": "2027-01-02-m5",
+      "tag": "👀 じーっとみるペア（look at）",
+      "audio": "Look at that yellow flower.",
+      "prompt": "あの きいろい おはなを「みて」！<br>Look (  ) that yellow flower.",
+      "choices": [
+        "at",
+        "for"
+      ],
+      "correct": 0,
+      "tip": "「〜を みて！」は Look at（ルック アット）で きまり！"
+    },
+    {
+      "id": "2027-01-02-m6",
+      "tag": "⏰ きのうタイムマシン",
+      "audio": "My father bought a cool clock yesterday.",
+      "prompt": "おとうさんが きのう かっこいい とけいを「かった」よ！<br>My father (  ) a cool clock yesterday.",
+      "choices": [
+        "buy",
+        "bought"
       ],
       "correct": 1,
-      "tip": "「last Sunday（このまえの にちようび）」は むかしの おはなし！ed を つけて played にしよう！"
-    },
-    {
-      "id": "2027-01-01-m4",
-      "tag": "🎯 ピタッとおともだち",
-      "audio": "Aoi is very good at drawing pictures.",
-      "prompt": "アオイは えを かくのが とても「とくい」だよ！<br>Aoi is very (  ) drawing pictures.",
-      "choices": [
-        "good at",
-        "good for"
-      ],
-      "correct": 0,
-      "tip": "「〜が とくい」は「be good at」！good の つぎは at が ピタッと はまるよ！"
-    },
-    {
-      "id": "2027-01-01-m5",
-      "tag": "⏰ きのうタイムマシン",
-      "audio": "Shota got a red bicycle last week.",
-      "prompt": "ショウタは せんしゅう あかい じてんしゃを「てにいれた（もらった）」よ！<br>Shota (  ) a red bicycle last week.",
-      "choices": [
-        "get",
-        "got"
-      ],
-      "correct": 1,
-      "tip": "「last week（せんしゅう）」の タイムマシン！get は got に へんしん！"
-    },
-    {
-      "id": "2027-01-01-m6",
-      "tag": "🎯 ピタッとおともだち",
-      "audio": "Please look at that cute dog.",
-      "prompt": "あの かわいい いぬを「みて」ね！<br>Please (  ) that cute dog.",
-      "choices": [
-        "look at",
-        "look in"
-      ],
-      "correct": 0,
-      "tip": "「〜を みる」は「look at」！at と いっしょに おぼえよう！"
+      "tip": "「きのう（yesterday）」だから buy（かう）が bought（ボート＝かった）に へんしん！"
     }
   ],
   "treasure": [
     {
-      "id": "2027-01-01-t1",
-      "question": "What day does Takumi play badminton?（タクミが バドミントンを するのは なんようび？）",
-      "keyword": "badminton / Thursday",
-      "passage": "Takumi goes to an elementary school. He likes sports. He plays badminton with his sister on Thursday. They have fun together.",
+      "id": "2027-01-02-t1",
+      "question": "What did Yuka make on Saturday?（ゆかちゃんが どようびに つくったのは なに？）",
+      "keyword": "made / tea",
+      "passage": "Yuka visited her aunt on Saturday. She made green tea with her aunt. They enjoyed it in the living room.",
       "highlightWords": [
-        "badminton",
-        "Thursday"
+        "made",
+        "green tea"
       ],
       "choices": [
-        "On Monday（げつようび）",
-        "On Thursday（もくようび）",
-        "On Saturday（どようび）"
-      ],
-      "correct": 1,
-      "tip": "「badminton」の ことばを ぶんしょうから たからさがし！すぐ あとに「on Thursday」って かいてあるよ！"
-    },
-    {
-      "id": "2027-01-01-t2",
-      "question": "What did Mio buy at the shop?（ミオは おみせで なにを かったのかな？）",
-      "keyword": "bought / yellow hat",
-      "passage": "Mio went to a big store yesterday. She wanted something cool. She bought a yellow hat there. She wore it today.",
-      "highlightWords": [
-        "bought",
-        "yellow hat"
-      ],
-      "choices": [
-        "A yellow hat（きいろい ぼうし）",
-        "A red shirt（あかい シャツ）",
-        "A blue bag（あおい かばん）"
+        "Green tea（おちゃ）",
+        "Apple juice（リンゴジュース）",
+        "Hot milk（あかい ミルク）"
       ],
       "correct": 0,
-      "tip": "「bought（買った）」の あとを チェック！「a yellow hat」が みつかったね！"
+      "tip": "「made」の あとを たからさがし！「green tea」が 見つかったね！"
     },
     {
-      "id": "2027-01-01-t3",
-      "question": "What did Shota cook for dinner on Saturday?（ショウタが どようびの ばんごはんに つくったものは なに？）",
-      "keyword": "cooked / noodles",
-      "passage": "Shota likes cooking for his family. Last Saturday, he cooked noodles for dinner. His family ate everything and was happy.",
+      "id": "2027-01-02-t2",
+      "question": "How did Daichi go to the park?（だいちくんは どうやって こうえんへ いったの？）",
+      "keyword": "park / bike",
+      "passage": "Daichi played games at home this morning. In the afternoon, he went to the park by bike. He ran with his dog there.",
       "highlightWords": [
-        "cooked",
-        "noodles"
+        "park",
+        "by bike"
       ],
       "choices": [
-        "Pizza（ピザ）",
-        "Curry（カレー）",
-        "Noodles（めんりょうり）"
+        "By bus（バスで）",
+        "By bike（じてんしゃで）",
+        "On foot（あるいて）"
+      ],
+      "correct": 1,
+      "tip": "「went to the park」の つぎを たからさがし！「by bike」って かいてあるよ！"
+    },
+    {
+      "id": "2027-01-02-t3",
+      "question": "How many rabbits did Mai see at the farm?（まいちゃんは ぼくじょうで うさぎを なんびき 見たかな？）",
+      "keyword": "four / rabbits",
+      "passage": "Mai loves small animals. She visited a big farm on Monday. She saw four cute rabbits there. She was very happy.",
+      "highlightWords": [
+        "four",
+        "rabbits"
+      ],
+      "choices": [
+        "Two rabbits（2ひき）",
+        "Three rabbits（3びき）",
+        "Four rabbits（4ひき）"
       ],
       "correct": 2,
-      "tip": "「cooked（りょうりした）」の あとを たからさがし！「noodles（めんりょうり）」が 正解だよ！"
+      "tip": "「rabbits」の まえの かずを たからさがし！「four（4つの）」が あるね！"
     }
   ]
 }

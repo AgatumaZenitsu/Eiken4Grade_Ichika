@@ -268,5 +268,95 @@
     "day": 4,
     "type": "treasure",
     "keyText": "Shota likes cooking for his family. Last Saturday, he cooked noodles for dinner. His family ate everything and was happy."
+  },
+  {
+    "date": "2027-01-02",
+    "day": 5,
+    "type": "listen",
+    "keyText": "Where did your sister go on Sunday?"
+  },
+  {
+    "date": "2027-01-02",
+    "day": 5,
+    "type": "listen",
+    "keyText": "When do you practice the piano?"
+  },
+  {
+    "date": "2027-01-02",
+    "day": 5,
+    "type": "listen",
+    "keyText": "Who helped your brother yesterday?"
+  },
+  {
+    "date": "2027-01-02",
+    "day": 5,
+    "type": "listen",
+    "keyText": "What did you study last night?"
+  },
+  {
+    "date": "2027-01-02",
+    "day": 5,
+    "type": "listen",
+    "keyText": "How do you go to the library?"
+  },
+  {
+    "date": "2027-01-02",
+    "day": 5,
+    "type": "listen",
+    "keyText": "Where is your green umbrella?"
+  },
+  {
+    "date": "2027-01-02",
+    "day": 5,
+    "type": "magic",
+    "keyText": "Yui ate delicious pancakes yesterday."
+  },
+  {
+    "date": "2027-01-02",
+    "day": 5,
+    "type": "magic",
+    "keyText": "Kento went to the bookstore after school."
+  },
+  {
+    "date": "2027-01-02",
+    "day": 5,
+    "type": "magic",
+    "keyText": "Nanami is good at playing chess."
+  },
+  {
+    "date": "2027-01-02",
+    "day": 5,
+    "type": "magic",
+    "keyText": "Sora listens to the radio every night."
+  },
+  {
+    "date": "2027-01-02",
+    "day": 5,
+    "type": "magic",
+    "keyText": "Look at that yellow flower."
+  },
+  {
+    "date": "2027-01-02",
+    "day": 5,
+    "type": "magic",
+    "keyText": "My father bought a cool clock yesterday."
+  },
+  {
+    "date": "2027-01-02",
+    "day": 5,
+    "type": "treasure",
+    "keyText": "Yuka visited her aunt on Saturday. She made green tea with her aunt. They enjoyed it in the living room."
+  },
+  {
+    "date": "2027-01-02",
+    "day": 5,
+    "type": "treasure",
+    "keyText": "Daichi played games at home this morning. In the afternoon, he went to the park by bike. He ran with his dog there."
+  },
+  {
+    "date": "2027-01-02",
+    "day": 5,
+    "type": "treasure",
+    "keyText": "Mai loves small animals. She visited a big farm on Monday. She saw four cute rabbits there. She was very happy."
   }
 ]
