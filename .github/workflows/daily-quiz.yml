@@ -25,7 +25,8 @@ jobs:
 
       - name: Generate today's syllabus questions
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+         GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY } 
+         GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
         run: node scripts/generate_daily_quiz.mjs
 
       - name: Commit and push updated questions
