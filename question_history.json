@@ -178,5 +178,95 @@
     "day": 3,
     "type": "treasure",
     "keyText": "Hinata plays the guitar at school. At home, he likes to relax in his bedroom. He listens to music every evening before dinner."
+  },
+  {
+    "date": "2027-01-01",
+    "day": 4,
+    "type": "listen",
+    "keyText": "Who cleaned the kitchen this morning?"
+  },
+  {
+    "date": "2027-01-01",
+    "day": 4,
+    "type": "listen",
+    "keyText": "How did you make this paper plane?"
+  },
+  {
+    "date": "2027-01-01",
+    "day": 4,
+    "type": "listen",
+    "keyText": "What did Haruto find under the table?"
+  },
+  {
+    "date": "2027-01-01",
+    "day": 4,
+    "type": "listen",
+    "keyText": "When will you watch the movie?"
+  },
+  {
+    "date": "2027-01-01",
+    "day": 4,
+    "type": "listen",
+    "keyText": "Where did Mio leave her pink bag?"
+  },
+  {
+    "date": "2027-01-01",
+    "day": 4,
+    "type": "listen",
+    "keyText": "Who comes to the music room on Monday?"
+  },
+  {
+    "date": "2027-01-01",
+    "day": 4,
+    "type": "magic",
+    "keyText": "Mana came to the library yesterday."
+  },
+  {
+    "date": "2027-01-01",
+    "day": 4,
+    "type": "magic",
+    "keyText": "Leo likes to listen to music."
+  },
+  {
+    "date": "2027-01-01",
+    "day": 4,
+    "type": "magic",
+    "keyText": "Kota played soccer last Sunday."
+  },
+  {
+    "date": "2027-01-01",
+    "day": 4,
+    "type": "magic",
+    "keyText": "Aoi is very good at drawing pictures."
+  },
+  {
+    "date": "2027-01-01",
+    "day": 4,
+    "type": "magic",
+    "keyText": "Shota got a red bicycle last week."
+  },
+  {
+    "date": "2027-01-01",
+    "day": 4,
+    "type": "magic",
+    "keyText": "Please look at that cute dog."
+  },
+  {
+    "date": "2027-01-01",
+    "day": 4,
+    "type": "treasure",
+    "keyText": "Takumi goes to an elementary school. He likes sports. He plays badminton with his sister on Thursday. They have fun together."
+  },
+  {
+    "date": "2027-01-01",
+    "day": 4,
+    "type": "treasure",
+    "keyText": "Mio went to a big store yesterday. She wanted something cool. She bought a yellow hat there. She wore it today."
+  },
+  {
+    "date": "2027-01-01",
+    "day": 4,
+    "type": "treasure",
+    "keyText": "Shota likes cooking for his family. Last Saturday, he cooked noodles for dinner. His family ate everything and was happy."
   }
 ]
