@@ -191,7 +191,14 @@ ${recentBannedList || '（まだありません）'}
 `;
 
   console.log(`🎯 Generating Day ${dayNumber} (${today}) 3-game questions...`);
-  const generated = await callGemini(prompt);
+  const rawText = await callGemini(prompt);
+  let generated;
+  try {
+    generated = JSON.parse(rawText.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, ''));
+  } catch (e) {
+    throw new Error(`Gemini の応答を JSON として解析できませんでした: ${e.message}\n${rawText.slice(0, 500)}`);
+  }
+  if (Array.isArray(generated)) generated = generated[0] || {};
 
   const acceptedListen = [];
   for (const q of Array.isArray(generated.listen) ? generated.listen : []) {
